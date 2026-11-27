@@ -176,7 +176,7 @@
       open = !open;
       rows.forEach(function (r) { r.hidden = !open; });
       btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.textContent = open ? "SHOW FEWER" : "SEE " + rows.length + " MORE";
+      btn.textContent = open ? "Show fewer" : "See " + rows.length + " more";
     });
   })();
 
@@ -203,11 +203,11 @@
       function done(label) {
         btn.textContent = label;
         if (t) clearTimeout(t);
-        t = setTimeout(function () { btn.textContent = "COPY"; }, 1500);
+        t = setTimeout(function () { btn.textContent = "Copy"; }, 1500);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText("shashankmadala09@gmail.com").then(function () { done("COPIED"); }, function () { done("FAILED"); });
-      } else { done("SELECT"); }
+        navigator.clipboard.writeText("shashankmadala09@gmail.com").then(function () { done("Copied"); }, function () { done("Failed"); });
+      } else { done("Select it"); }
     });
   })();
 
