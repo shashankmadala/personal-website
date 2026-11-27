@@ -364,7 +364,7 @@
   <nav class="bar-nav" aria-label="Sections">
     <a href="#work">Work</a><a href="#education">Education</a><a href="#recognition">Recognition</a><a href="#press">Press</a><a href="#contact">Contact</a>
   </nav>
-  <p class="bar-clock" aria-live="off"><span id="clock">--:--:-- --</span><span class="bar-tz">Robbinsville, NJ</span></p>
+  <p class="bar-views" hidden><b id="views">0</b> visits</p>
 </header>
 
 <main id="top">
@@ -383,45 +383,47 @@
         <li><a href="#press" style="--c: var(--rose)"><span>Press</span><em>in the news</em><b>29</b></a></li>
         <li><a href="#contact" style="--c: var(--ink)"><span>Contact</span><em>say hi</em><b>&rarr;</b></a></li>
       </ul>
-      <p class="hint">Press 1 to 5 to jump between sections. Drag anything on the desk. Click a photo to open it.</p>
+      <p class="hint">Press 1 to 5 to jump between sections. Flick through the pile with the arrows, the keys, or a swipe. Click a photo to open it.</p>
     </div>
 
-    <div class="desk" id="desk" aria-label="Photos and documents on a desk. Each opens in a viewer.">
-      <button class="obj obj-polaroid" type="button" style="--x:0%;--y:0%;--r:-6deg;--w:180px;--ar:4/4.6" data-src="assets/photos/portrait.jpg" data-cap="Me, 2026">
+    <div class="pile" id="pile" aria-label="Photos and documents, in a pile. Flick through them; click one to open it.">
+      <div class="pile-stage" id="pileStage">
+      <button class="card card-polaroid" type="button" style="--w:260px;--ar:4/4.6" data-src="assets/photos/portrait.jpg" data-cap="Me, 2026">
         <img src="assets/photos/portrait-560w.jpg" alt="Shashank Madala, portrait" width="560" height="700" loading="eager" decoding="async" />
-        <span class="obj-cap">me, 2026</span>
+        <span class="card-cap">me, 2026</span>
       </button>
-      <button class="obj obj-polaroid" type="button" style="--x:40%;--y:0%;--r:4deg;--w:200px;--ar:4/4.6" data-src="assets/photos/mit-urtc.jpg" data-cap="Presenting at IEEE MIT URTC, MIT Stata Center, October 10, 2026">
+      <button class="card card-polaroid" type="button" style="--w:290px;--ar:4/4.6" data-src="assets/photos/mit-urtc.jpg" data-cap="Presenting at IEEE MIT URTC, MIT Stata Center, October 10, 2026">
         <img src="assets/photos/mit-urtc-700w.jpg" alt="Shashank presenting his paper at MIT" width="700" height="990" loading="eager" decoding="async" />
-        <span class="obj-cap">MIT, Oct 10 2026</span>
+        <span class="card-cap">MIT, Oct 10 2026</span>
       </button>
-      <button class="obj obj-paper obj-ticket" type="button" style="--x:100%;--y:4%;--r:7deg;--w:220px" data-src="assets/photos/yc-ticket.jpg" data-cap="Y Combinator Startup School 2026, Chase Center, San Francisco">
+      <button class="card card-paper card-ticket" type="button" style="--w:330px" data-src="assets/photos/yc-ticket.jpg" data-cap="Y Combinator Startup School 2026, Chase Center, San Francisco">
         <img src="assets/photos/yc-ticket.jpg" alt="Y Combinator Startup School 2026 ticket" width="1200" height="907" loading="eager" decoding="async" />
       </button>
-      <button class="obj obj-polaroid" type="button" style="--x:6%;--y:42%;--r:3deg;--w:230px;--ar:3/1" data-src="assets/photos/team-usa.jpg" data-cap="Team USA at the 2026 International Economics Olympiad, Shenzhen">
+      <button class="card card-polaroid" type="button" style="--w:350px;--ar:3/1" data-src="assets/photos/team-usa.jpg" data-cap="Team USA at the 2026 International Economics Olympiad, Shenzhen">
         <img src="assets/photos/team-usa-540w.jpg" alt="Shashank with Team USA in Shenzhen" width="540" height="135" loading="eager" decoding="async" />
-        <span class="obj-cap">Shenzhen, Aug 2026</span>
+        <span class="card-cap">Shenzhen, Aug 2026</span>
       </button>
-      <button class="obj obj-paper obj-letter" type="button" style="--x:100%;--y:42%;--r:-4deg;--w:150px" data-src="assets/docs/us-house-conaway-letter.jpg" data-cap="Letter from Rep. Herb Conaway, U.S. House, October 5, 2026">
+      <button class="card card-paper card-letter" type="button" style="--w:230px" data-src="assets/docs/us-house-conaway-letter.jpg" data-cap="Letter from Rep. Herb Conaway, U.S. House, October 5, 2026">
         <img src="assets/docs/us-house-conaway-letter.jpg" alt="Letter from Rep. Herb Conaway" width="1391" height="1800" loading="eager" decoding="async" />
       </button>
-      <button class="obj obj-polaroid" type="button" style="--x:56%;--y:40%;--r:-2deg;--w:150px;--ar:4/5" data-src="assets/photos/cac-certificate.jpg" data-cap="Certificate of Congressional Recognition for Kora, December 19, 2025">
+      <button class="card card-polaroid" type="button" style="--w:240px;--ar:4/5" data-src="assets/photos/cac-certificate.jpg" data-cap="Certificate of Congressional Recognition for Kora, December 19, 2025">
         <img src="assets/photos/cac-certificate-900h.jpg" alt="Shashank holding the Congressional App Challenge certificate" width="559" height="900" loading="eager" decoding="async" />
-        <span class="obj-cap">NJ-10, Dec 2025</span>
+        <span class="card-cap">NJ-10, Dec 2025</span>
       </button>
-      <button class="obj obj-paper obj-clip" type="button" style="--x:0%;--y:100%;--r:2deg;--w:250px" data-href="https://njmonthly.com/articles/jersey-living/nj-teens-app-to-support-autistic-children-brought-him-all-the-way-to-capitol-hill/">
+      <button class="card card-paper card-clip" type="button" style="--w:330px" data-href="https://njmonthly.com/articles/jersey-living/nj-teens-app-to-support-autistic-children-brought-him-all-the-way-to-capitol-hill/">
         <span class="clip-k"><span>New Jersey Monthly</span><span>Nov 2026</span></span>
         <span class="clip-h">NJ Teen's App to Support Autistic Children Brought Him All the Way to Capitol Hill</span>
         <span class="clip-f">Read the story &rarr;</span>
       </button>
-      <button class="obj obj-paper obj-screens" type="button" style="--x:50%;--y:100%;--r:5deg;--w:250px" data-src="assets/photos/kora-screens.jpg" data-cap="Kora, six screens">
+      <button class="card card-paper card-screens" type="button" style="--w:350px" data-src="assets/photos/kora-screens.jpg" data-cap="Kora, six screens">
         <img src="assets/photos/kora-screens-800w.jpg" alt="Six Kora app screens" width="800" height="336" loading="eager" decoding="async" />
       </button>
-      <button class="obj obj-polaroid" type="button" style="--x:100%;--y:86%;--r:-7deg;--w:190px;--ar:4/3" data-src="assets/photos/lumin/IMG_8320-2.jpg" data-cap="A Lumin AI classroom: how many of you have heard of AI?">
+      <button class="card card-polaroid" type="button" style="--w:310px;--ar:4/3" data-src="assets/photos/lumin/IMG_8320-2.jpg" data-cap="A Lumin AI classroom: how many of you have heard of AI?">
         <img src="assets/photos/lumin-class-620w.jpg" alt="A Lumin AI classroom with hands raised" width="620" height="413" loading="eager" decoding="async" />
-        <span class="obj-cap">a Lumin class</span>
+        <span class="card-cap">a Lumin class</span>
       </button>
-      <button class="desk-reset" id="deskShuffle" type="button">shuffle</button><button class="desk-reset" id="deskReset" type="button">tidy the desk</button>
+      </div>
+      <div class="pile-bar"><button class="pile-btn" id="pilePrev" type="button" aria-label="Previous">&larr;</button><span class="pile-cap" id="pileCap"></span><span class="pile-n" id="pileN"></span><button class="pile-btn" id="pileNext" type="button" aria-label="Next">&rarr;</button></div>
     </div>
   </section>
 
@@ -454,7 +456,7 @@
       <div class="e-toy"><div class="phone" aria-hidden="true"><div class="phone-tilt"><div class="phone-body"><img class="phone-screen" src="assets/photos/kora-screen-360w.jpg" alt="" width="360" height="764" loading="lazy" decoding="async" /><i class="phone-notch"></i></div></div><i class="phone-shadow"></i></div></div>
     </article>
 
-    <article class="entry">
+    <article class="entry entry-toy">
       <div class="e-logo spark"><img class="fav" data-domain="luminlearning.org" alt="" width="64" height="64" loading="lazy" /><span class="e-ini">L</span></div>
       <div class="e-body">
         <div class="e-top"><h3 class="e-title">Lumin AI</h3><span class="e-when">2023 to now</span></div>
@@ -476,9 +478,10 @@
           <a href="https://www.linkedin.com/company/lumin-ai-321" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </p>
       </div>
+      <div class="e-toy"><div class="tile tile-lumin" aria-hidden="true" style="--d: -1.5s"><div class="tile-tilt"><div class="tile-body"><img src="assets/logos/lumin.png" alt="" width="320" height="320" loading="lazy" decoding="async" /></div></div><i class="tile-shadow"></i></div></div>
     </article>
 
-    <article class="entry">
+    <article class="entry entry-toy">
       <div class="e-logo"><img class="fav" data-domain="medicine.yale.edu" alt="" width="64" height="64" loading="lazy" /><span class="e-ini">Y</span></div>
       <div class="e-body">
         <div class="e-top"><h3 class="e-title">Yale Child Study Center</h3><span class="e-when">2025 to now</span></div>
@@ -497,9 +500,10 @@
           <a href="https://urtc.mit.edu/" target="_blank" rel="noopener noreferrer">IEEE MIT URTC</a>
         </p>
       </div>
+      <div class="e-toy"><div class="tile tile-pad tile-white" aria-hidden="true" style="--d: -3s"><div class="tile-tilt"><div class="tile-body"><img src="assets/logos/yale-medicine.png" alt="" width="320" height="320" loading="lazy" decoding="async" /></div></div><i class="tile-shadow"></i></div></div>
     </article>
 
-    <article class="entry">
+    <article class="entry entry-toy">
       <div class="e-logo"><span class="e-ini show">S</span></div>
       <div class="e-body">
         <div class="e-top"><h3 class="e-title">SafeStrides</h3><span class="e-when">2025 to 2026</span></div>
@@ -509,6 +513,7 @@
           <li>Blue Ocean: Top 350 of 12,784 in 2025, then Top 250 of 23,000+ in 2026. Diamond Challenge: 2nd in New Jersey.</li>
         </ul>
       </div>
+      <div class="e-toy"><div class="tile tile-ss" aria-hidden="true" style="--d: -4.5s"><div class="tile-tilt"><div class="tile-body"><img src="assets/logos/safestrides.jpg" alt="" width="320" height="320" loading="lazy" decoding="async" /></div></div><i class="tile-shadow"></i></div></div>
     </article>
   </div>
   </section>
@@ -530,7 +535,7 @@
       <div class="e-toy"><button class="ticket3d" type="button" data-src="assets/photos/yc-ticket.jpg" data-cap="Y Combinator Startup School 2026, Chase Center, San Francisco"><span class="ticket-tilt"><img src="assets/photos/yc-ticket-cut-520w.webp" alt="Y Combinator Startup School 2026 ticket, admit one" width="520" height="298" loading="lazy" decoding="async" /></span><i class="ticket-shadow"></i></button></div>
     </article>
 
-    <article class="entry">
+    <article class="entry entry-toy">
       <div class="e-logo"><img class="fav" data-domain="globalscholars.yale.edu" alt="" width="64" height="64" loading="lazy" /><span class="e-ini">Y</span></div>
       <div class="e-body">
         <div class="e-top"><h3 class="e-title">Yale Young Global Scholars</h3><span class="e-when">Summer 2025</span></div>
@@ -539,14 +544,16 @@
           <li>Proposed and led a four-person capstone on how sound and light affect emotion recognition in autistic children, presented at the closing symposium.</li>
         </ul>
       </div>
+      <div class="e-toy"><div class="tile tile-navy" aria-hidden="true" style="--d: -2s"><div class="tile-tilt"><div class="tile-body"><img src="assets/logos/yale-y.png" alt="" width="320" height="320" loading="lazy" decoding="async" /></div></div><i class="tile-shadow"></i></div></div>
     </article>
 
-    <article class="entry">
+    <article class="entry entry-toy">
       <div class="e-logo"><span class="e-ini show">R</span></div>
       <div class="e-body">
         <div class="e-top"><h3 class="e-title">Robbinsville High School</h3><span class="e-when">Class of 2027</span></div>
         <p class="e-meta">Robbinsville, NJ</p>
       </div>
+      <div class="e-toy"><div class="tile tile-pad tile-white" aria-hidden="true" style="--d: -5.5s"><div class="tile-tilt"><div class="tile-body"><img src="assets/logos/rhs.png" alt="" width="320" height="320" loading="lazy" decoding="async" /></div></div><i class="tile-shadow"></i></div></div>
     </article>
   </div>
   </section>
@@ -573,22 +580,21 @@
 
     <h3 class="sub">Competitions and scholars <span>14</span></h3>
     <ol class="honors" id="honors">
-      <li class="hn hn-flag"><span class="hn-logo"><img class="fav" data-domain="ieo-official.org" alt="" width="64" height="64" loading="lazy" /><i>I</i></span><div><p class="hn-t">Team USA, International Economics Olympiad <span>2026</span></p><p class="hn-s">One of five on the U.S. team in Shenzhen. 6th of 52 countries in the business case competition.</p></div><div class="flag" aria-hidden="true"><i class="flag-pole"></i><div class="flag-cloth"></div></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="ieo-official.org" alt="" width="64" height="64" loading="lazy" /><i>I</i></span><div><p class="hn-t">Team USA, International Economics Olympiad <span>2026</span></p><p class="hn-s">One of five on the U.S. team in Shenzhen. 6th of 52 countries in the business case competition.</p></div></li>
       <li class="hn"><span class="hn-logo"><img class="fav" data-domain="mit.edu" alt="" width="64" height="64" loading="lazy" /><i>M</i></span><div><p class="hn-t">First-author paper, IEEE MIT URTC <span>2026</span></p><p class="hn-s">Presented at MIT on October 10, Technology of Humanity track. Published in IEEE.</p></div></li>
       <li class="hn"><span class="hn-logo"><img class="fav" data-domain="congressionalappchallenge.us" alt="" width="64" height="64" loading="lazy" /><i>C</i></span><div><p class="hn-t">Congressional App Challenge, winner for NJ-10 <span>2025</span></p><p class="hn-s">Kora, announced by Rep. LaMonica McIver's office, displayed at the U.S. Capitol.</p></div></li>
       <li class="hn"><span class="hn-logo"><img class="fav" data-domain="coca-colascholarsfoundation.org" alt="" width="64" height="64" loading="lazy" /><i>C</i></span><div><p class="hn-t">Coca-Cola Scholars semifinalist <span>2027</span></p><p class="hn-s">One of 1,227 chosen from more than 113,000 applicants.</p></div></li>
       <li class="hn"><span class="hn-logo"><img class="fav" data-domain="purplecomet.org" alt="" width="64" height="64" loading="lazy" /><i>P</i></span><div><p class="hn-t">Purple Comet! Math Meet, perfect score, 1st worldwide</p><p class="hn-s">First among 825 teams, and first in New Jersey twice.</p></div></li>
       <li class="hn"><span class="hn-logo"><img class="fav" data-domain="usaco.org" alt="" width="64" height="64" loading="lazy" /><i>U</i></span><div><p class="hn-t">USA Computing Olympiad, Gold Division</p><p class="hn-s">Promoted through Bronze and Silver.</p></div></li>
-      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="ycombinator.com" alt="" width="64" height="64" loading="lazy" /><i>Y</i></span><div><p class="hn-t">Y Combinator Startup School <span>2026</span></p><p class="hn-s">Selected from 30,000+ applicants.</p></div></li>
-      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="f.inc" alt="" width="64" height="64" loading="lazy" /><i>F</i></span><div><p class="hn-t">Founders, Inc. Night Hack III, Top 5 of 127</p><p class="hn-s">Five-hour, invite-only build; 127 projects shipped from nearly 1,000 signups.</p></div></li>
-      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="blueoceancompetition.org" alt="" width="64" height="64" loading="lazy" /><i>B</i></span><div><p class="hn-t">Blue Ocean Student Entrepreneur Competition <span>2025, 2026</span></p><p class="hn-s">Top 350 of 12,784, then Top 250 of 23,000+, for SafeStrides.</p></div></li>
-      <li class="hn" hidden><span class="hn-logo"><i class="show">E</i></span><div><p class="hn-t">EconBowl, 4th of 263 teams <span>2025</span></p><p class="hn-s">7th nationally in 2026.</p></div></li>
-      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="presidentialserviceawards.gov" alt="" width="64" height="64" loading="lazy" /><i>P</i></span><div><p class="hn-t">Presidential Volunteer Service Award, Gold</p><p class="hn-s">500+ hours.</p></div></li>
-      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="nationalmerit.org" alt="" width="64" height="64" loading="lazy" /><i>N</i></span><div><p class="hn-t">National Merit Commended Scholar <span>2027</span></p></div></li>
-      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="councilforeconed.org" alt="" width="64" height="64" loading="lazy" /><i>N</i></span><div><p class="hn-t">National Economics Challenge, 2nd in New Jersey</p><p class="hn-s">Of 400+ competitors.</p></div></li>
-      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="diamondchallenge.org" alt="" width="64" height="64" loading="lazy" /><i>D</i></span><div><p class="hn-t">Diamond Challenge, 2nd in New Jersey</p><p class="hn-s">Advanced to the international second round.</p></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="ycombinator.com" alt="" width="64" height="64" loading="lazy" /><i>Y</i></span><div><p class="hn-t">Y Combinator Startup School <span>2026</span></p><p class="hn-s">Selected from 30,000+ applicants.</p></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="f.inc" alt="" width="64" height="64" loading="lazy" /><i>F</i></span><div><p class="hn-t">Founders, Inc. Night Hack III, Top 5 of 127</p><p class="hn-s">Five-hour, invite-only build; 127 projects shipped from nearly 1,000 signups.</p></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="blueoceancompetition.org" alt="" width="64" height="64" loading="lazy" /><i>B</i></span><div><p class="hn-t">Blue Ocean Student Entrepreneur Competition <span>2025, 2026</span></p><p class="hn-s">Top 350 of 12,784, then Top 250 of 23,000+, for SafeStrides.</p></div></li>
+      <li class="hn"><span class="hn-logo"><i class="show">E</i></span><div><p class="hn-t">EconBowl, 4th of 263 teams <span>2025</span></p><p class="hn-s">7th nationally in 2026.</p></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="presidentialserviceawards.gov" alt="" width="64" height="64" loading="lazy" /><i>P</i></span><div><p class="hn-t">Presidential Volunteer Service Award, Gold</p><p class="hn-s">500+ hours.</p></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="nationalmerit.org" alt="" width="64" height="64" loading="lazy" /><i>N</i></span><div><p class="hn-t">National Merit Commended Scholar <span>2027</span></p></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="councilforeconed.org" alt="" width="64" height="64" loading="lazy" /><i>N</i></span><div><p class="hn-t">National Economics Challenge, 2nd in New Jersey</p><p class="hn-s">Of 400+ competitors.</p></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="diamondchallenge.org" alt="" width="64" height="64" loading="lazy" /><i>D</i></span><div><p class="hn-t">Diamond Challenge, 2nd in New Jersey</p><p class="hn-s">Advanced to the international second round.</p></div></li>
     </ol>
-    <button class="more" type="button" id="moreHonors" aria-expanded="false" aria-controls="honors">See 8 more</button>
   </div>
   </section>
 
@@ -651,7 +657,7 @@
 <footer class="foot">
   <span>&copy; 2026 Shashank Madala</span>
   <span>Robbinsville, NJ</span>
-  <span>Updated Nov 27, 2026</span><span>hand-coded</span>
+  <span>Updated Nov 27, 2026</span>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Viewer" hidden>
@@ -662,7 +668,7 @@
   </figure>
 </div>
 
-<noscript><style>.desk-reset,.hint,.bar-clock{display:none}.hn[hidden]{display:grid}.more{display:none}.obj{animation:none;opacity:1}.flag{display:none}</style></noscript>
+<noscript><style>.hint,.bar-views,.pile-bar{display:none}.pile-stage{height:auto;display:flex;flex-wrap:wrap;gap:12px}.card{position:static;translate:none;transform:none;opacity:1}</style></noscript>
 <script src="main.js" defer></script>
 </body>
 </html>
