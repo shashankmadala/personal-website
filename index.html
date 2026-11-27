@@ -16,8 +16,8 @@
 <link rel="author" href="https://www.shashankmadala.com/" />
 <link rel="me" href="https://www.linkedin.com/in/shashank-madala/" />
 <link rel="me" href="https://github.com/shashankmadala" />
-<meta name="color-scheme" content="dark light" />
-<meta name="theme-color" content="#06080f" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#070b15" />
 
 <!-- open graph -->
 <meta property="og:type" content="profile" />
@@ -43,23 +43,17 @@
 <meta name="twitter:image" content="https://www.shashankmadala.com/assets/og.png" />
 <meta name="twitter:image:alt" content="Shashank Madala, student, builder and researcher, Robbinsville NJ" />
 
-<!-- icons, manifest -->
+<!-- icons, manifest, fonts -->
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180" />
 <link rel="manifest" href="site.webmanifest" />
 <meta name="apple-mobile-web-app-title" content="Shashank" />
-<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="preload" href="assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="styles.css" />
-<script>
-/* theme before first paint: the stored choice, then the OS, then dark */
-(function(){try{var d=document.documentElement,v=null;
-try{v=localStorage.getItem("sm-theme");}catch(e){}
-if(v!=="light"&&v!=="dark"){v=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";}
-d.setAttribute("data-theme",v);
-if(v==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f5f6fb");}
-}catch(e){}})();
-</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -102,12 +96,7 @@ if(v==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.
       "@type": "BreadcrumbList",
       "@id": "https://www.shashankmadala.com/#breadcrumb",
       "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Shashank Madala",
-          "item": "https://www.shashankmadala.com/"
-        }
+        { "@type": "ListItem", "position": 1, "name": "Shashank Madala", "item": "https://www.shashankmadala.com/" }
       ]
     },
     {
@@ -127,6 +116,14 @@ if(v==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.
           "width": 1000,
           "height": 1250,
           "caption": "Shashank Madala"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://www.shashankmadala.com/assets/photos/mit-urtc.jpg",
+          "contentUrl": "https://www.shashankmadala.com/assets/photos/mit-urtc.jpg",
+          "width": 1400,
+          "height": 1981,
+          "caption": "Shashank Madala presenting at IEEE MIT URTC 2026, MIT Stata Center, October 10, 2026"
         }
       ],
       "email": "mailto:shashankmadala09@gmail.com",
@@ -141,22 +138,12 @@ if(v==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.
       "homeLocation": {
         "@type": "Place",
         "name": "Robbinsville, New Jersey",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Robbinsville",
-          "addressRegion": "NJ",
-          "addressCountry": "US"
-        }
+        "address": { "@type": "PostalAddress", "addressLocality": "Robbinsville", "addressRegion": "NJ", "addressCountry": "US" }
       },
       "alumniOf": {
         "@type": "HighSchool",
         "name": "Robbinsville High School",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Robbinsville",
-          "addressRegion": "NJ",
-          "addressCountry": "US"
-        }
+        "address": { "@type": "PostalAddress", "addressLocality": "Robbinsville", "addressRegion": "NJ", "addressCountry": "US" }
       },
       "affiliation": [
         {
@@ -182,17 +169,8 @@ if(v==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.
         }
       ],
       "knowsAbout": [
-        "Artificial intelligence",
-        "Machine learning",
-        "Multimodal machine learning",
-        "Computer vision",
-        "Autism research",
-        "Affective computing",
-        "AI education",
-        "Nonprofit leadership",
-        "Economics",
-        "Entrepreneurship",
-        "Competitive programming"
+        "Artificial intelligence", "Machine learning", "Multimodal machine learning", "Computer vision", "Autism research",
+        "Affective computing", "AI education", "Nonprofit leadership", "Economics", "Entrepreneurship", "Competitive programming"
       ],
       "knowsLanguage": [
         { "@type": "Language", "name": "English" },
@@ -218,11 +196,7 @@ if(v==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.
         "Y Combinator Startup School 2026, selected from 30,000+ applicants",
         "Diamond Challenge, 2nd in New Jersey, advanced to the second round of the international competition"
       ],
-      "identifier": {
-        "@type": "PropertyValue",
-        "propertyID": "ORCID",
-        "value": "https://orcid.org/0009-0007-7435-9971"
-      },
+      "identifier": { "@type": "PropertyValue", "propertyID": "ORCID", "value": "https://orcid.org/0009-0007-7435-9971" },
       "sameAs": [
         "https://orcid.org/0009-0007-7435-9971",
         "https://www.linkedin.com/in/shashank-madala/",
@@ -233,186 +207,32 @@ if(v==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.
         "https://www.luminlearning.org/founders"
       ],
       "subjectOf": [
-        {
-          "@type": "NewsArticle",
-          "headline": "NJ Teen's App to Support Autistic Children Brought Him All the Way to Capitol Hill",
-          "url": "https://njmonthly.com/articles/jersey-living/nj-teens-app-to-support-autistic-children-brought-him-all-the-way-to-capitol-hill/",
-          "datePublished": "2026-11-04",
-          "author": { "@type": "Person", "name": "Natalie Civadelic" },
-          "publisher": { "@type": "Organization", "name": "New Jersey Monthly" }
-        },
-        {
-          "@type": "NewsArticle",
-          "headline": "Interpreting Autistic Cues Is Difficult, a Teen Built an App That's Helping Hundreds of Families",
-          "url": "https://www.goodnewsnetwork.org/15-yo-teaches-himself-machine-learning-to-build-app-that-interprets-autistic-communication/",
-          "datePublished": "2026-11-09",
-          "author": { "@type": "Person", "name": "Andy Corbley" },
-          "publisher": { "@type": "Organization", "name": "Good News Network" }
-        },
-        {
-          "@type": "NewsArticle",
-          "headline": "Teen Creates App to Help Kids",
-          "url": "https://news.eb.com/level2/teen-creates-app-to-help-kids/",
-          "datePublished": "2026-11",
-          "publisher": { "@type": "Organization", "name": "Encyclopaedia Britannica, In the News" }
-        },
-        {
-          "@type": "NewsArticle",
-          "headline": "Robbinsville High School students' team placed 6th of 52 countries in International Economics Olympiad",
-          "url": "https://trentonjournal.com/robbinsville-high-school-students-team-placed-6th-of-52-countries-in-international-economics-olympiad/",
-          "datePublished": "2026-08",
-          "publisher": { "@type": "Organization", "name": "Trenton Journal" }
-        },
-        {
-          "@type": "VideoObject",
-          "name": "Face to Face with Shashank Madala | Team USA at the 2026 Int'l Economics Olympiad",
-          "url": "https://www.youtube.com/watch?v=sSvPNFsBA1A",
-          "embedUrl": "https://www.youtube.com/embed/sSvPNFsBA1A",
-          "thumbnailUrl": "https://i.ytimg.com/vi/sSvPNFsBA1A/maxresdefault.jpg",
-          "uploadDate": "2026-08",
-          "description": "ITV Gold's Face to Face interview with Shashank Madala on representing Team USA at the 2026 International Economics Olympiad in Shenzhen, China.",
-          "publisher": { "@type": "Organization", "name": "ITV Gold" }
-        },
-        {
-          "@type": "VideoObject",
-          "name": "New Jersey student Shashank Madala represents team USA on global stage (excerpt)",
-          "url": "https://www.youtube.com/watch?v=pCeXBqrvQE8",
-          "embedUrl": "https://www.youtube.com/embed/pCeXBqrvQE8",
-          "thumbnailUrl": "https://i.ytimg.com/vi/pCeXBqrvQE8/hqdefault.jpg",
-          "description": "ITV Gold news excerpt on Shashank Madala representing Team USA at the 2026 International Economics Olympiad.",
-          "publisher": { "@type": "Organization", "name": "ITV Gold" }
-        },
-        {
-          "@type": "VideoObject",
-          "name": "IEO 2026 Team USA",
-          "url": "https://www.youtube.com/watch?v=zpU0cZrpRIM",
-          "embedUrl": "https://www.youtube.com/embed/zpU0cZrpRIM",
-          "thumbnailUrl": "https://i.ytimg.com/vi/zpU0cZrpRIM/hqdefault.jpg",
-          "description": "The International Economics Olympiad's video on the United States team at IEO 2026 in Shenzhen, China.",
-          "publisher": { "@type": "Organization", "name": "International Economics Olympiad" }
-        },
-        {
-          "@type": "NewsArticle",
-          "headline": "From a Family Challenge to an AI Tool: Robbinsville Teen Shashank Madala Builds Kora to Help Caregivers Understand Autistic Children",
-          "url": "https://indianewengland.com/from-a-family-challenge-to-an-ai-tool-robbinsville-teen-shashank-madala-builds-kora-to-help-caregivers-understand-autistic-children/",
-          "datePublished": "2026-08-19",
-          "publisher": { "@type": "Organization", "name": "INDIA New England News" }
-        },
-        {
-          "@type": "Article",
-          "headline": "Shashank Madala: Indian-American NJ student building Kora to help autistic children understand emotions",
-          "url": "https://www.globalindian.com/youth/shashank-madala-building-kora-for-autistic-children/",
-          "datePublished": "2026-08-29",
-          "publisher": { "@type": "Organization", "name": "The Global Indian" }
-        },
-        {
-          "@type": "NewsArticle",
-          "headline": "Shashank Madala Of NJ Places 6th In The 2026 International Economics Olympiad",
-          "url": "http://www.lokvani.com/lokvani/article.php?article_id=22827",
-          "datePublished": "2026-08",
-          "publisher": { "@type": "Organization", "name": "Lokvani" }
-        },
-        {
-          "@type": "NewsArticle",
-          "headline": "Teen Represents Team USA at International Economics Olympiad in China",
-          "url": "https://theunn.com/teen-represents-team-usa-at-international-economics-olympiad-in-china/",
-          "datePublished": "2026-08",
-          "publisher": { "@type": "Organization", "name": "TheUNN" }
-        },
-        {
-          "@type": "NewsArticle",
-          "headline": "Teen Competes For Team USA At International Economics Olympiad In China",
-          "url": "https://indiawest.com/teen-competes-for-team-usa-at-international-economics-olympiad-in-china/",
-          "datePublished": "2026-07",
-          "publisher": { "@type": "Organization", "name": "India-West" }
-        },
-        {
-          "@type": "NewsArticle",
-          "headline": "Three Indian-origin students in Team USA's impressive International Economics Olympiad debut",
-          "url": "https://www.globalindian.com/youth/three-indian-origin-students-team-usa-international-economics-olympiad/",
-          "datePublished": "2026-07",
-          "publisher": { "@type": "Organization", "name": "The Global Indian" }
-        },
-        {
-          "@type": "NewsArticle",
-          "headline": "Two New Jersey Students Among Five To Represent USA at 2026 International Economics Olympiad in China",
-          "url": "https://www.newjerseystage.com/articles2/2026/07/23/two-new-jersey-students-among-five-to-represent-usa-at-2026-international-economics-olympiad-in-china/",
-          "datePublished": "2026-07-23",
-          "publisher": { "@type": "Organization", "name": "New Jersey Stage" }
-        },
-        {
-          "@type": "NewsArticle",
-          "headline": "McIver Announces \"Kora\" App as Winner of NJ-10 Congressional App Challenge",
-          "url": "https://mciver.house.gov/media/press-releases/mciver-announces-kora-app-as-winner-of-nj-10-congressional-app-challenge",
-          "datePublished": "2026-01",
-          "publisher": { "@type": "GovernmentOrganization", "name": "Office of U.S. Representative LaMonica McIver" }
-        },
-        {
-          "@type": "WebPage",
-          "name": "Congressional App Challenge winners, New Jersey's 10th District",
-          "url": "https://www.congressionalappchallenge.us/25-nj10/",
-          "datePublished": "2026-01",
-          "publisher": { "@type": "Organization", "name": "Congressional App Challenge" }
-        },
-        {
-          "@type": "Article",
-          "headline": "Meet Shashank Madala",
-          "url": "https://canvasrebel.com/meet-shashank-madala/",
-          "datePublished": "2025-01",
-          "publisher": { "@type": "Organization", "name": "CanvasRebel Magazine" }
-        },
-        {
-          "@type": "NewsArticle",
-          "headline": "Inspired by Family, Robbinsville Teens Build App to Support Autistic Youth, Caregivers",
-          "url": "https://www.tapinto.net/towns/hamilton-slash-robbinsville/sections/giving-back/articles/inspired-by-family-robbinsville-teens-build-app-to-support-autistic-youth-caregivers",
-          "datePublished": "2024-11",
-          "publisher": { "@type": "Organization", "name": "TAPinto Hamilton/Robbinsville" }
-        },
-        {
-          "@type": "NewsArticle",
-          "headline": "Pic Page: Aug. 3, 2026",
-          "url": "https://njbiz.com/pic-page-aug-3-2026/",
-          "datePublished": "2026-08-03",
-          "publisher": { "@type": "Organization", "name": "NJBIZ" }
-        },
-        {
-          "@type": "WebPage",
-          "name": "2026 Team USA roster, International Economics Olympiad",
-          "url": "https://www.usaebo.org/2026-team-usa",
-          "publisher": { "@type": "Organization", "name": "USA Economics and Business Olympiad" }
-        },
-        {
-          "@type": "WebPage",
-          "name": "IEO Annual results, 2026 individual results",
-          "url": "https://ieo-official.org/results",
-          "publisher": { "@type": "Organization", "name": "International Economics Olympiad" }
-        },
-        {
-          "@type": "WebPage",
-          "name": "Research Team, Cha Lab, Yale Child Study Center",
-          "url": "https://medicine.yale.edu/childstudy/research/collaborative-labs/cha-lab/research-team/",
-          "publisher": { "@type": "Organization", "name": "Yale School of Medicine" }
-        },
-        {
-          "@type": "WebPage",
-          "name": "Empowering Minds Through AI: Lumin x Ekal",
-          "url": "https://www.ekal.org/us/event/empowering-minds-through-ai-lumin-x-ekal",
-          "datePublished": "2025-08-16",
-          "publisher": { "@type": "Organization", "name": "Ekal Vidyalaya Foundation" }
-        },
-        {
-          "@type": "WebPage",
-          "name": "LuminHacks on Devpost",
-          "url": "https://lumin-hacks.devpost.com/",
-          "publisher": { "@type": "Organization", "name": "Devpost" }
-        },
-        {
-          "@type": "WebPage",
-          "name": "Blue Ocean Student Entrepreneur Competition, 2024-2025 Winners",
-          "url": "https://blueoceancompetition.org/2024-2025-winners/",
-          "datePublished": "2025-03-26",
-          "publisher": { "@type": "Organization", "name": "Blue Ocean Student Entrepreneur Competition" }
-        }
+        { "@type": "NewsArticle", "headline": "NJ Teen's App to Support Autistic Children Brought Him All the Way to Capitol Hill", "url": "https://njmonthly.com/articles/jersey-living/nj-teens-app-to-support-autistic-children-brought-him-all-the-way-to-capitol-hill/", "datePublished": "2026-11-04", "author": { "@type": "Person", "name": "Natalie Civadelic" }, "publisher": { "@type": "Organization", "name": "New Jersey Monthly" } },
+        { "@type": "NewsArticle", "headline": "Interpreting Autistic Cues Is Difficult, a Teen Built an App That's Helping Hundreds of Families", "url": "https://www.goodnewsnetwork.org/15-yo-teaches-himself-machine-learning-to-build-app-that-interprets-autistic-communication/", "datePublished": "2026-11-09", "author": { "@type": "Person", "name": "Andy Corbley" }, "publisher": { "@type": "Organization", "name": "Good News Network" } },
+        { "@type": "NewsArticle", "headline": "Teen Creates App to Help Kids", "url": "https://news.eb.com/level2/teen-creates-app-to-help-kids/", "datePublished": "2026-11", "publisher": { "@type": "Organization", "name": "Encyclopaedia Britannica, In the News" } },
+        { "@type": "NewsArticle", "headline": "Robbinsville High School students' team placed 6th of 52 countries in International Economics Olympiad", "url": "https://trentonjournal.com/robbinsville-high-school-students-team-placed-6th-of-52-countries-in-international-economics-olympiad/", "datePublished": "2026-08", "publisher": { "@type": "Organization", "name": "Trenton Journal" } },
+        { "@type": "VideoObject", "name": "Face to Face with Shashank Madala | Team USA at the 2026 Int'l Economics Olympiad", "url": "https://www.youtube.com/watch?v=sSvPNFsBA1A", "embedUrl": "https://www.youtube.com/embed/sSvPNFsBA1A", "thumbnailUrl": "https://i.ytimg.com/vi/sSvPNFsBA1A/maxresdefault.jpg", "uploadDate": "2026-08", "description": "ITV Gold's Face to Face interview with Shashank Madala on representing Team USA at the 2026 International Economics Olympiad in Shenzhen, China.", "publisher": { "@type": "Organization", "name": "ITV Gold" } },
+        { "@type": "VideoObject", "name": "New Jersey student Shashank Madala represents team USA on global stage (excerpt)", "url": "https://www.youtube.com/watch?v=pCeXBqrvQE8", "embedUrl": "https://www.youtube.com/embed/pCeXBqrvQE8", "thumbnailUrl": "https://i.ytimg.com/vi/pCeXBqrvQE8/hqdefault.jpg", "description": "ITV Gold news excerpt on Shashank Madala representing Team USA at the 2026 International Economics Olympiad.", "publisher": { "@type": "Organization", "name": "ITV Gold" } },
+        { "@type": "VideoObject", "name": "IEO 2026 Team USA", "url": "https://www.youtube.com/watch?v=zpU0cZrpRIM", "embedUrl": "https://www.youtube.com/embed/zpU0cZrpRIM", "thumbnailUrl": "https://i.ytimg.com/vi/zpU0cZrpRIM/hqdefault.jpg", "description": "The International Economics Olympiad's video on the United States team at IEO 2026 in Shenzhen, China.", "publisher": { "@type": "Organization", "name": "International Economics Olympiad" } },
+        { "@type": "NewsArticle", "headline": "From a Family Challenge to an AI Tool: Robbinsville Teen Shashank Madala Builds Kora to Help Caregivers Understand Autistic Children", "url": "https://indianewengland.com/from-a-family-challenge-to-an-ai-tool-robbinsville-teen-shashank-madala-builds-kora-to-help-caregivers-understand-autistic-children/", "datePublished": "2026-08-19", "publisher": { "@type": "Organization", "name": "INDIA New England News" } },
+        { "@type": "Article", "headline": "Shashank Madala: Indian-American NJ student building Kora to help autistic children understand emotions", "url": "https://www.globalindian.com/youth/shashank-madala-building-kora-for-autistic-children/", "datePublished": "2026-08-29", "publisher": { "@type": "Organization", "name": "The Global Indian" } },
+        { "@type": "NewsArticle", "headline": "Shashank Madala Of NJ Places 6th In The 2026 International Economics Olympiad", "url": "http://www.lokvani.com/lokvani/article.php?article_id=22827", "datePublished": "2026-08", "publisher": { "@type": "Organization", "name": "Lokvani" } },
+        { "@type": "NewsArticle", "headline": "Teen Represents Team USA at International Economics Olympiad in China", "url": "https://theunn.com/teen-represents-team-usa-at-international-economics-olympiad-in-china/", "datePublished": "2026-08", "publisher": { "@type": "Organization", "name": "TheUNN" } },
+        { "@type": "NewsArticle", "headline": "Teen Competes For Team USA At International Economics Olympiad In China", "url": "https://indiawest.com/teen-competes-for-team-usa-at-international-economics-olympiad-in-china/", "datePublished": "2026-07", "publisher": { "@type": "Organization", "name": "India-West" } },
+        { "@type": "NewsArticle", "headline": "Three Indian-origin students in Team USA's impressive International Economics Olympiad debut", "url": "https://www.globalindian.com/youth/three-indian-origin-students-team-usa-international-economics-olympiad/", "datePublished": "2026-07", "publisher": { "@type": "Organization", "name": "The Global Indian" } },
+        { "@type": "NewsArticle", "headline": "Two New Jersey Students Among Five To Represent USA at 2026 International Economics Olympiad in China", "url": "https://www.newjerseystage.com/articles2/2026/07/23/two-new-jersey-students-among-five-to-represent-usa-at-2026-international-economics-olympiad-in-china/", "datePublished": "2026-07-23", "publisher": { "@type": "Organization", "name": "New Jersey Stage" } },
+        { "@type": "NewsArticle", "headline": "McIver Announces \"Kora\" App as Winner of NJ-10 Congressional App Challenge", "url": "https://mciver.house.gov/media/press-releases/mciver-announces-kora-app-as-winner-of-nj-10-congressional-app-challenge", "datePublished": "2026-01", "publisher": { "@type": "GovernmentOrganization", "name": "Office of U.S. Representative LaMonica McIver" } },
+        { "@type": "WebPage", "name": "Congressional App Challenge winners, New Jersey's 10th District", "url": "https://www.congressionalappchallenge.us/25-nj10/", "datePublished": "2026-01", "publisher": { "@type": "Organization", "name": "Congressional App Challenge" } },
+        { "@type": "Article", "headline": "Meet Shashank Madala", "url": "https://canvasrebel.com/meet-shashank-madala/", "datePublished": "2025-01", "publisher": { "@type": "Organization", "name": "CanvasRebel Magazine" } },
+        { "@type": "NewsArticle", "headline": "Inspired by Family, Robbinsville Teens Build App to Support Autistic Youth, Caregivers", "url": "https://www.tapinto.net/towns/hamilton-slash-robbinsville/sections/giving-back/articles/inspired-by-family-robbinsville-teens-build-app-to-support-autistic-youth-caregivers", "datePublished": "2024-11", "publisher": { "@type": "Organization", "name": "TAPinto Hamilton/Robbinsville" } },
+        { "@type": "NewsArticle", "headline": "Pic Page: Aug. 3, 2026", "url": "https://njbiz.com/pic-page-aug-3-2026/", "datePublished": "2026-08-03", "publisher": { "@type": "Organization", "name": "NJBIZ" } },
+        { "@type": "WebPage", "name": "2026 Team USA roster, International Economics Olympiad", "url": "https://www.usaebo.org/2026-team-usa", "publisher": { "@type": "Organization", "name": "USA Economics and Business Olympiad" } },
+        { "@type": "WebPage", "name": "IEO Annual results, 2026 individual results", "url": "https://ieo-official.org/results", "publisher": { "@type": "Organization", "name": "International Economics Olympiad" } },
+        { "@type": "WebPage", "name": "Research Team, Cha Lab, Yale Child Study Center", "url": "https://medicine.yale.edu/childstudy/research/collaborative-labs/cha-lab/research-team/", "publisher": { "@type": "Organization", "name": "Yale School of Medicine" } },
+        { "@type": "WebPage", "name": "The 2027 Coca-Cola Scholars Program Semifinalists", "url": "https://www.coca-colascholarsfoundation.org/2027-semifinalists/", "publisher": { "@type": "Organization", "name": "Coca-Cola Scholars Foundation" } },
+        { "@type": "WebPage", "name": "Empowering Minds Through AI: Lumin x Ekal", "url": "https://www.ekal.org/us/event/empowering-minds-through-ai-lumin-x-ekal", "datePublished": "2025-08-16", "publisher": { "@type": "Organization", "name": "Ekal Vidyalaya Foundation" } },
+        { "@type": "WebPage", "name": "LuminHacks on Devpost", "url": "https://lumin-hacks.devpost.com/", "publisher": { "@type": "Organization", "name": "Devpost" } },
+        { "@type": "WebPage", "name": "Blue Ocean Student Entrepreneur Competition, 2024-2025 Winners", "url": "https://blueoceancompetition.org/2024-2025-winners/", "datePublished": "2025-03-26", "publisher": { "@type": "Organization", "name": "Blue Ocean Student Entrepreneur Competition" } }
       ]
     },
     {
@@ -431,11 +251,7 @@ if(v==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.
       "description": "A 501(c)(3) nonprofit teaching artificial intelligence for free through a 20-module curriculum, completion certificates and scholarships. 15,000+ students, 5,200+ certificates and 52 chapters across 16 countries.",
       "nonprofitStatus": "Nonprofit501c3",
       "founder": { "@id": "https://www.shashankmadala.com/#person" },
-      "sameAs": [
-        "https://luminlearning.ai/",
-        "https://www.luminlearning.org/founders",
-        "https://www.linkedin.com/company/lumin-ai-321"
-      ]
+      "sameAs": [ "https://luminlearning.ai/", "https://www.luminlearning.org/founders", "https://www.linkedin.com/company/lumin-ai-321" ]
     },
     {
       "@type": "SoftwareApplication",
@@ -450,10 +266,7 @@ if(v==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.
       "award": "Winner, 2025 Congressional App Challenge, New Jersey's 10th District",
       "audience": { "@type": "Audience", "audienceType": "Caregivers of autistic children, therapy centers" },
       "screenshot": "https://www.shashankmadala.com/assets/photos/kora-screens.jpg",
-      "sameAs": [
-        "https://mciver.house.gov/media/press-releases/mciver-announces-kora-app-as-winner-of-nj-10-congressional-app-challenge",
-        "https://www.congressionalappchallenge.us/25-nj10/"
-      ]
+      "sameAs": [ "https://mciver.house.gov/media/press-releases/mciver-announces-kora-app-as-winner-of-nj-10-congressional-app-challenge", "https://www.congressionalappchallenge.us/25-nj10/" ]
     },
     {
       "@type": "CreativeWork",
@@ -502,7 +315,7 @@ if(v==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.
       "@id": "https://www.shashankmadala.com/#gaparticle",
       "headline": "Designing for the Gap, Not the Child: What Changes When Assistive Technology Asks the Adult to Learn",
       "url": "https://autismspectrumnews.org/designing-for-the-gap-not-the-child-what-changes-when-assistive-technology-asks-the-adult-to-learn/",
-      "datePublished": "2026-08",
+      "datePublished": "2026-08-26",
       "author": { "@id": "https://www.shashankmadala.com/#person" },
       "publisher": { "@type": "Organization", "name": "Autism Spectrum News" },
       "about": ["Autism", "Assistive technology", "Caregiver support"],
@@ -513,7 +326,7 @@ if(v==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.
       "@id": "https://www.shashankmadala.com/#siliconeerarticle",
       "headline": "Decoding Autism: Teaching an App to Say \"Maybe\"",
       "url": "https://siliconeer.com/current/decoding-autism-teaching-app-to-say-maybe/",
-      "datePublished": "2026-10",
+      "datePublished": "2026-10-15",
       "author": { "@id": "https://www.shashankmadala.com/#person" },
       "publisher": { "@type": "Organization", "name": "Siliconeer" },
       "about": ["Autism", "Assistive technology", "Caregiver support"],
@@ -545,1287 +358,326 @@ if(v==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.
 </head>
 <body>
 
-<svg class="sprite" aria-hidden="true" focusable="false">
-  <symbol id="i-ext" viewBox="0 0 12 12"><path d="M3 9L9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-prev" viewBox="0 0 14 14"><path d="M8.5 3L4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-next" viewBox="0 0 14 14"><path d="M5.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-play" viewBox="0 0 18 18"><path d="M6 3.8l8 5.2-8 5.2V3.8z" fill="currentColor"/></symbol>
-</svg>
+<svg class="grain" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.06 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
 
-<!-- ambient background: three slow gradient fields -->
-<div class="aurora" aria-hidden="true"><i class="au au-1"></i><i class="au au-2"></i><i class="au au-3"></i></div>
+<a class="skip" href="#work">Skip to content</a>
 
-<!-- scroll progress -->
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<a class="skip" href="#top">Skip to content</a>
-
-<header class="nav" id="nav">
-  <div class="nav-pill">
-    <a class="nav-name" href="#top"><span class="nav-dot"></span>Shashank Madala</a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#honors">Honors</a>
-      <a href="#press">Press</a>
-    </nav>
-    <div class="nav-end">
-      <button class="th-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Light theme">
-        <span class="th-ico" aria-hidden="true">
-          <svg class="th-moon" viewBox="0 0 16 16" fill="none"><path d="M14 8.53A6 6 0 1 1 7.47 2 4.67 4.67 0 0 0 14 8.53Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-          <svg class="th-sun" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.1V2.6M8 13.4V14.9M14.9 8H13.4M2.6 8H1.1M12.88 3.12l-1.06 1.06M4.18 11.82l-1.06 1.06M12.88 12.88l-1.06-1.06M4.18 4.18 3.12 3.12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-        </span>
-      </button>
-      <a href="#contact" class="nav-cta">Contact</a>
-    </div>
-  </div>
+<header class="bar">
+  <a class="bar-name serif" href="#top">Shashank Madala</a>
+  <p class="bar-clock mono" aria-live="off"><span id="clock">--:--:-- --</span><span class="bar-tz">ROBBINSVILLE, NJ</span></p>
 </header>
 
 <main id="top">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="hero" aria-label="Introduction: Shashank Madala, Robbinsville, New Jersey">
-    <div class="hero-blob" aria-hidden="true"><i class="blob-core"></i><i class="blob-glow"></i></div>
+  <!-- ============ HERO + DESK ============ -->
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-text">
+      <h1 class="name serif">Shashank Madala.</h1>
+      <p class="line serif">I build AI that helps people understand each other.</p>
+      <p class="meta mono">ROBBINSVILLE, NEW JERSEY &middot; CLASS OF 2027<br />KORA &middot; LUMIN AI &middot; YALE CHILD STUDY CENTER</p>
 
-    <div class="orbit" aria-hidden="true">
-      <span class="orb" style="--i:0"><span class="orb-chip mono">YALE CHILD STUDY CENTER</span></span>
-      <span class="orb" style="--i:1"><span class="orb-chip mono">TEAM USA &middot; IEO 2026</span></span>
-      <span class="orb" style="--i:2"><span class="orb-chip mono">KORA &middot; NJ-10 WINNER</span></span>
-      <span class="orb" style="--i:3"><span class="orb-chip mono">LUMIN AI &middot; 15,000+ STUDENTS</span></span>
+      <ol class="index mono" aria-label="Sections">
+        <li><a href="#work"><span class="ix-n">01</span><span class="ix-t">Work</span><span class="ix-d serif">what I build</span><span class="ix-c">4</span></a></li>
+        <li><a href="#education"><span class="ix-n">02</span><span class="ix-t">Education</span><span class="ix-d serif">where I've studied</span><span class="ix-c">3</span></a></li>
+        <li><a href="#recognition"><span class="ix-n">03</span><span class="ix-t">Recognition</span><span class="ix-d serif">the receipts</span><span class="ix-c">30</span></a></li>
+        <li><a href="#press"><span class="ix-n">04</span><span class="ix-t">Press</span><span class="ix-d serif">in the news</span><span class="ix-c">26</span></a></li>
+        <li><a href="#contact"><span class="ix-n">05</span><span class="ix-t">Contact</span><span class="ix-d serif">say hi</span><span class="ix-c">&rarr;</span></a></li>
+      </ol>
+      <p class="hint mono">PRESS 1 TO 5 TO JUMP &middot; DRAG THE DESK &middot; CLICK TO OPEN</p>
     </div>
 
-    <div class="wrap hero-in">
-      <p class="eyebrow mono hero-eyebrow"><span class="pulse"></span>ROBBINSVILLE, NEW JERSEY&ensp;&middot;&ensp;CLASS OF 2027</p>
-      <h1 class="hero-name" id="heroName">
-        <span class="hn-line"><span class="hn-word" data-word="Shashank">Shashank</span></span>
-        <span class="hn-line"><span class="hn-word hn-hollow" data-word="Madala">Madala</span></span>
-      </h1>
-      <p class="hero-role mono" aria-hidden="true"><span id="typeRole"></span><span class="caret" id="roleCaret"></span></p>
-      <noscript><p class="ns-hero mono">student &middot; builder &middot; researcher</p></noscript>
-      <p class="hero-sub">I build AI that helps people understand each other. An autism support app used in therapy centers across 12 countries, a first-author paper presented at IEEE MIT URTC 2026, and a nonprofit that has taught machine learning to 15,000+ students for free.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary magnet" href="#work"><span>See the work</span><svg class="ico" width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost magnet" href="mailto:shashankmadala09@gmail.com"><span>Get in touch</span></a>
-      </div>
-    </div>
-
-    <div class="ring" aria-hidden="true">
-      <svg viewBox="0 0 200 200">
-        <defs><path id="ringPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-        <text class="ring-text mono"><textPath href="#ringPath">SHASHANK MADALA &middot; ROBBINSVILLE NJ &middot; STUDENT &middot; BUILDER &middot; RESEARCHER &middot; </textPath></text>
-      </svg>
-      <span class="ring-core"></span>
-    </div>
-
-    <a class="scroll-cue mono" href="#statement" aria-label="Scroll to the next section"><span>SCROLL</span><i></i></a>
-  </section>
-
-  <!-- ============ RIBBON ============ -->
-  <div class="ribbon" aria-hidden="true">
-    <div class="ribbon-track" id="ribbonTrack">
-      <span class="rb-set">
-        <span>IEEE MIT URTC 2026 &middot; FIRST AUTHOR, PRESENTED AT MIT</span><i></i>
-        <span>CONGRESSIONAL APP CHALLENGE &middot; WINNER, NJ-10</span><i></i>
-        <span>TEAM USA &middot; 6TH OF 52 COUNTRIES</span><i></i>
-        <span>LUMIN AI &middot; 15,000+ STUDENTS TAUGHT</span><i></i>
-        <span>COCA-COLA SCHOLARS &middot; 2027 SEMIFINALIST</span><i></i>
-        <span>KORA &middot; 700+ USERS, 25 THERAPY CENTERS, 12 COUNTRIES</span><i></i>
-        <span>YALE CHILD STUDY CENTER &middot; CHA LAB</span><i></i>
-      </span>
-    </div>
-  </div>
-
-  <!-- ============ STATEMENT ============ -->
-  <section class="statement" id="statement" aria-label="The thread through the work">
-    <div class="statement-sticky">
-      <div class="wrap">
-        <p class="statement-prompt mono reveal">THE THREAD</p>
-        <p class="statement-text" id="statementText">I build AI that helps people understand each other: an app that reads emotional cues, research that catches anxiety early in autistic kids, and free AI classes in 16 countries.</p>
-      </div>
+    <div class="desk" id="desk" aria-label="Photos and documents on a desk. Each opens in a viewer.">
+      <button class="obj obj-polaroid" type="button" style="--x:0%;--y:0%;--r:-6deg;--w:180px;--ar:4/4.6" data-src="assets/photos/portrait.jpg" data-cap="Me, 2026">
+        <img src="assets/photos/portrait-560w.jpg" alt="Shashank Madala, portrait" width="560" height="700" loading="eager" decoding="async" />
+        <span class="obj-cap mono">me, 2026</span>
+      </button>
+      <button class="obj obj-polaroid" type="button" style="--x:40%;--y:0%;--r:4deg;--w:200px;--ar:4/4.6" data-src="assets/photos/mit-urtc.jpg" data-cap="Presenting at IEEE MIT URTC, MIT Stata Center, October 10, 2026">
+        <img src="assets/photos/mit-urtc-700w.jpg" alt="Shashank presenting his paper at MIT" width="700" height="990" loading="eager" decoding="async" />
+        <span class="obj-cap mono">MIT, Oct 10 2026</span>
+      </button>
+      <button class="obj obj-paper obj-ticket" type="button" style="--x:100%;--y:4%;--r:7deg;--w:220px" data-src="assets/photos/yc-ticket.jpg" data-cap="Y Combinator Startup School 2026, Chase Center, San Francisco">
+        <img src="assets/photos/yc-ticket.jpg" alt="Y Combinator Startup School 2026 ticket" width="1200" height="907" loading="eager" decoding="async" />
+      </button>
+      <button class="obj obj-polaroid" type="button" style="--x:6%;--y:42%;--r:3deg;--w:230px;--ar:3/1" data-src="assets/photos/team-usa.jpg" data-cap="Team USA at the 2026 International Economics Olympiad, Shenzhen">
+        <img src="assets/photos/team-usa-540w.jpg" alt="Shashank with Team USA in Shenzhen" width="540" height="135" loading="eager" decoding="async" />
+        <span class="obj-cap mono">Shenzhen, Aug 2026</span>
+      </button>
+      <button class="obj obj-paper obj-letter" type="button" style="--x:100%;--y:42%;--r:-4deg;--w:150px" data-src="assets/docs/us-house-conaway-letter.jpg" data-cap="Letter from Rep. Herb Conaway, U.S. House, October 5, 2026">
+        <img src="assets/docs/us-house-conaway-letter.jpg" alt="Letter from Rep. Herb Conaway" width="1391" height="1800" loading="eager" decoding="async" />
+      </button>
+      <button class="obj obj-polaroid" type="button" style="--x:56%;--y:40%;--r:-2deg;--w:150px;--ar:4/5" data-src="assets/photos/cac-certificate.jpg" data-cap="Certificate of Congressional Recognition for Kora, December 19, 2025">
+        <img src="assets/photos/cac-certificate-900h.jpg" alt="Shashank holding the Congressional App Challenge certificate" width="559" height="900" loading="eager" decoding="async" />
+        <span class="obj-cap mono">NJ-10, Dec 2025</span>
+      </button>
+      <button class="obj obj-paper obj-clip" type="button" style="--x:0%;--y:100%;--r:2deg;--w:250px" data-href="https://njmonthly.com/articles/jersey-living/nj-teens-app-to-support-autistic-children-brought-him-all-the-way-to-capitol-hill/">
+        <span class="clip-k mono">NEW JERSEY MONTHLY &middot; NOV 2026</span>
+        <span class="clip-h serif">NJ Teen's App to Support Autistic Children Brought Him All the Way to Capitol Hill</span>
+        <span class="clip-f mono">READ &rarr;</span>
+      </button>
+      <button class="obj obj-paper obj-screens" type="button" style="--x:50%;--y:100%;--r:5deg;--w:250px" data-src="assets/photos/kora-screens.jpg" data-cap="Kora, six screens">
+        <img src="assets/photos/kora-screens-800w.jpg" alt="Six Kora app screens" width="800" height="336" loading="eager" decoding="async" />
+      </button>
+      <button class="obj obj-polaroid" type="button" style="--x:100%;--y:86%;--r:-7deg;--w:190px;--ar:4/3" data-src="assets/photos/lumin/IMG_8320-2.jpg" data-cap="A Lumin AI classroom: how many of you have heard of AI?">
+        <img src="assets/photos/lumin-class-620w.jpg" alt="A Lumin AI classroom with hands raised" width="620" height="413" loading="eager" decoding="async" />
+        <span class="obj-cap mono">a Lumin class</span>
+      </button>
+      <button class="desk-reset mono" id="deskReset" type="button">tidy the desk</button>
     </div>
   </section>
 
-  <!-- ============ ABOUT ============ -->
-  <section class="about" id="about" aria-labelledby="aboutTitle">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow mono">ABOUT</p>
-        <h2 class="sec-title" id="aboutTitle">The long version.</h2>
+  <!-- ============ 01 WORK ============ -->
+  <section class="sec" id="work" aria-labelledby="workTitle">
+    <header class="sec-head">
+      <span class="sec-n mono">01</span>
+      <h2 class="sec-title serif" id="workTitle">Work<i>.</i></h2>
+      <span class="sec-d serif">what I build</span>
+    </header>
+
+    <article class="entry">
+      <div class="e-logo"><img src="assets/kora-wordmark.png" alt="" width="320" height="105" loading="lazy" /></div>
+      <div class="e-body">
+        <h3 class="e-title serif">Kora</h3>
+        <p class="e-meta mono">FOUNDER, LEAD DEVELOPER &middot; 2024 TO NOW &middot; ROBBINSVILLE, NJ</p>
+        <ul class="e-list">
+          <li>An AI app that reads emotional cues for caregivers of autistic children, built for my cousin and a team of three developers. <b>700+ users, 25 therapy centers, 12 countries.</b></li>
+          <li>Winner of the 2025 <b>Congressional App Challenge</b> for NJ-10, displayed at the U.S. Capitol.</li>
+          <li>$7K raised plus $25K in compute credits. Featured this month by New Jersey Monthly, the Good News Network and Britannica's In the News.</li>
+        </ul>
+        <div class="e-thumbs">
+          <button class="th" type="button" data-src="assets/photos/kora-screens.jpg" data-cap="Kora, six screens"><img src="assets/photos/kora-screens-800w.jpg" alt="Kora app screens" loading="lazy" width="800" height="336" /></button>
+          <button class="th" type="button" data-src="assets/photos/cac-certificate.jpg" data-cap="Certificate of Congressional Recognition for Kora, December 19, 2025"><img src="assets/photos/cac-certificate-900h.jpg" alt="Shashank with the Congressional certificate" loading="lazy" width="559" height="900" /></button>
+          <button class="th" type="button" data-src="assets/photos/cac-reception.jpg" data-cap="2025 Congressional App Challenge reception, December 19, 2025"><img src="assets/photos/cac-reception-700w.jpg" alt="At the Congressional App Challenge reception" loading="lazy" width="700" height="720" /></button>
+        </div>
+        <p class="e-links mono">
+          <a href="https://mciver.house.gov/media/press-releases/mciver-announces-kora-app-as-winner-of-nj-10-congressional-app-challenge" target="_blank" rel="noopener noreferrer">Rep. McIver's announcement</a>
+          <a href="https://www.congressionalappchallenge.us/25-nj10/" target="_blank" rel="noopener noreferrer">App Challenge, NJ-10</a>
+          <a href="https://njmonthly.com/articles/jersey-living/nj-teens-app-to-support-autistic-children-brought-him-all-the-way-to-capitol-hill/" target="_blank" rel="noopener noreferrer">NJ Monthly feature</a>
+        </p>
       </div>
+    </article>
 
-      <div class="ab-grid">
-        <aside class="ab-side reveal">
-          <figure class="ab-photo">
-            <img src="assets/photos/portrait.jpg" srcset="assets/photos/portrait-560w.jpg 560w, assets/photos/portrait.jpg 1000w" sizes="(max-width: 820px) 70vw, 360px" width="1000" height="1250" alt="Shashank Madala, portrait in a blue suit" loading="lazy" decoding="async" />
-            <figcaption class="mono">SHASHANK MADALA &middot; 2026</figcaption>
-          </figure>
-          <dl class="ab-facts mono">
-            <div class="ab-fact"><dt>BASED IN</dt><dd>Robbinsville, New Jersey</dd></div>
-            <div class="ab-fact"><dt>SCHOOL</dt><dd>Robbinsville High School, class of 2027</dd></div>
-            <div class="ab-fact"><dt>BUILDING</dt><dd>Kora, an autism support app. Lumin AI, a nonprofit teaching AI for free.</dd></div>
-            <div class="ab-fact"><dt>RESEARCH</dt><dd>Yale Child Study Center, Cha Lab. First author at IEEE MIT URTC 2026.</dd></div>
-            <div class="ab-fact"><dt>NEXT</dt><dd>College in fall 2027, with Kora, Lumin AI and the Yale work set up to keep running.</dd></div>
-          </dl>
-          <div class="ab-links mono">
-            <a class="ab-link" href="https://www.linkedin.com/in/shashank-madala/" target="_blank" rel="me noopener noreferrer">LINKEDIN</a>
-            <a class="ab-link" href="https://github.com/shashankmadala" target="_blank" rel="me noopener noreferrer">GITHUB</a>
-            <a class="ab-link" href="https://www.luminlearning.org/" target="_blank" rel="noopener noreferrer">LUMINLEARNING.ORG</a>
-            <a class="ab-link" href="mailto:shashankmadala09@gmail.com">EMAIL</a>
-          </div>
-        </aside>
-
-        <div class="ab-prose reveal d1">
-          <p class="ab-lede">I'm Shashank Madala, a senior at <strong>Robbinsville High School</strong> in Robbinsville, New Jersey, class of 2027. Almost everything I work on ends up in the same place: machine learning, pointed at the parts of human behavior that are hard to measure.</p>
-          <p><strong>Kora</strong> started with my autistic cousin. I founded it and built it for him, leading a team of three developers: an AI app that reads emotional cues and gives caregivers something they can act on. It supports 700+ users across 25 therapy centers in 12 countries, won the 2025 <strong>Congressional App Challenge</strong> for New Jersey's 10th district, and was displayed at the U.S. Capitol. This month New Jersey Monthly, the Good News Network and Britannica's In the News all told its story.</p>
-          <p><strong>Lumin AI</strong> is the 501(c)(3) nonprofit I founded and run. It makes AI education free: a 20-module curriculum, completion certificates, and chapters run by students. 15,000+ students taught, 5,200+ certificates issued, 52 chapters across 16 countries, $19,800 raised for programs and scholarships, and a 600-person hackathon. It is also how I ended up in Trenton: I conceived a youth advisory council on AI in New Jersey schools and drafted the original bill, which Sen. Linda Greenstein introduced in the state Senate as <strong>S4888</strong> on November 23, 2026.</p>
-          <p>At the <strong>Yale Child Study Center</strong> I am a research intern in the Cha Lab, modeling autism-related social communication from real parent and child interaction video, audio and pose data. My first-author paper looks at a released model that scores autism severity from a child's speech. The model never sees the recording, only a randomly drawn, arbitrarily ordered summary of it, and drawing that summary twice moves the score by a standard deviation of 0.385 ADOS-2 points. An order-invariant model with 365x fewer parameters removes the part that comes from the ordering. I presented it at <strong>IEEE MIT URTC 2026</strong> at MIT on October 10, with Ayur Munipalli and Da-eun (Ellen) Lee, PhD, as co-authors, and it is headed for IEEE Xplore.</p>
-          <p>The rest, briefly. I represented the USA at the <strong>2026 International Economics Olympiad</strong> in Shenzhen, where Team USA placed 6th of 52 countries in the business case competition. In November I was named a 2027 <strong>Coca-Cola Scholars</strong> semifinalist, one of 1,227 from 113,000+ applicants. Along the way: USACO Gold Division, a perfect score at the Purple Comet! Math Meet, and the Presidential Volunteer Service Award, Gold.</p>
-          <p class="ab-cov">Coverage has run in New Jersey Monthly, the Good News Network, Trenton Journal, NJBIZ, India-West, New Jersey Stage, The Global Indian, INDIA New England News, TheUNN, Lokvani, TAPinto, CanvasRebel and ITV Gold, plus the Yale School of Medicine profile, the announcement from Rep. McIver's office, and bylines in Autism Spectrum News and Siliconeer. <a href="#press">Every piece is linked below</a>.</p>
+    <article class="entry">
+      <div class="e-logo"><img class="fav" data-domain="luminlearning.org" alt="" width="64" height="64" loading="lazy" /><span class="e-ini serif">L</span></div>
+      <div class="e-body">
+        <h3 class="e-title serif">Lumin AI</h3>
+        <p class="e-meta mono">FOUNDER, CO-CEO &middot; 501(C)(3) &middot; 2023 TO NOW</p>
+        <ul class="e-list">
+          <li>Free AI education: a 20-module curriculum, completion certificates, and chapters run by students. <b>15,000+ students, 5,200+ certificates, 52 chapters in 16 countries</b>, $19.8K raised, a 600-person hackathon.</li>
+          <li>Conceived and drafted the NJ Artificial Intelligence in Education Youth Advisory Council bill, introduced in the state Senate as <b>S4888</b> by Sen. Linda Greenstein on November 23, 2026.</li>
+        </ul>
+        <div class="e-thumbs">
+          <button class="th" type="button" data-src="assets/photos/lumin/IMG_8320-2.jpg" data-cap="The first question of every Lumin class"><img src="assets/photos/lumin/IMG_8320-2-400w.jpg" alt="A classroom with hands raised" loading="lazy" width="400" height="295" /></button>
+          <button class="th" type="button" data-src="assets/photos/lumin/IMG_8315.jpg" data-cap="An auditorium session"><img src="assets/photos/lumin/IMG_8315-400w.jpg" alt="An auditorium of students" loading="lazy" width="400" height="224" /></button>
+          <button class="th" type="button" data-src="assets/photos/lumin/IMG_8321-2.jpg" data-cap="Explaining what AI already is"><img src="assets/photos/lumin/IMG_8321-2-400w.jpg" alt="Shashank mid lecture" loading="lazy" width="400" height="294" /></button>
+          <button class="th" type="button" data-src="assets/photos/lumin/IMG_8325-2.jpg" data-cap="Group photo with one class"><img src="assets/photos/lumin/IMG_8325-2-400w.jpg" alt="Group photo with a class" loading="lazy" width="400" height="183" /></button>
         </div>
+        <p class="e-links mono">
+          <a href="https://www.luminlearning.org/" target="_blank" rel="noopener noreferrer">luminlearning.org</a>
+          <a href="https://www.njleg.state.nj.us/bill-search/2026/S4888" target="_blank" rel="noopener noreferrer">Bill S4888</a>
+          <a href="https://www.linkedin.com/company/lumin-ai-321" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </p>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <!-- ============ NOW ============ -->
-  <section class="now" id="now" aria-labelledby="nowTitle">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow mono">RIGHT NOW</p>
-        <h2 class="sec-title" id="nowTitle">What's happening.</h2>
-        <p class="sec-note">Updated November 27, 2026.</p>
+    <article class="entry">
+      <div class="e-logo"><img class="fav" data-domain="medicine.yale.edu" alt="" width="64" height="64" loading="lazy" /><span class="e-ini serif">Y</span></div>
+      <div class="e-body">
+        <h3 class="e-title serif">Yale Child Study Center</h3>
+        <p class="e-meta mono">RESEARCH INTERN, CHA LAB &middot; 2025 TO NOW &middot; NEW HAVEN, CT</p>
+        <ul class="e-list">
+          <li>Multimodal models of autism-related social communication: <b>120+ hours</b> of video, audio and pose from <b>40 families</b>; fusion models reach AUC 0.80 for anxiety risk.</li>
+          <li>First author of <b>"Quantifying and Reducing Nuisance Variance in Speech-Based ADOS-2 Score Estimation,"</b> presented at IEEE MIT URTC 2026 on October 10 with Ayur Munipalli; Da-eun (Ellen) Lee, PhD, co-author. Headed for IEEE Xplore.</li>
+          <li>The finding: a released model's severity score moves by 0.385 ADOS-2 points on arbitrary input choices alone. A 3,266-parameter order-invariant model, 365x smaller, removes the ordering part.</li>
+        </ul>
+        <div class="e-thumbs">
+          <button class="th" type="button" data-src="assets/photos/mit-urtc.jpg" data-cap="Presenting at IEEE MIT URTC, MIT Stata Center, October 10, 2026"><img src="assets/photos/mit-urtc-700w.jpg" alt="Presenting at MIT" loading="lazy" width="700" height="990" /></button>
+          <button class="th" type="button" data-src="assets/photos/mit-urtc-2.jpg" data-cap="How ASDSpeech scores a recording, IEEE MIT URTC 2026"><img src="assets/photos/mit-urtc-2-700w.jpg" alt="Explaining the background slide at MIT" loading="lazy" width="700" height="880" /></button>
+          <button class="th" type="button" data-src="assets/photos/mit-urtc-3.jpg" data-cap="Results at IEEE MIT URTC 2026"><img src="assets/photos/mit-urtc-3.jpg" alt="The results slide at MIT" loading="lazy" width="1200" height="1666" /></button>
+        </div>
+        <p class="e-links mono">
+          <a href="https://medicine.yale.edu/profile/ssm223/" target="_blank" rel="noopener noreferrer">Yale profile</a>
+          <a href="https://urtc.mit.edu/" target="_blank" rel="noopener noreferrer">IEEE MIT URTC</a>
+        </p>
       </div>
-      <div class="now-grid">
-        <a class="now-card reveal" style="--tilt:-1.6deg" href="https://urtc.mit.edu/" target="_blank" rel="noopener">
-          <span class="now-n mono">01</span>
-          <span class="chip mono">RESEARCH</span>
-          <p>Presented my first-author paper at <strong>IEEE MIT URTC 2026</strong> on October 10, in the Technology of Humanity track at MIT's Stata Center, with co-author Ayur Munipalli presenting alongside me. Next stop is IEEE Xplore.</p>
-          <span class="card-go mono">URTC.MIT.EDU<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-        </a>
-        <a class="now-card reveal d1" style="--tilt:1.4deg" href="https://www.coca-colascholarsfoundation.org/2027-semifinalists/" target="_blank" rel="noopener">
-          <span class="now-n mono">02</span>
-          <span class="chip mono">SCHOLARS</span>
-          <p>Named a 2027 <strong>Coca-Cola Scholars</strong> semifinalist in November, one of 1,227 chosen from more than 113,000 applicants nationwide. The second-round application is in.</p>
-          <span class="card-go mono">THE SEMIFINALIST LIST<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-        </a>
-        <a class="now-card reveal d2" style="--tilt:-1deg" href="https://njmonthly.com/articles/jersey-living/nj-teens-app-to-support-autistic-children-brought-him-all-the-way-to-capitol-hill/" target="_blank" rel="noopener">
-          <span class="now-n mono">03</span>
-          <span class="chip mono">KORA</span>
-          <p><strong>Kora</strong> was featured this month by New Jersey Monthly, the Good News Network, and Encyclopaedia Britannica's In the News for students. Families from London to Australia have emailed asking to use it.</p>
-          <span class="card-go mono">NEW JERSEY MONTHLY<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-        </a>
-        <a class="now-card reveal d3" style="--tilt:1.8deg" href="https://www.njleg.state.nj.us/bill-search/2026/S4888" target="_blank" rel="noopener">
-          <span class="now-n mono">04</span>
-          <span class="chip mono">POLICY</span>
-          <p>On November 23, Sen. Linda Greenstein introduced <strong>S4888</strong> in the New Jersey Senate: the bill I conceived and drafted through <strong>Lumin AI</strong> to create a youth advisory council on AI in schools. It now sits with the Senate Education Committee.</p>
-          <span class="card-go mono">S4888 IN THE N.J. LEGISLATURE<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-        </a>
-      </div>
-      <figure class="photo-band reveal d2">
-        <img src="assets/photos/team-usa.jpg" alt="Shashank Madala with Team USA, holding the American flag under the 2026 International Economics Olympiad backdrop in Shenzhen, China" loading="lazy" width="1400" height="350" decoding="async" sizes="(max-width: 1120px) calc(100vw - 48px), 1072px" srcset="assets/photos/team-usa-540w.jpg 540w, assets/photos/team-usa-1040w.jpg 1040w, assets/photos/team-usa.jpg 1400w" />
-        <figcaption class="mono"><b>TEAM USA</b><span>IEO 2026 &middot; SHENZHEN, CHINA</span></figcaption>
-      </figure>
-    </div>
-  </section>
+    </article>
 
-  <!-- ============ STATS ============ -->
-  <section class="stats" aria-label="Reach in numbers">
-    <svg class="stat-wave" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path id="statWavePath" d="M-20,150 C150,40 260,230 420,120 S700,20 840,130 S1080,210 1230,70" fill="none"/></svg>
-    <div class="wrap stats-row">
-      <div class="stat reveal"><span class="num"><span data-count="15000">0</span><em>+</em></span><p class="mono">STUDENTS REACHED THROUGH LUMIN AI</p></div>
-      <div class="stat reveal d1"><span class="num"><span data-count="700">0</span><em>+</em></span><p class="mono">KORA USERS ACROSS 25 THERAPY CENTERS</p></div>
-      <div class="stat reveal d2"><span class="num"><span data-count="6">0</span><em>th</em></span><p class="mono">OF 52 NATIONS, IEO BUSINESS CASE, TEAM USA</p></div>
-      <div class="stat reveal d3"><span class="num"><span data-count="5200">0</span><em>+</em></span><p class="mono">COURSE CERTIFICATES ISSUED THROUGH LUMIN AI</p></div>
-    </div>
-  </section>
-
-  <!-- ============ WORK ============ -->
-  <section class="work" id="work" aria-labelledby="workTitle">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow mono">SELECTED WORK</p>
-        <h2 class="sec-title" id="workTitle">Four things I built.</h2>
-        <p class="sec-note">Keep scrolling. The cards stack.</p>
-      </div>
-    </div>
-
-    <div class="wrap stack" id="stack">
-
-      <article class="wk-card" id="work-kora" style="--hue:0">
-        <div class="wk-text">
-          <div class="wk-top"><span class="wk-num mono">01 / 04</span><span class="chip chip-blue mono">FOUNDER</span></div>
-          <h3 class="wk-title">Kora</h3>
-          <ul class="wkm" aria-label="Kora in numbers">
-            <li><span class="wkm-v"><b>700</b><em>+</em></span><span class="wkm-k mono">USERS</span></li>
-            <li><span class="wkm-v"><b>25</b></span><span class="wkm-k mono">THERAPY CENTERS</span></li>
-            <li><span class="wkm-v"><b>12</b></span><span class="wkm-k mono">COUNTRIES</span></li>
-          </ul>
-          <p class="wk-desc">An AI app that helps caregivers of autistic children read emotional cues. I built it for my autistic cousin, leading a team of three developers. It now supports 700+ users across 25 therapy centers in 12 countries.</p>
-          <dl class="wk-facts mono">
-            <div class="wk-fact"><dt>ORIGIN</dt><dd>Built for my autistic cousin</dd></div>
-            <div class="wk-fact"><dt>TEAM</dt><dd>Founder and lead, with three developers</dd></div>
-            <div class="wk-fact"><dt>MODEL</dt><dd>CNN-based emotion modeling, plus a conversational assistant and caregiver resources</dd></div>
-            <div class="wk-fact"><dt>RECOGNITION</dt><dd>Winner for NJ-10 in the 2025 Congressional App Challenge, displayed at the U.S. Capitol</dd></div>
-            <div class="wk-fact"><dt>BACKING</dt><dd>$7K raised plus $25K in compute credits, and a spot at Y Combinator Startup School 2026</dd></div>
-            <div class="wk-fact"><dt>PRESS</dt><dd>New Jersey Monthly, the Good News Network and Britannica's In the News, all in November 2026</dd></div>
-          </dl>
-          <div class="wk-links">
-            <a class="wk-pill mono" href="https://mciver.house.gov/media/press-releases/mciver-announces-kora-app-as-winner-of-nj-10-congressional-app-challenge" target="_blank" rel="noopener noreferrer">REP. MCIVER ANNOUNCEMENT<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-            <a class="wk-pill mono" href="https://www.congressionalappchallenge.us/25-nj10/" target="_blank" rel="noopener noreferrer">APP CHALLENGE, NJ-10<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-            <a class="wk-pill mono" href="https://njmonthly.com/articles/jersey-living/nj-teens-app-to-support-autistic-children-brought-him-all-the-way-to-capitol-hill/" target="_blank" rel="noopener noreferrer">NJ MONTHLY FEATURE<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-          </div>
-        </div>
-        <div class="wk-visual wk-visual-kora">
-          <img class="wk-shot" src="assets/photos/kora-screens.jpg" srcset="assets/photos/kora-screens-800w.jpg 800w, assets/photos/kora-screens.jpg 1600w" sizes="(max-width: 900px) 92vw, 520px" width="1600" height="672" alt="Six Kora app screens: the home page, the AI assistant, community posts, help resources, detected emotions, and a child profile" loading="lazy" decoding="async" />
-          <img class="wk-polaroid" src="assets/photos/cac-certificate-900h.jpg" srcset="assets/photos/cac-certificate-900h.jpg 559w, assets/photos/cac-certificate.jpg 994w" sizes="200px" width="559" height="900" alt="Shashank holding the Certificate of Congressional Recognition for Kora, with the first place ribbon, December 2025" loading="lazy" decoding="async" />
-          <span class="wk-stamp mono">WINNER &middot; NJ-10</span>
-        </div>
-      </article>
-
-      <article class="wk-card" id="work-lumin-ai" style="--hue:1">
-        <div class="wk-text">
-          <div class="wk-top"><span class="wk-num mono">02 / 04</span><span class="chip chip-blue mono">FOUNDER</span></div>
-          <h3 class="wk-title">Lumin AI</h3>
-          <ul class="wkm" aria-label="Lumin AI in numbers">
-            <li><span class="wkm-v"><b>15,000</b><em>+</em></span><span class="wkm-k mono">STUDENTS TAUGHT</span></li>
-            <li><span class="wkm-v"><b>5,200</b><em>+</em></span><span class="wkm-k mono">CERTIFICATES</span></li>
-            <li><span class="wkm-v"><b>52</b></span><span class="wkm-k mono">CHAPTERS</span></li>
-          </ul>
-          <p class="wk-desc">A 501(c)(3) nonprofit that teaches AI for free: a 20-module curriculum, completion certificates, and scholarships for students in small towns. 52 chapters across 16 countries, a 125+ intern team, and a 600-person hackathon. Most of my time now goes into chapter standards, training, and handoff so it keeps running long after I graduate.</p>
-          <dl class="wk-facts mono">
-            <div class="wk-fact"><dt>SCALE</dt><dd>15,000+ students taught, 5,200+ certificates issued</dd></div>
-            <div class="wk-fact"><dt>FOOTPRINT</dt><dd>52 chapters, 16 countries, a 125+ intern team</dd></div>
-            <div class="wk-fact"><dt>FUNDING</dt><dd>$19,800 raised for programs and scholarships</dd></div>
-            <div class="wk-fact"><dt>HACKATHON</dt><dd>LuminHacks, a 600-person event</dd></div>
-            <div class="wk-fact"><dt>POLICY</dt><dd>Conceived and drafted the NJ Artificial Intelligence in Education Youth Advisory Council bill, introduced in the state Senate as S4888 by Sen. Linda Greenstein on November 23, 2026</dd></div>
-          </dl>
-          <div class="wk-links">
-            <a class="wk-pill mono" href="https://www.luminlearning.org/" target="_blank" rel="noopener noreferrer">LUMINLEARNING.ORG<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-            <a class="wk-pill mono" href="https://www.njleg.state.nj.us/bill-search/2026/S4888" target="_blank" rel="noopener noreferrer">BILL S4888<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-            <a class="wk-pill mono" href="https://www.luminlearning.org/founders" target="_blank" rel="noopener noreferrer">FOUNDERS<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-            <a class="wk-pill mono" href="https://www.linkedin.com/company/lumin-ai-321" target="_blank" rel="noopener noreferrer">LINKEDIN<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-          </div>
-        </div>
-        <div class="wk-visual wk-visual-lumin">
-          <img class="wk-shot wk-shot-tall" src="assets/photos/lumin-teaching.jpg" width="1500" height="1125" alt="Shashank teaching a Lumin AI session, a full classroom watching the screen" loading="lazy" decoding="async" />
-          <img class="wk-polaroid" src="assets/photos/lumin-class-620w.jpg" width="620" height="413" alt="A Lumin AI class with hands raised" loading="lazy" decoding="async" />
-          <span class="wk-stamp mono">16 COUNTRIES</span>
-        </div>
-      </article>
-
-      <article class="wk-card" id="work-yale" style="--hue:2">
-        <div class="wk-text">
-          <div class="wk-top"><span class="wk-num mono">03 / 04</span><span class="chip chip-blue mono">RESEARCH INTERN &middot; FIRST AUTHOR</span></div>
-          <h3 class="wk-title">Yale Child Study Center</h3>
-          <ul class="wkm" aria-label="The Yale work in numbers">
-            <li><span class="wkm-v"><b>120</b><em>+</em></span><span class="wkm-k mono">HOURS OF DATA</span></li>
-            <li><span class="wkm-v"><b>40</b></span><span class="wkm-k mono">FAMILIES</span></li>
-            <li><span class="wkm-v"><b>0.80</b></span><span class="wkm-k mono">AUC, ANXIETY RISK</span></li>
-            <li><span class="wkm-v"><b>365</b><em>x</em></span><span class="wkm-k mono">SMALLER MODEL</span></li>
-          </ul>
-          <p class="wk-desc">In the Cha Lab, I build AI that models autism-related social communication differences from real parent and child interactions: 120+ hours of video, audio, and pose data from 40 families, a child-vs-adult detection module, synchrony scoring, and fusion models reaching AUC 0.80 for predicting anxiety risk in autism. It is the same question behind Kora, asked with lab data instead of an app.</p>
-          <p class="wk-desc">My first-author paper takes apart a released open-source model that scores autism severity from a child's speech. Two choices are made arbitrarily before the model sees anything: which groups of vocalizations are drawn, and what order they are listed in. Summarizing one recording a second time moves the child's score by a standard deviation of 0.385 ADOS-2 points, 0.325 from reordering alone. An order-invariant model with 3,266 parameters, against 1,190,785 in the released network, removes the ordering part entirely.</p>
-          <dl class="wk-facts mono">
-            <div class="wk-fact"><dt>LAB</dt><dd>Cha Lab, Yale Child Study Center. Mentor: Da-eun (Ellen) Lee, PhD</dd></div>
-            <div class="wk-fact"><dt>PAPER</dt><dd>"Quantifying and Reducing Nuisance Variance in Speech-Based ADOS-2 Score Estimation," with Ayur Munipalli and Ellen Lee</dd></div>
-            <div class="wk-fact"><dt>VENUE</dt><dd>IEEE MIT URTC 2026, technical paper, Technology of Humanity track. Presented October 10, 2026 at the MIT Stata Center with Ayur Munipalli, to be published in IEEE Xplore</dd></div>
-            <div class="wk-fact"><dt>FINDING</dt><dd>Re-summarizing one recording moves the released model's score by an SD of 0.385 ADOS-2 points, 0.325 from input order alone. A 3,266-parameter order-invariant model, 365x smaller, removes the ordering part</dd></div>
-          </dl>
-          <div class="wk-links">
-            <a class="wk-pill mono" href="https://medicine.yale.edu/profile/ssm223/" target="_blank" rel="noopener noreferrer">YALE PROFILE<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-            <a class="wk-pill mono" href="https://urtc.mit.edu/" target="_blank" rel="noopener noreferrer">IEEE MIT URTC<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-          </div>
-        </div>
-        <div class="wk-visual wk-visual-yale" aria-hidden="true">
-          <div class="wave" id="wave"></div>
-          <div class="wave-tag mono"><b>ADOS-2</b><span>SPEECH &rarr; SCORE</span></div>
-          <span class="wk-stamp mono">PRESENTED AT MIT &middot; OCT 10</span>
-        </div>
-      </article>
-
-      <article class="wk-card" id="work-safestrides" style="--hue:3">
-        <div class="wk-text">
-          <div class="wk-top"><span class="wk-num mono">04 / 04</span><span class="chip chip-blue mono">CO-FOUNDER</span></div>
-          <h3 class="wk-title">SafeStrides</h3>
-          <ul class="wkm" aria-label="SafeStrides in numbers">
-            <li><span class="wkm-v"><b>95</b><em>%</em></span><span class="wkm-k mono">DETECTION ACCURACY</span></li>
-            <li><span class="wkm-v"><b>200</b></span><span class="wkm-k mono">PILOT VEHICLES</span></li>
-            <li><span class="wkm-v"><b>2</b><em>nd</em></span><span class="wkm-k mono">NJ, DIAMOND CHALLENGE</span></li>
-          </ul>
-          <p class="wk-desc">A low-cost pedestrian detection retrofit for older cars: an Orange Pi running sensor fusion that warns the driver about pedestrians ahead, at 95% detection accuracy in road tests. Piloted across 200 student vehicles with the school administration and the Robbinsville Police Department, and revised from driver feedback.</p>
-          <dl class="wk-facts mono">
-            <div class="wk-fact"><dt>HARDWARE</dt><dd>Orange Pi, camera and sensor fusion</dd></div>
-            <div class="wk-fact"><dt>ACCURACY</dt><dd>95% detection in road tests</dd></div>
-            <div class="wk-fact"><dt>PILOT</dt><dd>200 student vehicles, with the school and the Robbinsville Police Department</dd></div>
-            <div class="wk-fact"><dt>COMPETITIONS</dt><dd>Blue Ocean Top 350 of 12,784 in 2025, then Top 250 of 23,000+ in 2026, and 2nd in New Jersey at Diamond Challenge</dd></div>
-          </dl>
-        </div>
-        <div class="wk-visual wk-visual-safe" aria-hidden="true">
-          <div class="radar"><i></i><i></i><i></i><span class="radar-sweep"></span><b class="radar-blip b1"></b><b class="radar-blip b2"></b></div>
-          <span class="wk-stamp mono">PEDESTRIAN AHEAD</span>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ============ THE CLASSROOM ============ -->
-  <section class="band" id="classroom" aria-labelledby="bandTitle">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow mono">THE CLASSROOMS</p>
-        <h2 class="sec-title" id="bandTitle">The room changes.<br />The first question never does.</h2>
-        <p class="sec-note">Nine frames from Lumin AI sessions in different classrooms, auditoriums and cities.</p>
-      </div>
-    </div>
-
-    <div class="cr reveal d1" id="crClass">
-      <div class="cr-view">
-        <div class="cr-track" id="crTrack" role="group" aria-roledescription="carousel" aria-label="Lumin AI teaching photos from different classrooms, nine frames">
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Photo 1 of 9" style="--r: 1.354">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-label="Open photo 1 of 9: the first question of class">
-                <span class="cr-shot">
-                  <img src="assets/photos/lumin/IMG_8320-2.jpg" alt="A classroom of students with their hands raised, the screen behind them asking how many of you have heard of AI" srcset="assets/photos/lumin/IMG_8320-2-400w.jpg 400w, assets/photos/lumin/IMG_8320-2-800w.jpg 800w, assets/photos/lumin/IMG_8320-2-1200w.jpg 1200w, assets/photos/lumin/IMG_8320-2.jpg 1500w" sizes="(max-width: 720px) 84vw, 560px" loading="lazy" decoding="async" width="1500" height="1108" />
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>01</b><span>THE FIRST QUESTION</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Photo 2 of 9" style="--r: 1.360">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-label="Open photo 2 of 9: explaining what AI already is, in another classroom">
-                <span class="cr-shot">
-                  <img src="assets/photos/lumin/IMG_8321-2.jpg" alt="Shashank Madala mid lecture at a Lumin AI session, beside a slide explaining AI through Swiggy, YouTube Shorts and Netflix" loading="lazy" decoding="async" width="1500" height="1103" sizes="(max-width: 720px) 84vw, 560px" srcset="assets/photos/lumin/IMG_8321-2-400w.jpg 400w, assets/photos/lumin/IMG_8321-2-800w.jpg 800w, assets/photos/lumin/IMG_8321-2-1200w.jpg 1200w, assets/photos/lumin/IMG_8321-2.jpg 1500w" />
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>02</b><span>SWIGGY, SHORTS, NETFLIX</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Photo 3 of 9" style="--r: 1.360">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-label="Open photo 3 of 9: defining artificial intelligence">
-                <span class="cr-shot">
-                  <img src="assets/photos/lumin/IMG_8314-2.jpg" alt="Shashank presenting the definition of artificial intelligence on a stage decorated with balloons" srcset="assets/photos/lumin/IMG_8314-2-400w.jpg 400w, assets/photos/lumin/IMG_8314-2-800w.jpg 800w, assets/photos/lumin/IMG_8314-2-1200w.jpg 1200w, assets/photos/lumin/IMG_8314-2.jpg 1500w" sizes="(max-width: 720px) 84vw, 560px" loading="lazy" decoding="async" width="1500" height="1103" />
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>03</b><span>DEFINING IT</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Photo 4 of 9" style="--r: 0.7587">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-label="Open photo 4 of 9: how AI is used in jobs">
-                <span class="cr-shot">
-                  <img src="assets/photos/lumin/IMG_8317.jpg" alt="Shashank holding a microphone beside a slide reading how is AI used in jobs, and future" srcset="assets/photos/lumin/IMG_8317-400w.jpg 400w, assets/photos/lumin/IMG_8317-800w.jpg 800w, assets/photos/lumin/IMG_8317.jpg 1138w" sizes="(max-width: 720px) 84vw, 320px" loading="lazy" decoding="async" width="1138" height="1500" />
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>04</b><span>AI AND JOBS</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Photo 5 of 9" style="--r: 0.7667">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-label="Open photo 5 of 9: a full classroom at another school">
-                <span class="cr-shot">
-                  <img src="assets/photos/lumin/IMG_8319.jpg" alt="A full classroom of students in white uniforms watching the screen at the front of the room" srcset="assets/photos/lumin/IMG_8319-400w.jpg 400w, assets/photos/lumin/IMG_8319-800w.jpg 800w, assets/photos/lumin/IMG_8319.jpg 1150w" sizes="(max-width: 720px) 84vw, 320px" loading="lazy" decoding="async" width="1150" height="1500" />
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>05</b><span>ANOTHER FULL ROOM</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Photo 6 of 9" style="--r: 1.788">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-label="Open photo 6 of 9: an auditorium session">
-                <span class="cr-shot">
-                  <img src="assets/photos/lumin/IMG_8315.jpg" alt="Wide view of an auditorium, rows of seated students facing the stage with Shashank presenting" srcset="assets/photos/lumin/IMG_8315-400w.jpg 400w, assets/photos/lumin/IMG_8315-800w.jpg 800w, assets/photos/lumin/IMG_8315-1200w.jpg 1200w, assets/photos/lumin/IMG_8315.jpg 1500w" sizes="(max-width: 720px) 84vw, 740px" loading="lazy" decoding="async" width="1500" height="839" />
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>06</b><span>AN AUDITORIUM</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Photo 7 of 9" style="--r: 1.359">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-label="Open photo 7 of 9: students listening">
-                <span class="cr-shot">
-                  <img src="assets/photos/lumin/IMG_8324-2.jpg" alt="Students seated near the front of the room, listening during a session" srcset="assets/photos/lumin/IMG_8324-2-400w.jpg 400w, assets/photos/lumin/IMG_8324-2-800w.jpg 800w, assets/photos/lumin/IMG_8324-2-1200w.jpg 1200w, assets/photos/lumin/IMG_8324-2.jpg 1500w" sizes="(max-width: 720px) 84vw, 560px" loading="lazy" decoding="async" width="1500" height="1104" />
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>07</b><span>FRONT ROW</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Photo 8 of 9" style="--r: 1.518">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-label="Open photo 8 of 9: a chapter class at another school">
-                <span class="cr-shot">
-                  <img src="assets/photos/lumin/IMG_8316.jpg" alt="Group photo of a class in blue uniforms with Shashank standing in the aisle" srcset="assets/photos/lumin/IMG_8316-400w.jpg 400w, assets/photos/lumin/IMG_8316-800w.jpg 800w, assets/photos/lumin/IMG_8316-1200w.jpg 1200w, assets/photos/lumin/IMG_8316.jpg 1500w" sizes="(max-width: 720px) 84vw, 630px" loading="lazy" decoding="async" width="1500" height="988" />
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>08</b><span>A CHAPTER CLASS</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Photo 9 of 9" style="--r: 2.190">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-label="Open photo 9 of 9: a class group photo">
-                <span class="cr-shot">
-                  <img src="assets/photos/lumin/IMG_8325-2.jpg" alt="Group photo with one class, Shashank seated in the middle of the front row" srcset="assets/photos/lumin/IMG_8325-2-400w.jpg 400w, assets/photos/lumin/IMG_8325-2-800w.jpg 800w, assets/photos/lumin/IMG_8325-2-1200w.jpg 1200w, assets/photos/lumin/IMG_8325-2.jpg 1500w" sizes="(max-width: 720px) 84vw, 900px" loading="lazy" decoding="async" width="1500" height="685" />
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>09</b><span>GROUP PHOTO</span></figcaption>
-            </figure>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="wrap cr-bar">
-        <div class="cr-nav">
-          <button class="cr-btn" type="button" id="crPrev" aria-label="Previous photo"><svg class="ico" width="14" height="14" aria-hidden="true"><use href="#i-prev"/></svg></button>
-          <button class="cr-btn" type="button" id="crNext" aria-label="Next photo"><svg class="ico" width="14" height="14" aria-hidden="true"><use href="#i-next"/></svg></button>
-        </div>
-        <div class="cr-dots" id="crDots" role="group" aria-label="Jump to a photo">
-          <button class="cr-dot" type="button" data-i="0" aria-label="Photo 1 of 9" aria-current="true"></button>
-          <button class="cr-dot" type="button" data-i="1" aria-label="Photo 2 of 9"></button>
-          <button class="cr-dot" type="button" data-i="2" aria-label="Photo 3 of 9"></button>
-          <button class="cr-dot" type="button" data-i="3" aria-label="Photo 4 of 9"></button>
-          <button class="cr-dot" type="button" data-i="4" aria-label="Photo 5 of 9"></button>
-          <button class="cr-dot" type="button" data-i="5" aria-label="Photo 6 of 9"></button>
-          <button class="cr-dot" type="button" data-i="6" aria-label="Photo 7 of 9"></button>
-          <button class="cr-dot" type="button" data-i="7" aria-label="Photo 8 of 9"></button>
-          <button class="cr-dot" type="button" data-i="8" aria-label="Photo 9 of 9"></button>
-        </div>
-        <p class="cr-count mono" id="crCount" aria-hidden="true"><b>01</b> / 09</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ HONORS ============ -->
-  <section class="honors" id="honors" aria-labelledby="honorsTitle">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow mono">HONORS</p>
-        <h2 class="sec-title" id="honorsTitle">Receipts.</h2>
-      </div>
-
-      <div class="hn" id="receipt">
-        <div class="hn-bar reveal">
-          <div class="hn-lens" role="radiogroup" aria-label="Filter honors by scope">
-            <button type="button" class="fchip" data-hb="all" role="radio" aria-checked="true">All<i class="fchip-n mono"></i></button>
-            <button type="button" class="fchip" data-hb="INTL" role="radio" aria-checked="false">International<i class="fchip-n mono"></i></button>
-            <button type="button" class="fchip" data-hb="NATL" role="radio" aria-checked="false">National<i class="fchip-n mono"></i></button>
-            <button type="button" class="fchip" data-hb="STATE" role="radio" aria-checked="false">State<i class="fchip-n mono"></i></button>
-          </div>
-          <p class="hn-tally mono" id="hbTally" aria-live="polite"></p>
-        </div>
-
-        <ul class="hn-grid" id="hbGrid">
-
-          <li class="hn-cell hn-lead reveal" data-hb="NATL">
-            <div class="hn-card">
-              <p class="hn-top mono"><b>NATL</b><i class="hn-org">Coca-Cola Scholars Foundation &middot; NOV 2026</i><em class="hn-new">NEW</em></p>
-              <p class="hn-name"><span>2027 Coca-Cola Scholars <i class="hn-hi">semifinalist</i></span></p>
-              <p class="hn-note">One of 1,227 semifinalists chosen from more than 113,000 applicants nationwide.</p>
-              <p class="hn-proof">
-                <a class="hn-link mono" href="https://www.coca-colascholarsfoundation.org/2027-semifinalists/" target="_blank" rel="noopener noreferrer">THE 2027 SEMIFINALISTS<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-              </p>
-            </div>
-          </li>
-
-          <li class="hn-cell hn-lead reveal" data-hb="INTL">
-            <div class="hn-card">
-              <p class="hn-top mono"><b>INTL</b><i class="hn-org">IEEE MIT URTC &middot; OCT 2026</i></p>
-              <p class="hn-name"><span>First-author technical paper, <i class="hn-hi">presented at MIT</i></span></p>
-              <p class="hn-note">"Quantifying and Reducing Nuisance Variance in Speech-Based ADOS-2 Score Estimation," with Ayur Munipalli and Da-eun (Ellen) Lee, PhD. Presented October 10, 2026 in the Technology of Humanity track, to be published in IEEE Xplore.</p>
-              <p class="hn-proof">
-                <a class="hn-link mono" href="https://urtc.mit.edu/" target="_blank" rel="noopener noreferrer">URTC<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-              </p>
-            </div>
-          </li>
-
-          <li class="hn-cell hn-lead reveal" data-hb="INTL">
-            <div class="hn-card">
-              <p class="hn-top mono"><b>INTL</b><i class="hn-org">International Economics Olympiad &middot; 2026</i></p>
-              <p class="hn-name"><span>Team USA, International Economics Olympiad</span></p>
-              <p class="hn-note">One of five students on the United States team in Shenzhen. Team USA placed <i class="hn-hi">6th of 52 countries</i> in the business case competition.</p>
-              <p class="hn-proof">
-                <a class="hn-link mono" href="https://trentonjournal.com/robbinsville-high-school-students-team-placed-6th-of-52-countries-in-international-economics-olympiad/" target="_blank" rel="noopener noreferrer">TRENTON JOURNAL<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-                <a class="hn-link mono" href="https://www.newjerseystage.com/articles2/2026/07/23/two-new-jersey-students-among-five-to-represent-usa-at-2026-international-economics-olympiad-in-china/" target="_blank" rel="noopener noreferrer">NEW JERSEY STAGE<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-              </p>
-            </div>
-          </li>
-
-          <li class="hn-cell hn-lead reveal" data-hb="NATL">
-            <div class="hn-card">
-              <p class="hn-top mono"><b>NATL</b><i class="hn-org">U.S. House of Representatives &middot; 2025</i></p>
-              <p class="hn-name"><span>Congressional App Challenge winner, NJ-10</span></p>
-              <p class="hn-note">Kora won New Jersey's 10th District, announced by the office of Rep. LaMonica McIver, and was displayed at the U.S. Capitol.</p>
-              <p class="hn-proof">
-                <a class="hn-link mono" href="https://www.congressionalappchallenge.us/25-nj10/" target="_blank" rel="noopener noreferrer">WINNER PAGE<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-                <a class="hn-link mono" href="https://mciver.house.gov/media/press-releases/mciver-announces-kora-app-as-winner-of-nj-10-congressional-app-challenge" target="_blank" rel="noopener noreferrer">REP. MCIVER'S OFFICE<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-              </p>
-            </div>
-          </li>
-
-          <li class="hn-cell hn-lead hn-ticket reveal" data-hb="NATL">
-            <div class="hn-card">
-              <p class="hn-top mono"><b>NATL</b><i class="hn-org">Y Combinator &middot; JUL 2026</i></p>
-              <p class="hn-name"><span>Startup School 2026, <i class="hn-hi">selected from 30,000+</i> applicants</span></p>
-              <p class="hn-note">Two days at Chase Center in San Francisco, July 25 and 26, with 6,000+ founders and engineers.</p>
-              <img class="hn-img" src="assets/photos/yc-ticket.jpg" width="1200" height="907" alt="Y Combinator Startup School 2026 ticket for Shashank Madala, Chase Center, SF, July 25 to 26" loading="lazy" decoding="async" />
-            </div>
-          </li>
-
-          <li class="hn-cell hn-lead reveal" data-hb="INTL">
-            <div class="hn-card">
-              <p class="hn-top mono"><b>INTL</b><i class="hn-org">Purple Comet! Math Meet</i></p>
-              <p class="hn-name"><span>Perfect score, <i class="hn-hi">1st worldwide</i></span></p>
-              <p class="hn-note">A perfect score and first place among 825 teams, and first in New Jersey twice.</p>
-            </div>
-          </li>
-
-          <li class="hn-cell hn-lead reveal" data-hb="NATL">
-            <div class="hn-card">
-              <p class="hn-top mono"><b>NATL</b><i class="hn-org">USA Computing Olympiad</i></p>
-              <p class="hn-name"><span>USACO <i class="hn-hi">Gold Division</i></span></p>
-              <p class="hn-note">Promoted through Bronze and Silver to Gold, the division below Platinum.</p>
-            </div>
-          </li>
-
-          <li class="hn-cell hn-lead reveal" data-hb="NATL">
-            <div class="hn-card">
-              <p class="hn-top mono"><b>NATL</b><i class="hn-org">American Mathematics Competitions &middot; 2026</i></p>
-              <p class="hn-name"><span>AMC 12B Honor Roll, <i class="hn-hi">top 5%</i></span></p>
-              <p class="hn-note">Scored 129 out of 150 and qualified for the AIME.</p>
-            </div>
-          </li>
-
-          <li class="hn-cell hn-lead reveal" data-hb="NATL">
-            <div class="hn-card">
-              <p class="hn-top mono"><b>NATL</b><i class="hn-org">Founders, Inc.</i></p>
-              <p class="hn-name"><span>Night Hack III, <i class="hn-hi">Top 5 of 127</i> shipped projects</span></p>
-              <p class="hn-note">One of five finalists in a five-hour, invite-only build competition. 127 projects shipped, selected from nearly 1,000 signups.</p>
-            </div>
-          </li>
-
-          <li class="hn-cell reveal" data-hb="INTL">
-            <div class="hn-card">
-              <p class="hn-top mono"><b>INTL</b></p>
-              <p class="hn-name"><span>Blue Ocean, <i class="hn-hi">Top 350, then Top 250</i> of 23,000+</span></p>
-            </div>
-          </li>
-
-          <li class="hn-cell reveal" data-hb="INTL">
-            <div class="hn-card">
-              <p class="hn-top mono"><b>INTL</b></p>
-              <p class="hn-name"><span>EconBowl, <i class="hn-hi">4th of 263 teams</i> in 2025, 7th nationally in 2026</span></p>
-            </div>
-          </li>
-
-          <li class="hn-cell reveal" data-hb="NATL">
-            <div class="hn-card">
-              <p class="hn-top mono"><b>NATL</b></p>
-              <p class="hn-name"><span>Presidential Volunteer Service Award, <i class="hn-hi">Gold</i>, 500+ hours</span></p>
-            </div>
-          </li>
-
-          <li class="hn-cell reveal" data-hb="NATL">
-            <div class="hn-card">
-              <p class="hn-top mono"><b>NATL</b></p>
-              <p class="hn-name"><span>National Merit Commended Scholar, 2027 program</span></p>
-              <p class="hn-proof">
-                <a class="hn-link mono" href="https://www.tapinto.net/towns/hamilton-and-robbinsville/articles/20-robbinsville-high-school-students-celebrated-for-academic-promise" target="_blank" rel="noopener noreferrer">TAPINTO<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-              </p>
-            </div>
-          </li>
-
-          <li class="hn-cell reveal" data-hb="STATE">
-            <div class="hn-card">
-              <p class="hn-top mono"><b>STATE</b></p>
-              <p class="hn-name"><span>National Economics Challenge, <i class="hn-hi">2nd in NJ</i> of 400+</span></p>
-            </div>
-          </li>
-
-          <li class="hn-cell reveal" data-hb="STATE">
-            <div class="hn-card">
-              <p class="hn-top mono"><b>STATE</b></p>
-              <p class="hn-name"><span>Diamond Challenge, <i class="hn-hi">2nd in NJ</i>, advanced to the international second round</span></p>
-            </div>
-          </li>
-
+    <article class="entry">
+      <div class="e-logo"><span class="e-ini serif show">S</span></div>
+      <div class="e-body">
+        <h3 class="e-title serif">SafeStrides</h3>
+        <p class="e-meta mono">CO-FOUNDER &middot; 2025 TO 2026</p>
+        <ul class="e-list">
+          <li>An Orange Pi sensor-fusion retrofit that warns drivers of older cars about pedestrians ahead, <b>95% detection</b> in road tests. Piloted in 200 student cars with the Robbinsville Police Department.</li>
+          <li>Blue Ocean: Top 350 of 12,784 in 2025, then Top 250 of 23,000+ in 2026. Diamond Challenge: 2nd in New Jersey.</li>
         </ul>
       </div>
-    </div>
+    </article>
   </section>
 
-  <!-- ============ RECOGNITION ============ -->
-  <section class="recog" id="recognition" aria-labelledby="recogTitle">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow mono">RECOGNITION</p>
-        <h2 class="sec-title" id="recogTitle">Paper trail.</h2>
-        <p class="sec-note">Citations, resolutions, proclamations, and letters from the offices that represent New Jersey.</p>
-      </div>
-    </div>
+  <!-- ============ 02 EDUCATION ============ -->
+  <section class="sec" id="education" aria-labelledby="eduTitle">
+    <header class="sec-head">
+      <span class="sec-n mono">02</span>
+      <h2 class="sec-title serif" id="eduTitle">Education<i>.</i></h2>
+      <span class="sec-d serif">where I've studied</span>
+    </header>
 
-    <div class="cr cr-fan reveal d1" id="recogCr">
-      <div class="cr-view">
-        <div class="cr-track" id="rcrTrack" role="group" aria-roledescription="carousel" aria-label="Recognition documents, eleven frames">
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Document 1 of 11" style="--r: 1.343; --rot: -2.2deg">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-haspopup="dialog" aria-label="Open document 1 of 11: the Certificate of Congressional Recognition from Representative LaMonica McIver">
-                <span class="cr-shot">
-                  <img src="assets/docs/us-house-recognition.jpg" alt="Certificate of Congressional Recognition from the United States House of Representatives, presented by Rep. LaMonica McIver" width="1800" height="1340" loading="lazy" decoding="async">
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>01</b><span>CONGRESSIONAL RECOGNITION &middot; U.S. HOUSE</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Document 2 of 11" style="--r: 0.773; --rot: 1.6deg">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-haspopup="dialog" aria-label="Open document 2 of 11: the letter of congratulations from Representative Herb Conaway">
-                <span class="cr-shot">
-                  <img src="assets/docs/us-house-conaway-letter.jpg" alt="Letter of congratulations from U.S. Representative Herb Conaway, Jr., MD of New Jersey's Third District, dated October 5, 2026, on representing the United States at the 2026 International Economics Olympiad" width="1391" height="1800" loading="lazy" decoding="async">
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>02</b><span>LETTER &middot; REP. HERB CONAWAY, U.S. HOUSE</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Document 3 of 11" style="--r: 1.285; --rot: -1.4deg">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-haspopup="dialog" aria-label="Open document 3 of 11: the Certificate of Special Congressional Recognition from Senator Andy Kim">
-                <span class="cr-shot">
-                  <img src="assets/docs/us-senate-kim-recognition.jpg" alt="Certificate of Special Congressional Recognition from U.S. Senator Andy Kim for being selected to represent the United States at the 2026 International Economics Olympiad in Shenzhen, China" width="2168" height="1688" loading="lazy" decoding="async">
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>03</b><span>SPECIAL RECOGNITION &middot; SEN. ANDY KIM</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Document 4 of 11" style="--r: 0.764; --rot: 2deg">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-haspopup="dialog" aria-label="Open document 4 of 11: the letter of congratulations from Governor Mikie Sherrill">
-                <span class="cr-shot">
-                  <img src="assets/docs/nj-sherrill-letter.jpg" alt="Letter of congratulations from Governor Mikie Sherrill of the State of New Jersey for representing the United States at the 2026 International Economics Olympiad" width="1764" height="2308" loading="lazy" decoding="async">
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>04</b><span>LETTER &middot; GOV. MIKIE SHERRILL</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Document 5 of 11" style="--r: 0.796; --rot: -1.8deg">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-haspopup="dialog" aria-label="Open document 5 of 11: the joint legislative resolution from the New Jersey Legislature">
-                <span class="cr-shot">
-                  <img src="assets/docs/nj-joint-resolution.jpg" alt="Joint legislative resolution of the New Jersey Senate and General Assembly" width="1432" height="1800" loading="lazy" decoding="async">
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>05</b><span>JOINT RESOLUTION &middot; N.J. LEGISLATURE</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Document 6 of 11" style="--r: 0.597; --rot: 1.2deg">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-haspopup="dialog" aria-label="Open document 6 of 11: the joint proclamation from Mercer County">
-                <span class="cr-shot">
-                  <img src="assets/docs/mercer-proclamation.jpg" alt="Joint proclamation from the Mercer County Executive and Board of County Commissioners" width="1074" height="1800" loading="lazy" decoding="async">
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>06</b><span>JOINT PROCLAMATION &middot; MERCER COUNTY</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Document 7 of 11" style="--r: 1.296; --rot: -2deg">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-haspopup="dialog" aria-label="Open document 7 of 11: the Senate and General Assembly citation from the 24th District">
-                <span class="cr-shot">
-                  <img src="assets/docs/nj-24th-citation.jpg" alt="New Jersey Senate and General Assembly citation from the 24th Legislative District" width="1800" height="1389" loading="lazy" decoding="async">
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>07</b><span>CITATION &middot; 24TH DISTRICT</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Document 8 of 11" style="--r: 1.329; --rot: 1.5deg">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-haspopup="dialog" aria-label="Open document 8 of 11: the Senate citation from Senator Angela McKnight of the 31st District">
-                <span class="cr-shot">
-                  <img src="assets/docs/nj-mcknight-citation.jpg" alt="New Jersey Senate citation from Senator Angela V. McKnight of the 31st Legislative District, dated September 3, 2026, congratulating Shashank Madala on representing New Jersey and the USA" width="1800" height="1355" loading="lazy" decoding="async">
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>08</b><span>SENATE CITATION &middot; SEN. ANGELA MCKNIGHT</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Document 9 of 11" style="--r: 1.361; --rot: -1.2deg">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-haspopup="dialog" aria-label="Open document 9 of 11: the General Assembly citation from Assemblywoman Katie Brennan">
-                <span class="cr-shot">
-                  <img src="assets/docs/nj-brennan-citation.jpg" alt="New Jersey General Assembly citation from Assemblywoman Katie Brennan" width="1800" height="1323" loading="lazy" decoding="async">
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>09</b><span>CITATION &middot; ASW. KATIE BRENNAN</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Document 10 of 11" style="--r: 0.773; --rot: 1.8deg">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-haspopup="dialog" aria-label="Open document 10 of 11: the letter of congratulations from Senator Paul Sarlo">
-                <span class="cr-shot">
-                  <img src="assets/docs/nj-sarlo-letter.jpg" alt="Letter of congratulations from Senator Paul A. Sarlo of the New Jersey Senate" width="1391" height="1800" loading="lazy" decoding="async">
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>10</b><span>LETTER &middot; SEN. PAUL SARLO</span></figcaption>
-            </figure>
-          </div>
-
-          <div class="cr-slide" role="group" aria-roledescription="slide" aria-label="Document 11 of 11" style="--r: 0.773; --rot: -1.6deg">
-            <figure class="cr-fig">
-              <button class="cr-hit" type="button" aria-haspopup="dialog" aria-label="Open document 11 of 11: the letter of congratulations from Mayor Jim Cahill of New Brunswick">
-                <span class="cr-shot">
-                  <img src="assets/docs/nb-cahill-letter.jpg" alt="Letter of congratulations from Mayor Jim Cahill of the City of New Brunswick" width="1391" height="1800" loading="lazy" decoding="async">
-                  <span class="cr-open mono" aria-hidden="true">OPEN</span>
-                </span>
-              </button>
-              <figcaption class="cr-cap mono"><b>11</b><span>LETTER &middot; MAYOR CAHILL, NEW BRUNSWICK</span></figcaption>
-            </figure>
-          </div>
-
+    <article class="entry">
+      <div class="e-logo"><img class="fav" data-domain="ycombinator.com" alt="" width="64" height="64" loading="lazy" /><span class="e-ini serif">Y</span></div>
+      <div class="e-body">
+        <h3 class="e-title serif">Y Combinator</h3>
+        <p class="e-meta mono">STARTUP SCHOOL 2026 &middot; JULY 25 AND 26 &middot; CHASE CENTER, SAN FRANCISCO</p>
+        <ul class="e-list">
+          <li>Selected from <b>30,000+ applicants</b> for two days with 6,000+ founders and engineers, and $25K in compute credits for Kora.</li>
+        </ul>
+        <div class="e-thumbs">
+          <button class="th th-wide" type="button" data-src="assets/photos/yc-ticket.jpg" data-cap="Y Combinator Startup School 2026 ticket"><img src="assets/photos/yc-ticket.jpg" alt="The Startup School ticket" loading="lazy" width="1200" height="907" /></button>
         </div>
       </div>
+    </article>
 
-      <div class="wrap cr-bar">
-        <div class="cr-nav">
-          <button class="cr-btn" type="button" id="rcrPrev" aria-label="Previous document"><svg class="ico" width="14" height="14" aria-hidden="true"><use href="#i-prev"/></svg></button>
-          <button class="cr-btn" type="button" id="rcrNext" aria-label="Next document"><svg class="ico" width="14" height="14" aria-hidden="true"><use href="#i-next"/></svg></button>
-        </div>
-        <div class="cr-dots" id="rcrDots" role="group" aria-label="Jump to a document">
-          <button class="cr-dot" type="button" data-i="0" aria-label="Document 1 of 11" aria-current="true"></button>
-          <button class="cr-dot" type="button" data-i="1" aria-label="Document 2 of 11"></button>
-          <button class="cr-dot" type="button" data-i="2" aria-label="Document 3 of 11"></button>
-          <button class="cr-dot" type="button" data-i="3" aria-label="Document 4 of 11"></button>
-          <button class="cr-dot" type="button" data-i="4" aria-label="Document 5 of 11"></button>
-          <button class="cr-dot" type="button" data-i="5" aria-label="Document 6 of 11"></button>
-          <button class="cr-dot" type="button" data-i="6" aria-label="Document 7 of 11"></button>
-          <button class="cr-dot" type="button" data-i="7" aria-label="Document 8 of 11"></button>
-          <button class="cr-dot" type="button" data-i="8" aria-label="Document 9 of 11"></button>
-          <button class="cr-dot" type="button" data-i="9" aria-label="Document 10 of 11"></button>
-          <button class="cr-dot" type="button" data-i="10" aria-label="Document 11 of 11"></button>
-        </div>
-        <p class="cr-count mono" id="rcrCount" aria-hidden="true"><b>01</b> / 11</p>
+    <article class="entry">
+      <div class="e-logo"><img class="fav" data-domain="globalscholars.yale.edu" alt="" width="64" height="64" loading="lazy" /><span class="e-ini serif">Y</span></div>
+      <div class="e-body">
+        <h3 class="e-title serif">Yale Young Global Scholars</h3>
+        <p class="e-meta mono">INNOVATIONS IN SCIENCE &amp; TECHNOLOGY &middot; SUMMER 2025</p>
+        <ul class="e-list">
+          <li>Proposed and led a four-person capstone on how sound and light affect emotion recognition in autistic children, presented at the closing symposium.</li>
+        </ul>
       </div>
-    </div>
+    </article>
 
-    <div class="wrap">
-      <ol class="recog-list reveal" aria-label="Further official recognitions">
-        <li class="recog-row">
-          <span class="recog-n mono">01</span>
-          <p class="recog-who">Sen. Shirley Turner<i class="recog-org">N.J. Senate</i></p>
-          <p class="recog-what mono">LEGISLATIVE CITATION</p>
-        </li>
-        <li class="recog-row">
-          <span class="recog-n mono">02</span>
-          <p class="recog-who">Sen. Holly Schepisi<i class="recog-org">N.J. Senate</i></p>
-          <p class="recog-what mono">WRITTEN CONGRATULATIONS</p>
-        </li>
-        <li class="recog-row">
-          <span class="recog-n mono">03</span>
-          <p class="recog-who">Asw. Tennille McCoy<i class="recog-org">N.J. General Assembly</i></p>
-          <p class="recog-what mono">WRITTEN CONGRATULATIONS</p>
-        </li>
-        <li class="recog-row">
-          <span class="recog-n mono">04</span>
-          <p class="recog-who">Asw. Carol Murphy<i class="recog-org">N.J. General Assembly</i></p>
-          <p class="recog-what mono">CEREMONIAL RESOLUTION</p>
-        </li>
-      </ol>
-    </div>
+    <article class="entry">
+      <div class="e-logo"><span class="e-ini serif show">R</span></div>
+      <div class="e-body">
+        <h3 class="e-title serif">Robbinsville High School</h3>
+        <p class="e-meta mono">CLASS OF 2027 &middot; ROBBINSVILLE, NJ</p>
+        <ul class="e-list">
+          <li>Senior year: Multivariable Calculus, AP Physics C, AP Statistics, plus Linear Algebra and Differential Equations dual-enrolled at Mercer County Community College. Varsity tennis.</li>
+        </ul>
+      </div>
+    </article>
+
+    <p class="also mono"><span>ALSO</span>Lead Telugu teacher at Manabadi Telugu School, 50+ kids every weekend &middot; recreation and social-skills sessions for autistic kids and their families &middot; peer coach to 40+ tennis teammates</p>
   </section>
 
-  <!-- ============ PRESS ============ -->
-  <section class="press" id="press" aria-labelledby="pressTitle">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow mono">PRESS</p>
-        <h2 class="sec-title" id="pressTitle">In the news.</h2>
-        <p class="sec-note mono" id="pressCount" aria-live="polite"></p>
-      </div>
-      <div class="press-tools reveal">
-        <div class="press-filters" role="radiogroup" aria-label="Filter coverage by topic">
-          <button type="button" class="fchip" data-pf="all" role="radio" aria-checked="true">All<i class="fchip-n mono"></i></button>
-          <button type="button" class="fchip" data-pf="kora" role="radio" aria-checked="false">Kora<i class="fchip-n mono"></i></button>
-          <button type="button" class="fchip" data-pf="ieo" role="radio" aria-checked="false">IEO<i class="fchip-n mono"></i></button>
-          <button type="button" class="fchip" data-pf="bylines" role="radio" aria-checked="false">Bylines<i class="fchip-n mono"></i></button>
-          <button type="button" class="fchip" data-pf="profiles" role="radio" aria-checked="false">Profiles<i class="fchip-n mono"></i></button>
-        </div>
-      </div>
+  <!-- ============ 03 RECOGNITION ============ -->
+  <section class="sec" id="recognition" aria-labelledby="recTitle">
+    <header class="sec-head">
+      <span class="sec-n mono">03</span>
+      <h2 class="sec-title serif" id="recTitle">Recognition<i>.</i></h2>
+      <span class="sec-d serif">the receipts</span>
+    </header>
 
-      <div class="press-grid" id="pressGrid">
-
-        <div class="press-cell is-feature" data-pf="kora profiles">
-          <a class="press-card press-feature reveal" href="https://njmonthly.com/articles/jersey-living/nj-teens-app-to-support-autistic-children-brought-him-all-the-way-to-capitol-hill/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>NEW JERSEY MONTHLY</span><span>NOV 2026</span></div>
-            <h3>NJ Teen's App to Support Autistic Children Brought Him All the Way to Capitol Hill</h3>
-            <p class="press-peek">"Shashank Madala, 17, never set out to build an award-winning app." A feature on Kora in the November 2026 issue, by Natalie Civadelic.</p>
-            <span class="press-cta mono">READ THE FEATURE<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-feature" data-pf="ieo">
-          <a class="press-card press-video reveal" href="https://www.youtube.com/watch?v=sSvPNFsBA1A" target="_blank" rel="noopener">
-            <span class="pv-shot">
-              <img src="assets/photos/itv-gold-interview.jpg" alt="Shashank Madala on the ITV Gold set, lower third reading Team USA at the 2026 International Economics Olympiad" width="1280" height="720" loading="lazy" decoding="async">
-              <span class="pv-play" aria-hidden="true"><svg class="ico" width="18" height="18"><use href="#i-play"/></svg></span>
-              <span class="pv-badge mono" aria-hidden="true">INTERVIEW</span>
-            </span>
-            <span class="pv-body">
-              <span class="press-top mono"><span>ITV GOLD &middot; FACE TO FACE</span><span>AUG 2026</span></span>
-              <h3>Face to Face with Shashank Madala | Team USA at the 2026 Int'l Economics Olympiad</h3>
-              <p class="press-peek">A sit-down on the road to Shenzhen: how Team USA prepared, what the business case competition actually asked of them, and what came after the 6th-place finish.</p>
-              <span class="press-cta mono">WATCH THE INTERVIEW<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-            </span>
-          </a>
-        </div>
-
-        <div class="press-cell is-feat" data-pf="kora">
-          <a class="press-card reveal" href="https://www.goodnewsnetwork.org/15-yo-teaches-himself-machine-learning-to-build-app-that-interprets-autistic-communication/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>GOOD NEWS NETWORK</span><span>NOV 2026</span></div>
-            <h3>Interpreting Autistic Cues Is Difficult, a Teen Built an App That's Helping Hundreds of Families</h3>
-            <p class="press-peek">"His solution has more than 700 users in 12 countries, reaching families through autism therapy centers, all while remaining free."</p>
-            <span class="press-cta mono">READ THE STORY<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-feat" data-pf="kora bylines">
-          <a class="press-card reveal d1" href="https://siliconeer.com/current/decoding-autism-teaching-app-to-say-maybe/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>SILICONEER &middot; BYLINE</span><span>OCT 2026</span></div>
-            <h3>Decoding Autism: Teaching an App to Say "Maybe"</h3>
-            <p class="press-peek">My essay for Siliconeer's Sept-Oct 2026 print issue, on why Kora is built to hedge instead of diagnose.</p>
-            <span class="press-cta mono">READ THE ESSAY<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-feat" data-pf="kora">
-          <a class="press-card reveal d2" href="https://news.eb.com/level2/teen-creates-app-to-help-kids/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>ENCYCLOPAEDIA BRITANNICA &middot; IN THE NEWS</span><span>NOV 2026</span></div>
-            <h3>Teen Creates App to Help Kids</h3>
-            <p class="press-peek">"Shashank Madala's app helps adults communicate with children who are autistic." Britannica's weekly current-events feature for students, published at three reading levels.</p>
-            <span class="press-cta mono">READ THE STORY<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-feat" data-pf="kora">
-          <a class="press-card reveal" href="https://mciver.house.gov/media/press-releases/mciver-announces-kora-app-as-winner-of-nj-10-congressional-app-challenge" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>OFFICE OF REP. LAMONICA MCIVER</span><span>JAN 2026</span></div>
-            <h3>McIver Announces "Kora" App as Winner of NJ-10 Congressional App Challenge</h3>
-            <p class="press-peek">"a shared value of using technology to improve the lives of their community"</p>
-            <span class="press-cta mono">READ THE RELEASE<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-feat" data-pf="kora bylines">
-          <a class="press-card reveal d1" href="https://autismspectrumnews.org/designing-for-the-gap-not-the-child-what-changes-when-assistive-technology-asks-the-adult-to-learn/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>AUTISM SPECTRUM NEWS &middot; BYLINE</span><span>AUG 2026</span></div>
-            <h3>Designing for the Gap, Not the Child: What Changes When Assistive Technology Asks the Adult to Learn</h3>
-            <p class="press-peek">"My cousin did not need to become more legible. The adults around him needed to become better readers."</p>
-            <span class="press-cta mono">READ THE ESSAY<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-feat" data-pf="kora profiles">
-          <a class="press-card reveal d2" href="https://www.globalindian.com/youth/shashank-madala-building-kora-for-autistic-children/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>THE GLOBAL INDIAN</span><span>AUG 2026</span></div>
-            <h3>Shashank Madala: Indian-American NJ student building Kora to help autistic children understand emotions</h3>
-            <p class="press-peek">"I am happiest when I am building something that can genuinely help people."</p>
-            <span class="press-cta mono">READ THE PROFILE<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-feat" data-pf="kora">
-          <a class="press-card reveal" href="https://indianewengland.com/from-a-family-challenge-to-an-ai-tool-robbinsville-teen-shashank-madala-builds-kora-to-help-caregivers-understand-autistic-children/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>INDIA NEW ENGLAND NEWS</span><span>AUG 2026</span></div>
-            <h3>From a Family Challenge to an AI Tool: Robbinsville Teen Shashank Madala Builds Kora to Help Caregivers Understand Autistic Children</h3>
-            <p class="press-peek">"Understanding is essential before intervention."</p>
-            <span class="press-cta mono">READ THE STORY<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-feat" data-pf="ieo">
-          <a class="press-card reveal d1" href="https://trentonjournal.com/robbinsville-high-school-students-team-placed-6th-of-52-countries-in-international-economics-olympiad/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>TRENTON JOURNAL</span><span>AUG 2026</span></div>
-            <h3>Robbinsville High School students' team placed 6th of 52 countries in International Economics Olympiad</h3>
-            <p class="press-peek">"I would do it again if I could."</p>
-            <span class="press-cta mono">READ THE STORY<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-feat" data-pf="kora profiles">
-          <a class="press-card reveal d2" href="https://canvasrebel.com/meet-shashank-madala/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>CANVASREBEL MAGAZINE</span><span>JAN 2025</span></div>
-            <h3>Meet Shashank Madala</h3>
-            <p class="press-peek">"Kora is more than just an app"</p>
-            <span class="press-cta mono">READ THE INTERVIEW<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-feat" data-pf="kora">
-          <a class="press-card reveal" href="https://www.tapinto.net/towns/hamilton-slash-robbinsville/sections/giving-back/articles/inspired-by-family-robbinsville-teens-build-app-to-support-autistic-youth-caregivers" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>TAPINTO HAMILTON/ROBBINSVILLE</span><span>NOV 2024</span></div>
-            <h3>Inspired by Family, Robbinsville Teens Build App to Support Autistic Youth, Caregivers</h3>
-            <p class="press-peek">"Kora was inspired by my autistic cousins in India."</p>
-            <span class="press-cta mono">READ THE STORY<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-row" data-pf="ieo">
-          <a class="press-card press-row reveal" href="http://www.lokvani.com/lokvani/article.php?article_id=22827" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>LOKVANI</span><span>AUG 2026</span></div>
-            <h3>Shashank Madala Of NJ Places 6th In The 2026 International Economics Olympiad</h3>
-            <p class="press-peek">"the team placed 6th of 52 countries in the International Business Case Competition"</p>
-            <span class="press-cta mono"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-row" data-pf="ieo">
-          <a class="press-card press-row reveal d1" href="https://theunn.com/teen-represents-team-usa-at-international-economics-olympiad-in-china/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>THEUNN</span><span>AUG 2026</span></div>
-            <h3>Teen Represents Team USA at International Economics Olympiad in China</h3>
-            <p class="press-peek">"Your background is not a limitation. It is your advantage."</p>
-            <span class="press-cta mono"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-row" data-pf="ieo">
-          <a class="press-card press-row reveal" href="https://njbiz.com/pic-page-aug-3-2026/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>NJBIZ</span><span>AUG 2026</span></div>
-            <h3>Pic Page: Aug. 3, 2026</h3>
-            <p class="press-peek">"Robbinsville High School student Shashank Madala joined his fellow Team USA representatives at the 2026 International Economics Olympiad in Shenzhen, China."</p>
-            <span class="press-cta mono"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-row" data-pf="ieo">
-          <a class="press-card press-row reveal d1" href="https://indiawest.com/teen-competes-for-team-usa-at-international-economics-olympiad-in-china/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>INDIA-WEST</span><span>JUL 2026</span></div>
-            <h3>Teen Competes For Team USA At International Economics Olympiad In China</h3>
-            <p class="press-peek">"The competition was never only about economics."</p>
-            <span class="press-cta mono"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-row" data-pf="ieo">
-          <a class="press-card press-row reveal" href="https://www.globalindian.com/youth/three-indian-origin-students-team-usa-international-economics-olympiad/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>THE GLOBAL INDIAN</span><span>JUL 2026</span></div>
-            <h3>Three Indian-origin students in Team USA's impressive International Economics Olympiad debut</h3>
-            <p class="press-peek">"how much our team trusted and learned from one another"</p>
-            <span class="press-cta mono"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-row" data-pf="ieo">
-          <a class="press-card press-row reveal d1" href="https://www.newjerseystage.com/articles2/2026/07/23/two-new-jersey-students-among-five-to-represent-usa-at-2026-international-economics-olympiad-in-china/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>NEW JERSEY STAGE</span><span>JUL 2026</span></div>
-            <h3>Two New Jersey Students Among Five To Represent USA at 2026 International Economics Olympiad in China</h3>
-            <p class="press-peek">"Team USA placed 6th out of 52 national teams"</p>
-            <span class="press-cta mono"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-row" data-pf="ieo">
-          <a class="press-card press-row reveal" href="https://www.facebook.com/AswCarolMurphy/posts/yesterday-i-had-the-wonderful-chance-to-meet-shashank-madala-a-rising-senior-at-/1425561402718769/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>ASW. CAROL MURPHY</span><span>AUG 2026</span></div>
-            <h3>Congrats Shashank Madala on 6th Place at the 2026 International Economics Olympiad</h3>
-            <p class="press-peek">"Yesterday I had the wonderful chance to meet Shashank Madala"</p>
-            <span class="press-cta mono"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-row" data-pf="ieo">
-          <a class="press-card press-row reveal" href="https://www.youtube.com/watch?v=pCeXBqrvQE8" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>ITV GOLD</span><span>2026</span></div>
-            <h3>New Jersey student Shashank Madala represents Team USA on global stage</h3>
-            <p class="press-peek">An excerpt from ITV Gold's news coverage of Team USA at the 2026 International Economics Olympiad.</p>
-            <span class="press-cta mono"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-row" data-pf="ieo">
-          <a class="press-card press-row reveal d1" href="https://www.youtube.com/watch?v=zpU0cZrpRIM" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>INTERNATIONAL ECONOMICS OLYMPIAD</span><span>2026</span></div>
-            <h3>IEO 2026 Team USA</h3>
-            <p class="press-peek">The Olympiad's own video on the United States team in Shenzhen.</p>
-            <span class="press-cta mono"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-row" data-pf="ieo">
-          <a class="press-card press-row reveal" href="https://www.facebook.com/AllAboutTheSquare/posts/shashank-madala-2nd-from-left-a-rising-senior-at-robbinsville-high-recently-retu/1031310846312453/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>HAMILTON SQUARE NEWS &amp; EVENTS</span><span>AUG 2026</span></div>
-            <h3>Robbinsville rising senior returns from Shenzhen with Team USA</h3>
-            <p class="press-peek">"one of five students nationwide selected to represent Team USA at the 2026 International Economics Olympiad"</p>
-            <span class="press-cta mono"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-row" data-pf="kora">
-          <a class="press-card press-row reveal" href="https://www.tristatealert.com/new-jersey-teen-teaches-himself-machine-learning-to-help-families-understand-children-with-autism" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>TRI-STATE ALERT &middot; NEWS TALK 103.7 FM</span><span>NOV 2026</span></div>
-            <h3>New Jersey teen teaches himself machine learning to help families understand children with autism</h3>
-            <p class="press-peek">"The application now has more than 700 users across 12 countries."</p>
-            <span class="press-cta mono"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-row" data-pf="kora">
-          <a class="press-card press-row reveal d1" href="https://www.wsfl.com/2026/11/12/todays-good-news-11-12-26/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>106.5 WSFL FM &middot; TODAY'S GOOD NEWS</span><span>NOV 2026</span></div>
-            <h3>A NJ teenager built a free app that helps caregivers understand the emotional cues of autistic children</h3>
-            <p class="press-peek">"Kora now has more than 700 users in 12 countries."</p>
-            <span class="press-cta mono"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-row" data-pf="kora">
-          <a class="press-card press-row reveal d1" href="https://www.congressionalappchallenge.us/25-nj10/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>CONGRESSIONAL APP CHALLENGE</span><span>JAN 2026</span></div>
-            <h3>Kora wins Rep. LaMonica McIver's 2025 Congressional App Challenge in New Jersey's 10th District</h3>
-            <p class="press-peek">"empathy can be designed"</p>
-            <span class="press-cta mono"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-        <div class="press-cell is-row" data-pf="profiles">
-          <a class="press-card press-row reveal" href="https://medicine.yale.edu/profile/ssm223/" target="_blank" rel="noopener">
-            <div class="press-top mono"><span>YALE SCHOOL OF MEDICINE</span><span>PROFILE</span></div>
-            <h3>Shashank Madala | Yale School of Medicine</h3>
-            <p class="press-peek">"the co-creator of Kora, an autism-support app used in therapy centers"</p>
-            <span class="press-cta mono"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></span>
-          </a>
-        </div>
-
-      </div>
-
-      <p class="press-empty mono" id="pressEmpty" hidden>Nothing under that filter yet.</p>
+    <h3 class="sub mono">FROM GOVERNMENT <span>15</span></h3>
+    <div class="deck" aria-label="Official documents. Each opens in a viewer.">
+      <button class="doc" type="button" data-src="assets/docs/us-house-recognition.jpg" data-cap="Certificate of Congressional Recognition, U.S. House of Representatives, Rep. LaMonica McIver"><img src="assets/docs/us-house-recognition.jpg" alt="Certificate of Congressional Recognition from Rep. LaMonica McIver" loading="lazy" width="1800" height="1340" /><span class="mono">U.S. HOUSE &middot; REP. MCIVER</span></button>
+      <button class="doc" type="button" data-src="assets/docs/us-house-conaway-letter.jpg" data-cap="Letter from Rep. Herb Conaway, U.S. House, October 5, 2026"><img src="assets/docs/us-house-conaway-letter.jpg" alt="Letter from Rep. Herb Conaway" loading="lazy" width="1391" height="1800" /><span class="mono">U.S. HOUSE &middot; REP. CONAWAY</span></button>
+      <button class="doc" type="button" data-src="assets/docs/us-senate-kim-recognition.jpg" data-cap="Certificate of Special Congressional Recognition, U.S. Senator Andy Kim"><img src="assets/docs/us-senate-kim-recognition.jpg" alt="Certificate of Special Congressional Recognition from Senator Andy Kim" loading="lazy" width="2168" height="1688" /><span class="mono">U.S. SENATE &middot; SEN. KIM</span></button>
+      <button class="doc" type="button" data-src="assets/docs/nj-sherrill-letter.jpg" data-cap="Letter from Governor Mikie Sherrill, August 21, 2026"><img src="assets/docs/nj-sherrill-letter.jpg" alt="Letter from Governor Mikie Sherrill" loading="lazy" width="1764" height="2308" /><span class="mono">GOV. SHERRILL</span></button>
+      <button class="doc" type="button" data-src="assets/docs/nj-joint-resolution.jpg" data-cap="Joint legislative resolution, New Jersey Senate and General Assembly"><img src="assets/docs/nj-joint-resolution.jpg" alt="Joint legislative resolution of the New Jersey Legislature" loading="lazy" width="1432" height="1800" /><span class="mono">N.J. LEGISLATURE &middot; JOINT RESOLUTION</span></button>
+      <button class="doc" type="button" data-src="assets/docs/mercer-proclamation.jpg" data-cap="Joint proclamation, Mercer County Executive and Board of County Commissioners"><img src="assets/docs/mercer-proclamation.jpg" alt="Joint proclamation from Mercer County" loading="lazy" width="1074" height="1800" /><span class="mono">MERCER COUNTY</span></button>
+      <button class="doc" type="button" data-src="assets/docs/nj-24th-citation.jpg" data-cap="Senate and General Assembly citation, 24th Legislative District"><img src="assets/docs/nj-24th-citation.jpg" alt="Citation from the 24th Legislative District" loading="lazy" width="1800" height="1389" /><span class="mono">24TH DISTRICT</span></button>
+      <button class="doc" type="button" data-src="assets/docs/nj-mcknight-citation.jpg" data-cap="Senate citation, Senator Angela V. McKnight, 31st District, September 3, 2026"><img src="assets/docs/nj-mcknight-citation.jpg" alt="Senate citation from Senator Angela McKnight" loading="lazy" width="1800" height="1355" /><span class="mono">SEN. MCKNIGHT</span></button>
+      <button class="doc" type="button" data-src="assets/docs/nj-brennan-citation.jpg" data-cap="General Assembly citation, Assemblywoman Katie Brennan"><img src="assets/docs/nj-brennan-citation.jpg" alt="Citation from Assemblywoman Katie Brennan" loading="lazy" width="1800" height="1323" /><span class="mono">ASW. BRENNAN</span></button>
+      <button class="doc" type="button" data-src="assets/docs/nj-sarlo-letter.jpg" data-cap="Letter from Senator Paul A. Sarlo"><img src="assets/docs/nj-sarlo-letter.jpg" alt="Letter from Senator Paul Sarlo" loading="lazy" width="1391" height="1800" /><span class="mono">SEN. SARLO</span></button>
+      <button class="doc" type="button" data-src="assets/docs/nb-cahill-letter.jpg" data-cap="Letter from Mayor Jim Cahill, City of New Brunswick"><img src="assets/docs/nb-cahill-letter.jpg" alt="Letter from Mayor Jim Cahill" loading="lazy" width="1391" height="1800" /><span class="mono">MAYOR CAHILL</span></button>
     </div>
+    <p class="deck-more mono">ALSO: legislative citation from Sen. Shirley Turner &middot; written congratulations from Sen. Holly Schepisi and Asw. Tennille McCoy &middot; ceremonial resolution from Asw. Carol Murphy</p>
+
+    <h3 class="sub mono">COMPETITIONS AND SCHOLARS <span>15</span></h3>
+    <ol class="honors" id="honors">
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="ieo-official.org" alt="" width="64" height="64" loading="lazy" /><i class="serif">I</i></span><div><p class="hn-t">Team USA, International Economics Olympiad <span class="mono">2026</span></p><p class="hn-s">One of five on the U.S. team in Shenzhen. 6th of 52 countries in the business case competition. <a href="https://www.usaebo.org/2026-team-usa" target="_blank" rel="noopener noreferrer">roster</a></p></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="mit.edu" alt="" width="64" height="64" loading="lazy" /><i class="serif">M</i></span><div><p class="hn-t">First-author paper, IEEE MIT URTC <span class="mono">2026</span></p><p class="hn-s">Presented at MIT on October 10, Technology of Humanity track. To be published in IEEE Xplore.</p></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="congressionalappchallenge.us" alt="" width="64" height="64" loading="lazy" /><i class="serif">C</i></span><div><p class="hn-t">Congressional App Challenge, winner for NJ-10 <span class="mono">2025</span></p><p class="hn-s">Kora, announced by Rep. LaMonica McIver's office, displayed at the U.S. Capitol. <a href="https://www.congressionalappchallenge.us/25-nj10/" target="_blank" rel="noopener noreferrer">winner page</a></p></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="coca-colascholarsfoundation.org" alt="" width="64" height="64" loading="lazy" /><i class="serif">C</i></span><div><p class="hn-t">Coca-Cola Scholars semifinalist <span class="mono">2027</span></p><p class="hn-s">One of 1,227 chosen from more than 113,000 applicants. <a href="https://www.coca-colascholarsfoundation.org/2027-semifinalists/" target="_blank" rel="noopener noreferrer">the list</a></p></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="purplecomet.org" alt="" width="64" height="64" loading="lazy" /><i class="serif">P</i></span><div><p class="hn-t">Purple Comet! Math Meet, perfect score, 1st worldwide</p><p class="hn-s">First among 825 teams, and first in New Jersey twice.</p></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="usaco.org" alt="" width="64" height="64" loading="lazy" /><i class="serif">U</i></span><div><p class="hn-t">USA Computing Olympiad, Gold Division</p><p class="hn-s">Promoted through Bronze and Silver.</p></div></li>
+      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="maa.org" alt="" width="64" height="64" loading="lazy" /><i class="serif">A</i></span><div><p class="hn-t">AMC 12B Honor Roll, top 5% <span class="mono">2026</span></p><p class="hn-s">129 of 150, AIME qualifier.</p></div></li>
+      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="ycombinator.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">Y</i></span><div><p class="hn-t">Y Combinator Startup School <span class="mono">2026</span></p><p class="hn-s">Selected from 30,000+ applicants.</p></div></li>
+      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="f.inc" alt="" width="64" height="64" loading="lazy" /><i class="serif">F</i></span><div><p class="hn-t">Founders, Inc. Night Hack III, Top 5 of 127</p><p class="hn-s">Five-hour, invite-only build; 127 projects shipped from nearly 1,000 signups.</p></div></li>
+      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="blueoceancompetition.org" alt="" width="64" height="64" loading="lazy" /><i class="serif">B</i></span><div><p class="hn-t">Blue Ocean Student Entrepreneur Competition <span class="mono">2025, 2026</span></p><p class="hn-s">Top 350 of 12,784, then Top 250 of 23,000+, for SafeStrides.</p></div></li>
+      <li class="hn" hidden><span class="hn-logo"><i class="serif show">E</i></span><div><p class="hn-t">EconBowl, 4th of 263 teams <span class="mono">2025</span></p><p class="hn-s">7th nationally in 2026.</p></div></li>
+      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="presidentialserviceawards.gov" alt="" width="64" height="64" loading="lazy" /><i class="serif">P</i></span><div><p class="hn-t">Presidential Volunteer Service Award, Gold</p><p class="hn-s">500+ hours.</p></div></li>
+      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="nationalmerit.org" alt="" width="64" height="64" loading="lazy" /><i class="serif">N</i></span><div><p class="hn-t">National Merit Commended Scholar <span class="mono">2027</span></p><p class="hn-s"><a href="https://www.tapinto.net/towns/hamilton-and-robbinsville/articles/20-robbinsville-high-school-students-celebrated-for-academic-promise" target="_blank" rel="noopener noreferrer">TAPinto</a></p></div></li>
+      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="councilforeconed.org" alt="" width="64" height="64" loading="lazy" /><i class="serif">N</i></span><div><p class="hn-t">National Economics Challenge, 2nd in New Jersey</p><p class="hn-s">Of 400+ competitors.</p></div></li>
+      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="diamondchallenge.org" alt="" width="64" height="64" loading="lazy" /><i class="serif">D</i></span><div><p class="hn-t">Diamond Challenge, 2nd in New Jersey</p><p class="hn-s">Advanced to the international second round.</p></div></li>
+    </ol>
+    <button class="more mono" type="button" id="moreHonors" aria-expanded="false" aria-controls="honors">SEE 9 MORE</button>
   </section>
 
-  <!-- ============ TIMELINE ============ -->
-  <section class="timeline" id="timeline" aria-labelledby="timelineTitle">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow mono">TIMELINE</p>
-        <h2 class="sec-title" id="timelineTitle">The path so far.</h2>
-        <p class="sec-note">Dates where I have them.</p>
-      </div>
+  <!-- ============ 04 PRESS ============ -->
+  <section class="sec" id="press" aria-labelledby="pressTitle">
+    <header class="sec-head">
+      <span class="sec-n mono">04</span>
+      <h2 class="sec-title serif" id="pressTitle">Press<i>.</i></h2>
+      <span class="sec-d serif">in the news</span>
+    </header>
 
-      <div class="tl" id="tlWrap">
-        <svg class="tl-svg" id="tlSvg" aria-hidden="true"><path class="tl-path-bg" id="tlPathBg" d=""/><path class="tl-path" id="tlPath" d=""/></svg>
-        <ol class="tl-list" id="tlList">
-
-          <li class="tl-item reveal">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-in">
-              <p class="tl-date mono">NOV 2024</p>
-              <h3 class="tl-title">Kora, first coverage</h3>
-              <p class="tl-say">An AI app that reads emotional cues for caregivers of autistic children, built for my autistic cousin with a team of three developers behind it. It now supports 700+ users across 25 therapy centers in 12 countries.</p>
-            </div>
-          </li>
-
-          <li class="tl-item reveal">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-in">
-              <p class="tl-date mono">2025</p>
-              <h3 class="tl-title">Yale Child Study Center</h3>
-              <p class="tl-say">Research intern in the Cha Lab, modeling autism-related social communication from 120+ hours of video, audio and pose data across 40 families. Fusion models reach AUC 0.80 on anxiety risk.</p>
-            </div>
-          </li>
-
-          <li class="tl-item reveal">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-in">
-              <p class="tl-date mono">DEC 2025</p>
-              <h3 class="tl-title">Congressional App Challenge, NJ-10</h3>
-              <p class="tl-say">Kora won New Jersey's 10th District, announced by the office of Rep. LaMonica McIver, with the certificate presented at the December 19 reception and the app displayed at the U.S. Capitol in 2026.</p>
-            </div>
-          </li>
-
-          <li class="tl-item reveal">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-in">
-              <p class="tl-date mono">JUL 2026</p>
-              <h3 class="tl-title">Named to Team USA</h3>
-              <p class="tl-say">One of five students picked to represent the United States at the International Economics Olympiad, and one of two from New Jersey. The same month, two days at Y Combinator's Startup School in San Francisco, selected from 30,000+ applicants.</p>
-            </div>
-          </li>
-
-          <li class="tl-item reveal">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-in">
-              <p class="tl-date mono">AUG 2026</p>
-              <h3 class="tl-title">6th of 52 in Shenzhen</h3>
-              <p class="tl-say">Team USA placed 6th of 52 countries in the business case competition at the International Economics Olympiad. The New Jersey Legislature passed a joint legislative resolution, and citations, proclamations and letters followed from offices across the state.</p>
-            </div>
-          </li>
-
-          <li class="tl-item reveal">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-in">
-              <p class="tl-date mono">AUG 2026</p>
-              <h3 class="tl-title">Accepted at IEEE MIT URTC</h3>
-              <p class="tl-say">My first-author paper on nuisance variance in speech-based autism severity scoring was accepted for presentation at the 2026 IEEE MIT Undergraduate Research Technology Conference. Autism Spectrum News ran my essay on designing assistive technology for the adult, not the child.</p>
-            </div>
-          </li>
-
-          <li class="tl-item reveal">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-in">
-              <p class="tl-date mono">OCT 2026</p>
-              <h3 class="tl-title">Presented at MIT</h3>
-              <p class="tl-say">October 10, the Stata Center, Technology of Humanity track: the paper, presented with co-author Ayur Munipalli. Earlier that month a letter from Rep. Herb Conaway, and Siliconeer published my essay "Decoding Autism: Teaching an App to Say 'Maybe'."</p>
-            </div>
-          </li>
-
-          <li class="tl-item reveal">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <div class="tl-in">
-              <p class="tl-date mono">NOV 2026</p>
-              <h3 class="tl-title">Coca-Cola Scholars semifinalist</h3>
-              <p class="tl-say">Named a 2027 Coca-Cola Scholars semifinalist, one of 1,227 from more than 113,000 applicants. The same month New Jersey Monthly, the Good News Network and Britannica's In the News all ran features on Kora, and on November 23 Sen. Linda Greenstein introduced S4888, the youth AI council bill I drafted, in the New Jersey Senate.</p>
-            </div>
-          </li>
-
-        </ol>
-      </div>
-    </div>
+    <ol class="press">
+      <li><a class="pr" href="https://njmonthly.com/articles/jersey-living/nj-teens-app-to-support-autistic-children-brought-him-all-the-way-to-capitol-hill/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="njmonthly.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">N</i></span><span class="pr-o">New Jersey Monthly</span><span class="pr-d">Feature on Kora, November 2026 issue</span><span class="pr-w mono">NOV 2026</span></a></li>
+      <li><a class="pr" href="https://www.goodnewsnetwork.org/15-yo-teaches-himself-machine-learning-to-build-app-that-interprets-autistic-communication/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="goodnewsnetwork.org" alt="" width="64" height="64" loading="lazy" /><i class="serif">G</i></span><span class="pr-o">Good News Network</span><span class="pr-d">Feature on Kora</span><span class="pr-w mono">NOV 2026</span></a></li>
+      <li><a class="pr" href="https://news.eb.com/level2/teen-creates-app-to-help-kids/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="britannica.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">B</i></span><span class="pr-o">Encyclopaedia Britannica</span><span class="pr-d">In the News: "Teen Creates App to Help Kids"</span><span class="pr-w mono">NOV 2026</span></a></li>
+      <li><a class="pr" href="https://siliconeer.com/current/decoding-autism-teaching-app-to-say-maybe/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="siliconeer.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">S</i></span><span class="pr-o">Siliconeer</span><span class="pr-d">Byline: "Decoding Autism: Teaching an App to Say 'Maybe'"</span><span class="pr-w mono">OCT 2026</span></a></li>
+      <li><a class="pr" href="https://www.tristatealert.com/new-jersey-teen-teaches-himself-machine-learning-to-help-families-understand-children-with-autism" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="tristatealert.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">T</i></span><span class="pr-o">Tri-State Alert, News Talk 103.7 FM</span><span class="pr-d">Kora</span><span class="pr-w mono">NOV 2026</span></a></li>
+      <li><a class="pr" href="https://www.wsfl.com/2026/11/12/todays-good-news-11-12-26/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="wsfl.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">W</i></span><span class="pr-o">106.5 WSFL</span><span class="pr-d">Today's Good News</span><span class="pr-w mono">NOV 2026</span></a></li>
+      <li><a class="pr" href="https://autismspectrumnews.org/designing-for-the-gap-not-the-child-what-changes-when-assistive-technology-asks-the-adult-to-learn/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="autismspectrumnews.org" alt="" width="64" height="64" loading="lazy" /><i class="serif">A</i></span><span class="pr-o">Autism Spectrum News</span><span class="pr-d">Byline: "Designing for the Gap, Not the Child"</span><span class="pr-w mono">AUG 2026</span></a></li>
+      <li><a class="pr" href="https://www.globalindian.com/youth/shashank-madala-building-kora-for-autistic-children/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="globalindian.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">G</i></span><span class="pr-o">The Global Indian</span><span class="pr-d">Profile: building Kora</span><span class="pr-w mono">AUG 2026</span></a></li>
+      <li><a class="pr" href="https://indianewengland.com/from-a-family-challenge-to-an-ai-tool-robbinsville-teen-shashank-madala-builds-kora-to-help-caregivers-understand-autistic-children/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="indianewengland.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">I</i></span><span class="pr-o">INDIA New England News</span><span class="pr-d">From a family challenge to an AI tool</span><span class="pr-w mono">AUG 2026</span></a></li>
+      <li><a class="pr" href="https://trentonjournal.com/robbinsville-high-school-students-team-placed-6th-of-52-countries-in-international-economics-olympiad/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="trentonjournal.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">T</i></span><span class="pr-o">Trenton Journal</span><span class="pr-d">6th of 52 countries at the IEO</span><span class="pr-w mono">AUG 2026</span></a></li>
+      <li><a class="pr" href="https://www.youtube.com/watch?v=sSvPNFsBA1A" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="youtube.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">I</i></span><span class="pr-o">ITV Gold</span><span class="pr-d">Face to Face interview, Team USA at the IEO (video)</span><span class="pr-w mono">AUG 2026</span></a></li>
+      <li><a class="pr" href="https://www.youtube.com/watch?v=pCeXBqrvQE8" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="youtube.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">I</i></span><span class="pr-o">ITV Gold</span><span class="pr-d">News excerpt, Team USA on the global stage (video)</span><span class="pr-w mono">2026</span></a></li>
+      <li><a class="pr" href="https://www.youtube.com/watch?v=zpU0cZrpRIM" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="ieo-official.org" alt="" width="64" height="64" loading="lazy" /><i class="serif">I</i></span><span class="pr-o">International Economics Olympiad</span><span class="pr-d">IEO 2026 Team USA (video)</span><span class="pr-w mono">2026</span></a></li>
+      <li><a class="pr" href="https://www.globalindian.com/youth/three-indian-origin-students-team-usa-international-economics-olympiad/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="globalindian.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">G</i></span><span class="pr-o">The Global Indian</span><span class="pr-d">Team USA's IEO debut</span><span class="pr-w mono">JUL 2026</span></a></li>
+      <li><a class="pr" href="http://www.lokvani.com/lokvani/article.php?article_id=22827" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="lokvani.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">L</i></span><span class="pr-o">Lokvani</span><span class="pr-d">6th in the 2026 IEO</span><span class="pr-w mono">AUG 2026</span></a></li>
+      <li><a class="pr" href="https://theunn.com/teen-represents-team-usa-at-international-economics-olympiad-in-china/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="theunn.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">U</i></span><span class="pr-o">TheUNN</span><span class="pr-d">Teen represents Team USA in China</span><span class="pr-w mono">AUG 2026</span></a></li>
+      <li><a class="pr" href="https://njbiz.com/pic-page-aug-3-2026/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="njbiz.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">N</i></span><span class="pr-o">NJBIZ</span><span class="pr-d">Pic Page, Team USA in Shenzhen</span><span class="pr-w mono">AUG 2026</span></a></li>
+      <li><a class="pr" href="https://indiawest.com/teen-competes-for-team-usa-at-international-economics-olympiad-in-china/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="indiawest.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">I</i></span><span class="pr-o">India-West</span><span class="pr-d">Teen competes for Team USA</span><span class="pr-w mono">JUL 2026</span></a></li>
+      <li><a class="pr" href="https://www.newjerseystage.com/articles2/2026/07/23/two-new-jersey-students-among-five-to-represent-usa-at-2026-international-economics-olympiad-in-china/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="newjerseystage.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">N</i></span><span class="pr-o">New Jersey Stage</span><span class="pr-d">Two NJ students among five on Team USA</span><span class="pr-w mono">JUL 2026</span></a></li>
+      <li><a class="pr" href="https://www.facebook.com/AswCarolMurphy/posts/yesterday-i-had-the-wonderful-chance-to-meet-shashank-madala-a-rising-senior-at-/1425561402718769/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="facebook.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">M</i></span><span class="pr-o">Asw. Carol Murphy</span><span class="pr-d">Congratulations on the IEO</span><span class="pr-w mono">AUG 2026</span></a></li>
+      <li><a class="pr" href="https://www.facebook.com/AllAboutTheSquare/posts/shashank-madala-2nd-from-left-a-rising-senior-at-robbinsville-high-recently-retu/1031310846312453/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="facebook.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">H</i></span><span class="pr-o">Hamilton Square News &amp; Events</span><span class="pr-d">Back from Shenzhen with Team USA</span><span class="pr-w mono">AUG 2026</span></a></li>
+      <li><a class="pr" href="https://mciver.house.gov/media/press-releases/mciver-announces-kora-app-as-winner-of-nj-10-congressional-app-challenge" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="mciver.house.gov" alt="" width="64" height="64" loading="lazy" /><i class="serif">M</i></span><span class="pr-o">Office of Rep. LaMonica McIver</span><span class="pr-d">Kora named NJ-10 App Challenge winner</span><span class="pr-w mono">JAN 2026</span></a></li>
+      <li><a class="pr" href="https://www.congressionalappchallenge.us/25-nj10/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="congressionalappchallenge.us" alt="" width="64" height="64" loading="lazy" /><i class="serif">C</i></span><span class="pr-o">Congressional App Challenge</span><span class="pr-d">NJ-10 winner page</span><span class="pr-w mono">JAN 2026</span></a></li>
+      <li><a class="pr" href="https://canvasrebel.com/meet-shashank-madala/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="canvasrebel.com" alt="" width="64" height="64" loading="lazy" /><i class="serif">C</i></span><span class="pr-o">CanvasRebel</span><span class="pr-d">"Meet Shashank Madala"</span><span class="pr-w mono">JAN 2025</span></a></li>
+      <li><a class="pr" href="https://www.tapinto.net/towns/hamilton-slash-robbinsville/sections/giving-back/articles/inspired-by-family-robbinsville-teens-build-app-to-support-autistic-youth-caregivers" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="tapinto.net" alt="" width="64" height="64" loading="lazy" /><i class="serif">T</i></span><span class="pr-o">TAPinto Hamilton/Robbinsville</span><span class="pr-d">Robbinsville teens build an app for autistic youth</span><span class="pr-w mono">NOV 2024</span></a></li>
+      <li><a class="pr" href="https://medicine.yale.edu/profile/ssm223/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="medicine.yale.edu" alt="" width="64" height="64" loading="lazy" /><i class="serif">Y</i></span><span class="pr-o">Yale School of Medicine</span><span class="pr-d">Profile</span><span class="pr-w mono">PROFILE</span></a></li>
+    </ol>
   </section>
 
-  <!-- ============ BEYOND ============ -->
-  <section class="beyond" id="beyond" aria-labelledby="beyondTitle">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow mono">ALSO</p>
-        <h2 class="sec-title" id="beyondTitle">Everything else.</h2>
-      </div>
-      <div class="beyond-grid">
-        <div class="beyond-card reveal" style="--tilt:-1.2deg"><span class="chip mono">TEACHING</span><p>I teach Telugu to 50+ kids every weekend, including a class for autistic children, and built the school a Python progress tracker.</p></div>
-        <div class="beyond-card reveal d1" style="--tilt:1deg"><span class="chip mono">VOLUNTEERING</span><p>I run recreation and social-skills sessions for autistic kids and their families, the same community Kora serves.</p></div>
-        <div class="beyond-card reveal d2" style="--tilt:-0.8deg"><span class="chip mono">SPORT</span><p>Varsity tennis, and peer coach for 40+ teammates.</p></div>
-        <div class="beyond-card reveal d3" style="--tilt:1.4deg"><span class="chip mono">SCHOLAR</span><p>Yale Young Global Scholars '25, Innovations in Science &amp; Technology track.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section class="contact" id="contact" aria-labelledby="contactTitle">
-    <div class="contact-blob" aria-hidden="true"></div>
-    <div class="wrap">
-      <p class="contact-prompt mono reveal">OPEN TO RESEARCH, STARTUPS, OR SCHOOL</p>
-      <h2 class="contact-big reveal" id="contactTitle"><em>Let's</em> talk.</h2>
-      <p class="contact-sub reveal d1">Email is the fastest way to reach me.</p>
-      <div class="hero-actions contact-actions reveal d2">
-        <a class="btn btn-primary magnet" href="mailto:shashankmadala09@gmail.com"><span>Email me</span></a>
-        <a class="btn btn-ghost magnet" href="https://www.linkedin.com/in/shashank-madala/" target="_blank" rel="me noopener"><span>Shashank Madala on LinkedIn</span><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg></a>
-      </div>
-      <div class="ct-field mono reveal d2">
-        <span class="ct-addr" id="ctAddr">shashankmadala09@gmail.com</span>
-        <button class="ct-copy" id="ctCopy" type="button" aria-label="Copy the email address shashankmadala09@gmail.com to the clipboard">COPY</button>
-      </div>
-      <p class="contact-else mono reveal d3">
-        <span class="ce-lab">ELSEWHERE</span>
-        <a href="https://github.com/shashankmadala" target="_blank" rel="me noopener">GITHUB</a>
-        <a href="https://www.instagram.com/shashankmadala/" target="_blank" rel="me noopener">INSTAGRAM</a>
-        <a href="https://www.linkedin.com/in/shashank-madala/" target="_blank" rel="me noopener">LINKEDIN</a>
-        <a href="https://orcid.org/0009-0007-7435-9971" target="_blank" rel="me noopener">ORCID</a>
-      </p>
-    </div>
+  <!-- ============ 05 CONTACT ============ -->
+  <section class="sec sec-contact" id="contact" aria-labelledby="contactTitle">
+    <header class="sec-head">
+      <span class="sec-n mono">05</span>
+      <h2 class="sec-title serif" id="contactTitle">Say hi<i>.</i></h2>
+      <span class="sec-d serif">research, startups, or school</span>
+    </header>
+    <p class="ct-mail"><a class="serif" href="mailto:shashankmadala09@gmail.com">shashankmadala09@gmail.com</a><button class="ct-copy mono" id="ctCopy" type="button" aria-label="Copy the email address">COPY</button></p>
+    <p class="ct-links mono">
+      <a href="https://www.linkedin.com/in/shashank-madala/" target="_blank" rel="me noopener">LINKEDIN</a>
+      <a href="https://github.com/shashankmadala" target="_blank" rel="me noopener">GITHUB</a>
+      <a href="https://www.instagram.com/shashankmadala/" target="_blank" rel="me noopener">INSTAGRAM</a>
+      <a href="https://orcid.org/0009-0007-7435-9971" target="_blank" rel="me noopener">ORCID</a>
+      <a href="https://medicine.yale.edu/profile/ssm223/" target="_blank" rel="noopener">YALE</a>
+    </p>
   </section>
 
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <nav class="foot-nav mono" aria-label="Sections of this page">
-      <a href="#work">Selected work</a>
-      <a href="#classroom">Lumin AI classrooms</a>
-      <a href="#honors">Honors</a>
-      <a href="#recognition">Recognition</a>
-      <a href="#press">Press coverage</a>
-      <a href="#timeline">Timeline</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <nav class="foot-nav foot-me mono" aria-label="Shashank Madala elsewhere">
-      <a href="https://www.linkedin.com/in/shashank-madala/" target="_blank" rel="me noopener">LinkedIn</a>
-      <a href="https://github.com/shashankmadala" target="_blank" rel="me noopener">GitHub</a>
-      <a href="https://www.luminlearning.org/" target="_blank" rel="noopener">Lumin AI</a>
-      <a href="https://medicine.yale.edu/profile/ssm223/" target="_blank" rel="noopener">Yale profile</a>
-      <a href="mailto:shashankmadala09@gmail.com">Email Shashank</a>
-    </nav>
-  </div>
-  <div class="wrap foot-row mono">
-    <span>&copy; 2026 SHASHANK MADALA</span>
-    <span>HAND-CODED HTML, CSS AND JS</span>
-    <span>ROBBINSVILLE, NJ</span>
-  </div>
+<footer class="foot mono">
+  <span>&copy; 2026 SHASHANK MADALA</span>
+  <span>ROBBINSVILLE, NJ</span>
+  <span>UPDATED NOV 27, 2026 &middot; HAND-CODED</span>
 </footer>
 
-<!-- lightbox for photos and documents -->
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
-  <button class="lb-close" id="lbClose" type="button" aria-label="Close photo viewer"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-  <button class="lb-arrow lb-prev" id="lbPrev" type="button" aria-label="Previous photo"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-prev"/></svg></button>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Viewer" hidden>
+  <button class="lb-close mono" id="lbClose" type="button">CLOSE</button>
   <figure class="lb-fig">
     <img class="lb-img" id="lbImg" src="" alt="" />
     <figcaption class="lb-cap mono" id="lbCap"></figcaption>
   </figure>
-  <button class="lb-arrow lb-next" id="lbNext" type="button" aria-label="Next photo"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 
-<noscript>
-<style>
-  /* Nothing on this page needs the script in order to be read. The entry
-     animations resolve to their finished state, the sticky statement
-     collapses to a normal paragraph, and the controls that only do
-     something once main.js has run get out of the way. */
-  .progress { display: none; }
-  .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
-  .statement { height: auto; }
-  .statement-sticky { position: static; height: auto; padding: 80px 0; }
-  .statement-text .w { color: var(--ink); }
-  .th-btn, .cr-open, .orbit, .ring, .scroll-cue { display: none; }
-  .cr-hit { pointer-events: none; cursor: default; }
-  .hero-role { display: none; }
-  .ns-hero { margin: 6px 0 18px; color: var(--blue-2); font-size: 15px; }
-  .wk-card { position: static !important; transform: none !important; }
-  .fchip-n, #hbTally, #pressCount { display: none; }
-  .tl-svg { display: none; }
-</style>
-</noscript>
+<noscript><style>.desk-reset,.hint,.bar-clock{display:none}.hn[hidden]{display:grid}.more{display:none}.obj{animation:none;opacity:1}</style></noscript>
 <script src="main.js" defer></script>
 </body>
 </html>
