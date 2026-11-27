@@ -1,17 +1,35 @@
 /* ============================================================
    shashankmadala.com
-   One small script: theme, typewriter, live terminal, reveals,
-   count-ups, statement scrub, work tabs, carousel + lightbox,
-   filters, timeline fill. No dependencies.
+   One small script: theme, nav, hero (typewriter, spotlight,
+   ribbon), reveals, statement scrub, counters, the sticky work
+   stack, carousels + lightbox, filters with live counts, the
+   drawn timeline path, the stats wave, magnetic buttons.
+   No dependencies.
    ============================================================ */
 (function () {
   "use strict";
 
   var docEl = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  /* a single scroll loop that everything else subscribes to */
+  var scrollFns = [];
+  var scrollTicking = false;
+  function onScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(function () {
+      for (var i = 0; i < scrollFns.length; i++) scrollFns[i]();
+      scrollTicking = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
 
   /* ---------- theme ---------- */
   (function theme() {
@@ -21,7 +39,7 @@
 
     function apply(mode) {
       docEl.setAttribute("data-theme", mode);
-      if (meta) meta.setAttribute("content", mode === "light" ? "#f4f5f8" : "#0e1014");
+      if (meta) meta.setAttribute("content", mode === "light" ? "#f5f6fb" : "#06080f");
       btn.setAttribute("aria-pressed", mode === "light" ? "true" : "false");
       btn.setAttribute("aria-label", mode === "light" ? "Dark theme" : "Light theme");
     }
@@ -38,28 +56,70 @@
   (function chrome() {
     var nav = $("#nav");
     var bar = $("#progress");
-    var ticking = false;
+    scrollFns.push(function () {
+      var y = window.scrollY || 0;
+      if (nav) nav.classList.toggle("scrolled", y > 8);
+      if (bar) {
+        var max = docEl.scrollHeight - window.innerHeight;
+        bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+      }
+    });
+  })();
 
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        var y = window.scrollY || 0;
-        if (nav) nav.classList.toggle("scrolled", y > 8);
-        if (bar) {
-          var max = docEl.scrollHeight - window.innerHeight;
-          bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
-        }
-        ticking = false;
-      });
+  /* ---------- hero: pointer spotlight ---------- */
+  (function spotlight() {
+    var hero = $("#hero");
+    if (!hero || !finePointer || reduceMotion) return;
+    hero.addEventListener("mousemove", function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(2) + "%");
+      hero.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(2) + "%");
+    });
+  })();
+
+  /* ---------- ribbon: duplicate the set so the loop is seamless ---------- */
+  (function ribbon() {
+    var track = $("#ribbonTrack");
+    if (!track) return;
+    var set = $(".rb-set", track);
+    if (set) track.appendChild(set.cloneNode(true));
+  })();
+
+  /* ---------- hero typewriter: the role loop ---------- */
+  (function typewriter() {
+    var out = $("#typeRole");
+    if (!out) return;
+    var roles = [
+      "I build AI that reads emotion.",
+      "I research autism at Yale.",
+      "I presented at IEEE MIT URTC.",
+      "I represented Team USA.",
+      "I teach ML to 15,000+ students.",
+      "I run a 52-chapter nonprofit."
+    ];
+    if (reduceMotion) { out.textContent = roles[0]; return; }
+
+    var ri = 0, ci = 0, deleting = false;
+    function tick() {
+      var word = roles[ri];
+      if (!deleting) {
+        ci++;
+        out.textContent = word.slice(0, ci);
+        if (ci === word.length) { deleting = true; setTimeout(tick, 2000); return; }
+        setTimeout(tick, 40 + Math.random() * 46);
+      } else {
+        ci--;
+        out.textContent = word.slice(0, ci);
+        if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; setTimeout(tick, 300); return; }
+        setTimeout(tick, 20);
+      }
     }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    setTimeout(tick, 1300);
   })();
 
   /* ---------- reveals ----------
      Everything that crosses the threshold in the same frame is treated as
-     one group and cascades, so a row of tiles arrives as a wave instead of
+     one group and cascades, so a row of cards arrives as a wave instead of
      all at once. Elements with an explicit d1/d2/d3 keep their own delay. */
   (function reveals() {
     var items = $$(".reveal");
@@ -99,243 +159,6 @@
     });
   }
 
-  /* ---------- hero typewriter: the name first, then the role loop ---------- */
-  (function typewriter() {
-    var out = $("#typeRole");
-    var name = $("#heroName");
-    var nameCaret = $("#nameCaret");
-    if (!out) return;
-    var roles = [
-      "I build AI that reads emotion.",
-      "I research autism at Yale.",
-      "I represented Team USA.",
-      "I teach ML to 15,000+ students.",
-      "I run a 50-chapter nonprofit."
-    ];
-    if (reduceMotion) { out.textContent = roles[0]; return; }
-
-    var ri = 0, ci = 0, deleting = false;
-    function roleTick() {
-      var word = roles[ri];
-      if (!deleting) {
-        ci++;
-        out.textContent = word.slice(0, ci);
-        if (ci === word.length) { deleting = true; setTimeout(roleTick, 1900); return; }
-        setTimeout(roleTick, 42 + Math.random() * 48);
-      } else {
-        ci--;
-        out.textContent = word.slice(0, ci);
-        if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; setTimeout(roleTick, 320); return; }
-        setTimeout(roleTick, 22);
-      }
-    }
-
-    if (!name || !nameCaret) { setTimeout(roleTick, 500); return; }
-    var full = name.textContent;
-    name.textContent = "";
-    nameCaret.hidden = false;
-    var ni = 0;
-    (function nameTick() {
-      ni++;
-      name.textContent = full.slice(0, ni);
-      if (ni < full.length) { setTimeout(nameTick, 52 + Math.random() * 46); }
-      else {
-        setTimeout(function () {
-          nameCaret.hidden = true;
-          roleTick();
-        }, 420);
-      }
-    })();
-  })();
-
-  /* ---------- hero tile background ---------- */
-  (function tiles() {
-    var canvas = $("#tileCanvas");
-    var hero = $("#hero");
-    if (!canvas || !hero || !canvas.getContext) return;
-    var ctx = canvas.getContext("2d");
-
-    var CELL = 46, GAP = 5, R = 6;
-    var cols = 0, rows = 0, dpr = 1;
-    var mx = -9999, my = -9999;
-    var twinkles = [];
-    var blue = { r: 74, g: 141, b: 255 };
-    var running = false, rafId = null;
-
-    function readBlue() {
-      var v = getComputedStyle(docEl).getPropertyValue("--blue").trim();
-      var m = /^#([0-9a-f]{6})$/i.exec(v);
-      if (m) {
-        blue = {
-          r: parseInt(m[1].slice(0, 2), 16),
-          g: parseInt(m[1].slice(2, 4), 16),
-          b: parseInt(m[1].slice(4, 6), 16)
-        };
-      }
-    }
-
-    function resize() {
-      dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = hero.clientWidth, h = hero.clientHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      cols = Math.ceil(w / (CELL + GAP));
-      rows = Math.ceil(h / (CELL + GAP));
-      twinkles = [];
-      var n = Math.round(cols * rows * 0.05);
-      for (var i = 0; i < n; i++) {
-        twinkles.push({
-          c: Math.floor(Math.random() * cols),
-          r: Math.floor(Math.random() * rows),
-          p: Math.random() * Math.PI * 2,
-          s: 0.4 + Math.random() * 0.8
-        });
-      }
-      if (reduceMotion) draw(0); /* static frame */
-    }
-
-    function draw(t) {
-      var w = canvas.width, h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
-      var step = (CELL + GAP) * dpr;
-      var size = CELL * dpr;
-      var rad = R * dpr;
-      var glow = {};
-      if (!reduceMotion) {
-        for (var i = 0; i < twinkles.length; i++) {
-          var tw = twinkles[i];
-          glow[tw.r * 4096 + tw.c] = 0.05 * (0.5 + 0.5 * Math.sin(t * 0.0006 * tw.s + tw.p));
-        }
-      }
-      for (var r = 0; r < rows; r++) {
-        for (var c = 0; c < cols; c++) {
-          var x = c * step, y = r * step;
-          var a = 0.022;
-          var g = glow[r * 4096 + c];
-          if (g) a += g;
-          var dx = (x + size / 2) / dpr - mx, dy = (y + size / 2) / dpr - my;
-          var d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 220) a += 0.16 * (1 - d / 220);
-          ctx.fillStyle = "rgba(" + blue.r + "," + blue.g + "," + blue.b + "," + a.toFixed(3) + ")";
-          if (ctx.roundRect) {
-            ctx.beginPath();
-            ctx.roundRect(x, y, size, size, rad);
-            ctx.fill();
-          } else {
-            ctx.fillRect(x, y, size, size);
-          }
-        }
-      }
-    }
-
-    function loop(t) {
-      draw(t);
-      rafId = requestAnimationFrame(loop);
-    }
-    function start() {
-      if (running || reduceMotion) return;
-      running = true;
-      rafId = requestAnimationFrame(loop);
-    }
-    function stop() {
-      running = false;
-      if (rafId) cancelAnimationFrame(rafId);
-    }
-
-    hero.addEventListener("mousemove", function (e) {
-      var rect = hero.getBoundingClientRect();
-      mx = e.clientX - rect.left;
-      my = e.clientY - rect.top;
-    });
-    hero.addEventListener("mouseleave", function () { mx = -9999; my = -9999; });
-
-    new MutationObserver(function () {
-      readBlue();
-      if (reduceMotion) draw(0);
-    }).observe(docEl, { attributes: true, attributeFilter: ["data-theme"] });
-    window.addEventListener("resize", resize);
-
-    if ("IntersectionObserver" in window && !reduceMotion) {
-      new IntersectionObserver(function (entries) {
-        entries[0].isIntersecting ? start() : stop();
-      }, { threshold: 0 }).observe(hero);
-    } else {
-      start();
-    }
-
-    readBlue();
-    resize();
-  })();
-
-  /* ---------- live terminal ---------- */
-  (function terminal() {
-    var body = $("#termBody");
-    if (!body) return;
-
-    /* each entry: the typed command, then instant output lines */
-    var script = [
-      { cmd: "whoami", out: [
-        'shashank madala <i class="t-key">&middot;</i> student, builder, researcher',
-        'robbinsville, nj <i class="t-key">&middot;</i> class of 2027'
-      ]},
-      { cmd: "ls ~/building", out: [
-        '<i class="t-key">kora/</i>  <i class="t-key">lumin-ai/</i>  <i class="t-key">safestrides/</i>  <i class="t-key">yale-research/</i>'
-      ]},
-      { cmd: "cat focus.txt", out: [
-        'AI that helps people understand each other.'
-      ]},
-      { cmd: "./status --live", out: [
-        'research @ yale child study center <i class="t-ok">[ACTIVE]</i>',
-        'team usa &middot; econ olympiad 2026 <i class="t-key">[6TH OF 52]</i>',
-        'lumin ai &middot; 50+ chapters <i class="t-key">[15,000+ STUDENTS]</i>',
-        'kora &middot; 25 therapy centers <i class="t-key">[700+ USERS]</i>'
-      ]}
-    ];
-
-    var PROMPT = '<span class="t-prompt">$</span> ';
-
-    if (reduceMotion) {
-      var dump = "";
-      script.forEach(function (s) {
-        dump += PROMPT + '<span class="t-cmd">' + s.cmd + "</span>\n" + s.out.join("\n") + "\n";
-      });
-      body.innerHTML = dump;
-      return;
-    }
-
-    var si = 0;
-    var history = "";
-
-    function write(html) {
-      body.innerHTML = html;
-      body.scrollTop = body.scrollHeight; /* keep the latest line in view */
-    }
-
-    function typeCommand(cmd, done) {
-      var i = 0;
-      (function step() {
-        i++;
-        write(history + PROMPT + '<span class="t-cmd">' + cmd.slice(0, i) + "</span>" + '<span class="caret"></span>');
-        if (i < cmd.length) { setTimeout(step, 34 + Math.random() * 46); }
-        else { setTimeout(done, 260); }
-      })();
-    }
-
-    function run() {
-      var s = script[si];
-      typeCommand(s.cmd, function () {
-        history += PROMPT + '<span class="t-cmd">' + s.cmd + "</span>\n" + s.out.join("\n") + "\n";
-        /* keep the backlog bounded */
-        var lines = history.split("\n");
-        if (lines.length > 30) history = lines.slice(lines.length - 30).join("\n");
-        write(history + PROMPT + '<span class="caret"></span>');
-        si = (si + 1) % script.length;
-        setTimeout(run, 2400);
-      });
-    }
-    setTimeout(run, 900);
-  })();
-
   /* ---------- count-up stats ---------- */
   (function counters() {
     var nums = $$("[data-count]");
@@ -346,7 +169,7 @@
     function animate(el) {
       var target = parseFloat(el.getAttribute("data-count"));
       if (reduceMotion) { el.textContent = fmt(target); return; }
-      var t0 = null, dur = 1400;
+      var t0 = null, dur = 1500;
       function frame(t) {
         if (!t0) t0 = t;
         var p = Math.min(1, (t - t0) / dur);
@@ -381,72 +204,68 @@
 
     if (reduceMotion) { words.forEach(function (w) { w.classList.add("lit"); }); return; }
 
-    var ticking = false;
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        var rect = section.getBoundingClientRect();
-        var total = rect.height - window.innerHeight;
-        var p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 1;
-        var lit = Math.round(p * words.length);
-        words.forEach(function (w, i) { w.classList.toggle("lit", i < lit); });
-        ticking = false;
-      });
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    scrollFns.push(function () {
+      var rect = section.getBoundingClientRect();
+      var total = rect.height - window.innerHeight;
+      var p = total > 0 ? clamp(-rect.top / total, 0, 1) : 1;
+      var lit = Math.round(p * words.length);
+      words.forEach(function (w, i) { w.classList.toggle("lit", i < lit); });
+    });
   })();
 
-  /* ---------- work tabs ---------- */
-  (function work() {
-    var list = $("#wkTabs");
-    var thumb = $("#wkThumb");
-    if (!list) return;
-    var tabs = $$(".wk-tab", list);
-    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+  /* ---------- stats wave: drawn as the section comes into view ---------- */
+  (function statsWave() {
+    var path = $("#statWavePath");
+    var section = path && path.closest(".stats");
+    if (!path || !section) return;
+    var len = 0;
+    try { len = path.getTotalLength(); } catch (e) { return; }
+    path.style.strokeDasharray = len;
+    path.style.strokeDashoffset = reduceMotion ? 0 : len;
+    if (reduceMotion) return;
+    scrollFns.push(function () {
+      var r = section.getBoundingClientRect();
+      var p = clamp((window.innerHeight - r.top) / (window.innerHeight * 0.9), 0, 1);
+      path.style.strokeDashoffset = len * (1 - p);
+    });
+  })();
 
-    function moveThumb(tab) {
-      if (!thumb) return;
-      thumb.style.transform = "translateY(" + tab.offsetTop + "px)";
-      thumb.style.height = tab.offsetHeight + "px";
-      thumb.classList.add("ready");
-    }
+  /* ---------- work: the sticky stack ----------
+     Each card sticks under the nav. As the next card rises over it, the one
+     underneath scales down and dims, so the pile reads as a pile. */
+  (function stack() {
+    var cards = $$(".wk-card", $("#stack"));
+    if (cards.length < 2 || reduceMotion) return;
+    var mq = window.matchMedia("(max-width: 900px)");
 
-    function select(i, focus) {
-      tabs.forEach(function (t, j) {
-        var on = i === j;
-        t.setAttribute("aria-selected", on ? "true" : "false");
-        t.tabIndex = on ? 0 : -1;
-        if (panels[j]) panels[j].hidden = !on;
-      });
-      var p = panels[i];
-      if (p && !reduceMotion) {
-        p.classList.remove("enter");
-        void p.offsetWidth; /* restart the entry animation */
-        p.classList.add("enter");
+    function update() {
+      if (mq.matches) {
+        cards.forEach(function (c) { c.style.scale = ""; c.style.filter = ""; });
+        return;
       }
-      moveThumb(tabs[i]);
-      if (focus) tabs[i].focus();
+      var vh = window.innerHeight;
+      for (var i = 0; i < cards.length - 1; i++) {
+        var card = cards[i], next = cards[i + 1];
+        var stickTop = parseFloat(getComputedStyle(next).top) || 90;
+        var nextTop = next.getBoundingClientRect().top;
+        var p = clamp((vh - nextTop) / (vh - stickTop), 0, 1);
+        card.style.scale = (1 - 0.07 * p).toFixed(4);
+        card.style.filter = "brightness(" + (1 - 0.38 * p).toFixed(3) + ")";
+      }
     }
+    scrollFns.push(update);
+  })();
 
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { select(i, false); });
-      t.addEventListener("keydown", function (e) {
-        var n = null;
-        if (e.key === "ArrowDown" || e.key === "ArrowRight") n = (i + 1) % tabs.length;
-        if (e.key === "ArrowUp" || e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
-        if (e.key === "Home") n = 0;
-        if (e.key === "End") n = tabs.length - 1;
-        if (n !== null) { e.preventDefault(); select(n, true); }
-      });
-    });
-
-    window.addEventListener("resize", function () {
-      var i = tabs.findIndex(function (t) { return t.getAttribute("aria-selected") === "true"; });
-      if (i >= 0) moveThumb(tabs[i]);
-    });
-    select(0, false);
+  /* ---------- yale visual: a bar field that breathes ---------- */
+  (function wave() {
+    var el = $("#wave");
+    if (!el) return;
+    var n = 44, html = "";
+    for (var i = 0; i < n; i++) {
+      var h = 0.25 + 0.75 * Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21));
+      html += '<i style="--h:' + h.toFixed(3) + ';--d:' + (-(i * 0.09) % 1.4).toFixed(2) + 's;--spd:' + (1.1 + (i % 5) * 0.18).toFixed(2) + 's"></i>';
+    }
+    el.innerHTML = html;
   })();
 
   /* ---------- carousels (classroom photos + recognition documents) ---------- */
@@ -512,7 +331,7 @@
     }
 
     function goTo(i) {
-      i = Math.max(0, Math.min(slides.length - 1, i));
+      i = clamp(i, 0, slides.length - 1);
       var s = slides[i];
       track.scrollTo({
         left: s.offsetLeft - (track.clientWidth - s.clientWidth) / 2,
@@ -577,90 +396,126 @@
     });
   })();
 
-  /* ---------- honors filter ---------- */
-  (function honors() {
-    var chips = $$(".fchip[data-hb]");
+  /* ---------- filters (honors + press), counts read from the DOM ----------
+     A cell lists its tags in data-hb / data-pf; the chips count themselves. */
+  function setupFilter(opts) {
+    var chips = $$(".fchip[" + opts.attr + "]");
     if (!chips.length) return;
-    var cells = $$(".hn-cell");
-    var tally = $("#hbTally");
-    var allText = tally ? tally.textContent : "";
+    var cells = $$(opts.cell);
+    var tally = $(opts.tally);
+    var empty = opts.empty ? $(opts.empty) : null;
+
+    function tagsOf(cell) { return (cell.getAttribute(opts.attr) || "").split(/\s+/); }
+    function matches(cell, key) { return key === "all" || tagsOf(cell).indexOf(key) !== -1; }
 
     chips.forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        var key = chip.getAttribute("data-hb");
-        chips.forEach(function (c) { c.setAttribute("aria-checked", c === chip ? "true" : "false"); });
-        var shown = 0, visible = [];
-        cells.forEach(function (cell) {
-          var hit = key === "all" || cell.getAttribute("data-hb") === key;
-          cell.classList.toggle("is-hidden", !hit);
-          if (hit) { shown++; visible.push(cell); }
-        });
-        playRows(visible);
-        if (tally) {
-          tally.textContent = key === "all"
-            ? allText
-            : shown + (shown === 1 ? " HONOR · " : " HONORS · ") + key;
-        }
-      });
+      var key = chip.getAttribute(opts.attr);
+      var n = cells.filter(function (c) { return matches(c, key); }).length;
+      var badge = $(".fchip-n", chip);
+      if (badge) badge.textContent = n;
     });
-  })();
-
-  /* ---------- press filter ---------- */
-  (function press() {
-    var chips = $$(".fchip[data-pf]");
-    if (!chips.length) return;
-    var cells = $$(".press-cell");
-    var countEl = $("#pressCount");
-    var empty = $("#pressEmpty");
+    if (tally) tally.textContent = opts.label(cells.length, "all");
 
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
-        var key = chip.getAttribute("data-pf");
+        var key = chip.getAttribute(opts.attr);
         chips.forEach(function (c) { c.setAttribute("aria-checked", c === chip ? "true" : "false"); });
         var shown = 0, visible = [];
         cells.forEach(function (cell) {
-          var tags = (cell.getAttribute("data-pf") || "").split(/\s+/);
-          var hit = key === "all" || tags.indexOf(key) !== -1;
+          var hit = matches(cell, key);
           cell.classList.toggle("is-hidden", !hit);
           if (hit) { shown++; visible.push(cell); }
         });
         playRows(visible);
-        if (countEl) countEl.textContent = shown + (shown === 1 ? " PIECE" : " PIECES") + " OF COVERAGE";
+        if (tally) tally.textContent = opts.label(shown, key);
         if (empty) empty.hidden = shown !== 0;
       });
     });
-  })();
+  }
 
-  /* ---------- timeline fill ---------- */
+  setupFilter({
+    attr: "data-hb", cell: ".hn-cell", tally: "#hbTally",
+    label: function (n, key) {
+      var all = $$(".hn-cell");
+      if (key === "all") {
+        var c = { INTL: 0, NATL: 0, STATE: 0 };
+        all.forEach(function (x) { var k = x.getAttribute("data-hb"); if (c[k] !== undefined) c[k]++; });
+        return n + " HONORS · " + c.INTL + " INTL · " + c.NATL + " NATL · " + c.STATE + " STATE";
+      }
+      return n + (n === 1 ? " HONOR · " : " HONORS · ") + key;
+    }
+  });
+  setupFilter({
+    attr: "data-pf", cell: ".press-cell", tally: "#pressCount", empty: "#pressEmpty",
+    label: function (n) { return n + (n === 1 ? " PIECE" : " PIECES") + " OF COVERAGE"; }
+  });
+
+  /* ---------- timeline: a path that snakes through the dots and draws on scroll ---------- */
   (function timeline() {
     var wrap = $("#tlWrap");
-    var fill = $("#tlFill");
-    if (!wrap || !fill) return;
+    var svg = $("#tlSvg");
+    var path = $("#tlPath");
+    var bg = $("#tlPathBg");
+    if (!wrap || !svg || !path) return;
     var items = $$(".tl-item", wrap);
+    var dots = items.map(function (it) { return $(".tl-dot", it); });
+    var len = 0;
 
-    if (reduceMotion) {
-      fill.style.transform = "scaleY(1)";
-      items.forEach(function (it) { it.classList.add("lit"); });
-      return;
+    function build() {
+      var w = wrap.getBoundingClientRect();
+      svg.setAttribute("viewBox", "0 0 " + w.width + " " + w.height);
+      svg.setAttribute("width", w.width);
+      svg.setAttribute("height", w.height);
+      var pts = dots.map(function (d) {
+        var r = d.getBoundingClientRect();
+        return { x: r.left - w.left + r.width / 2, y: r.top - w.top + r.height / 2 };
+      });
+      if (pts.length < 2) return;
+      var d = "M" + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
+      for (var i = 1; i < pts.length; i++) {
+        var a = pts[i - 1], b = pts[i];
+        var dy = (b.y - a.y) * 0.55;
+        d += " C" + a.x.toFixed(1) + " " + (a.y + dy).toFixed(1) + " " + b.x.toFixed(1) + " " + (b.y - dy).toFixed(1) + " " + b.x.toFixed(1) + " " + b.y.toFixed(1);
+      }
+      path.setAttribute("d", d);
+      if (bg) bg.setAttribute("d", d);
+      len = path.getTotalLength();
+      path.style.strokeDasharray = len;
+      if (reduceMotion) path.style.strokeDashoffset = 0;
     }
 
-    var ticking = false;
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        var rect = wrap.getBoundingClientRect();
-        var anchor = window.innerHeight * 0.72;
-        var p = Math.min(1, Math.max(0, (anchor - rect.top) / rect.height));
-        fill.style.transform = "scaleY(" + p + ")";
-        items.forEach(function (it) {
-          it.classList.toggle("lit", it.getBoundingClientRect().top < anchor);
-        });
-        ticking = false;
+    function update() {
+      if (!len) return;
+      var anchor = window.innerHeight * 0.72;
+      var r = wrap.getBoundingClientRect();
+      var p = clamp((anchor - r.top) / r.height, 0, 1);
+      path.style.strokeDashoffset = len * (1 - p);
+      items.forEach(function (it) {
+        it.classList.toggle("lit", it.getBoundingClientRect().top < anchor);
       });
     }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+
+    build();
+    if (reduceMotion) { items.forEach(function (it) { it.classList.add("lit"); }); return; }
+    scrollFns.push(update);
+    window.addEventListener("resize", build);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { build(); update(); });
+    window.addEventListener("load", function () { build(); update(); });
   })();
 
+  /* ---------- magnetic buttons ---------- */
+  (function magnet() {
+    if (!finePointer || reduceMotion) return;
+    $$(".magnet").forEach(function (el) {
+      el.addEventListener("mousemove", function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+        var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+        el.style.transform = "translate(" + (dx * 10).toFixed(1) + "px," + (dy * 8).toFixed(1) + "px)";
+      });
+      el.addEventListener("mouseleave", function () { el.style.transform = ""; });
+    });
+  })();
+
+  onScroll();
 })();
