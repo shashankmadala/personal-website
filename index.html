@@ -374,7 +374,7 @@
     <div class="hero-text">
       <h1 class="name">Shashank Madala</h1>
       <p class="line">I build AI that helps people understand each other.</p>
-      <p class="meta">Robbinsville, New Jersey &middot; class of 2027<br />Kora &middot; Lumin AI &middot; Yale Child Study Center</p>
+      <p class="meta"><span class="row"><span>Robbinsville, New Jersey</span><span>class of 2027</span></span><span class="row"><span>Kora</span><span>Lumin AI</span><span>Yale Child Study Center</span></span></p>
 
       <ul class="index" aria-label="Sections">
         <li><a href="#work" style="--c: var(--blue)"><span>Work</span><em>what I build</em><b>4</b></a></li>
@@ -383,7 +383,7 @@
         <li><a href="#press" style="--c: var(--rose)"><span>Press</span><em>in the news</em><b>29</b></a></li>
         <li><a href="#contact" style="--c: var(--ink)"><span>Contact</span><em>say hi</em><b>&rarr;</b></a></li>
       </ul>
-      <p class="hint">Press 1 to 5 to jump between folders. Drag anything on the desk. Click a photo to open it.</p>
+      <p class="hint">Press 1 to 5 to jump between sections. Drag anything on the desk. Click a photo to open it.</p>
     </div>
 
     <div class="desk" id="desk" aria-label="Photos and documents on a desk. Each opens in a viewer.">
@@ -410,7 +410,7 @@
         <span class="obj-cap">NJ-10, Dec 2025</span>
       </button>
       <button class="obj obj-paper obj-clip" type="button" style="--x:0%;--y:100%;--r:2deg;--w:250px" data-href="https://njmonthly.com/articles/jersey-living/nj-teens-app-to-support-autistic-children-brought-him-all-the-way-to-capitol-hill/">
-        <span class="clip-k">New Jersey Monthly &middot; Nov 2026</span>
+        <span class="clip-k"><span>New Jersey Monthly</span><span>Nov 2026</span></span>
         <span class="clip-h">NJ Teen's App to Support Autistic Children Brought Him All the Way to Capitol Hill</span>
         <span class="clip-f">Read the story &rarr;</span>
       </button>
@@ -421,19 +421,20 @@
         <img src="assets/photos/lumin-class-620w.jpg" alt="A Lumin AI classroom with hands raised" width="620" height="413" loading="eager" decoding="async" />
         <span class="obj-cap">a Lumin class</span>
       </button>
-      <button class="desk-reset" id="deskReset" type="button">tidy the desk</button>
+      <button class="desk-reset" id="deskShuffle" type="button">shuffle</button><button class="desk-reset" id="deskReset" type="button">tidy the desk</button>
     </div>
   </section>
 
   <!-- ============ WORK ============ -->
-  <section class="sec" id="work" aria-labelledby="workTitle" style="--c: var(--blue); --c-soft: var(--blue-soft)">
-    <header class="sec-head"><h2 id="workTitle">Work</h2><span class="sec-sub">what I build</span><span class="sec-count">4</span></header>
+  <section class="sec" id="work" aria-labelledby="workTitle" style="--c: var(--blue); --c-soft: var(--blue-soft); --tilt: -1.1deg">
+  <div class="sec-in">
+    <header class="sec-head"><h2 id="workTitle">Work<span class="sec-n">4</span></h2><p class="sec-sub">what I build</p></header>
 
-    <article class="entry">
+    <article class="entry entry-toy">
       <div class="e-logo"><img src="assets/kora-wordmark.png" alt="" width="320" height="121" loading="lazy" /></div>
       <div class="e-body">
         <div class="e-top"><h3 class="e-title">Kora</h3><span class="e-when">2024 to now</span></div>
-        <p class="e-meta">Founder and lead developer &middot; Robbinsville, NJ</p>
+        <p class="e-meta"><span>Founder and lead developer</span><span>Robbinsville, NJ</span></p>
         <ul class="e-list">
           <li>An AI app that reads emotional cues for caregivers of autistic children, built for my cousin with a team of three developers. <b>700+ users, 25 therapy centers, 12 countries.</b></li>
           <li>Winner of the 2025 <b>Congressional App Challenge</b> for NJ-10, displayed at the U.S. Capitol.</li>
@@ -450,13 +451,14 @@
           <a href="https://njmonthly.com/articles/jersey-living/nj-teens-app-to-support-autistic-children-brought-him-all-the-way-to-capitol-hill/" target="_blank" rel="noopener noreferrer">NJ Monthly feature</a>
         </p>
       </div>
+      <div class="e-toy"><div class="phone" aria-hidden="true"><div class="phone-tilt"><div class="phone-body"><img class="phone-screen" src="assets/photos/kora-screen-360w.jpg" alt="" width="360" height="764" loading="lazy" decoding="async" /><i class="phone-notch"></i></div></div><i class="phone-shadow"></i></div></div>
     </article>
 
     <article class="entry">
-      <div class="e-logo"><img class="fav" data-domain="luminlearning.org" alt="" width="64" height="64" loading="lazy" /><span class="e-ini">L</span></div>
+      <div class="e-logo spark"><img class="fav" data-domain="luminlearning.org" alt="" width="64" height="64" loading="lazy" /><span class="e-ini">L</span></div>
       <div class="e-body">
         <div class="e-top"><h3 class="e-title">Lumin AI</h3><span class="e-when">2023 to now</span></div>
-        <p class="e-meta">Founder and co-CEO &middot; 501(c)(3) nonprofit</p>
+        <p class="e-meta"><span>Founder and co-CEO</span><span>501(c)(3) nonprofit</span></p>
         <ul class="e-list">
           <li>Free AI education: a 20-module curriculum, completion certificates, and chapters run by students. <b>15,000+ students, 5,200+ certificates, 52 chapters in 16 countries</b>, $19.8K raised, a 600-person hackathon.</li>
           <li>Conceived and drafted the NJ Artificial Intelligence in Education Youth Advisory Council bill, introduced in the state Senate as <b>S4888</b> by Sen. Linda Greenstein on November 23, 2026.</li>
@@ -480,7 +482,7 @@
       <div class="e-logo"><img class="fav" data-domain="medicine.yale.edu" alt="" width="64" height="64" loading="lazy" /><span class="e-ini">Y</span></div>
       <div class="e-body">
         <div class="e-top"><h3 class="e-title">Yale Child Study Center</h3><span class="e-when">2025 to now</span></div>
-        <p class="e-meta">Research intern, Cha Lab &middot; New Haven, CT</p>
+        <p class="e-meta"><span>Research intern, Cha Lab</span><span>New Haven, CT</span></p>
         <ul class="e-list">
           <li>Multimodal models of autism-related social communication: <b>120+ hours</b> of video, audio and pose from <b>40 families</b>; fusion models reach AUC 0.80 for anxiety risk.</li>
           <li>First author of <b>"Quantifying and Reducing Nuisance Variance in Speech-Based ADOS-2 Score Estimation,"</b> presented at IEEE MIT URTC 2026 on October 10 with Ayur Munipalli; Da-eun (Ellen) Lee, PhD, co-author. Published in IEEE.</li>
@@ -508,24 +510,24 @@
         </ul>
       </div>
     </article>
+  </div>
   </section>
 
   <!-- ============ EDUCATION ============ -->
-  <section class="sec" id="education" aria-labelledby="eduTitle" style="--c: var(--amber); --c-soft: var(--amber-soft)">
-    <header class="sec-head"><h2 id="eduTitle">Education</h2><span class="sec-sub">where I've studied</span><span class="sec-count">3</span></header>
+  <section class="sec" id="education" aria-labelledby="eduTitle" style="--c: var(--amber); --c-soft: var(--amber-soft); --tilt: 0.9deg">
+  <div class="sec-in">
+    <header class="sec-head"><h2 id="eduTitle">Education<span class="sec-n">3</span></h2><p class="sec-sub">where I've studied</p></header>
 
-    <article class="entry">
+    <article class="entry entry-toy">
       <div class="e-logo"><img class="fav" data-domain="ycombinator.com" alt="" width="64" height="64" loading="lazy" /><span class="e-ini">Y</span></div>
       <div class="e-body">
         <div class="e-top"><h3 class="e-title">Y Combinator</h3><span class="e-when">Jul 2026</span></div>
-        <p class="e-meta">Startup School 2026 &middot; Chase Center, San Francisco, July 25 and 26</p>
+        <p class="e-meta"><span>Startup School 2026</span><span>Chase Center, San Francisco, July 25 and 26</span></p>
         <ul class="e-list">
           <li>Selected from <b>30,000+ applicants</b> for two days with 6,000+ founders and engineers, and $25K in compute credits for Kora.</li>
         </ul>
-        <div class="e-thumbs">
-          <button class="th th-wide" type="button" data-src="assets/photos/yc-ticket.jpg" data-cap="Y Combinator Startup School 2026 ticket"><img src="assets/photos/yc-ticket.jpg" alt="The Startup School ticket" loading="lazy" width="1200" height="907" /></button>
-        </div>
       </div>
+      <div class="e-toy"><button class="ticket3d" type="button" data-src="assets/photos/yc-ticket.jpg" data-cap="Y Combinator Startup School 2026, Chase Center, San Francisco"><span class="ticket-tilt"><img src="assets/photos/yc-ticket-cut-520w.webp" alt="Y Combinator Startup School 2026 ticket, admit one" width="520" height="298" loading="lazy" decoding="async" /></span><i class="ticket-shadow"></i></button></div>
     </article>
 
     <article class="entry">
@@ -546,34 +548,35 @@
         <p class="e-meta">Robbinsville, NJ</p>
       </div>
     </article>
-
+  </div>
   </section>
 
   <!-- ============ RECOGNITION ============ -->
-  <section class="sec" id="recognition" aria-labelledby="recTitle" style="--c: var(--purple); --c-soft: var(--purple-soft)">
-    <header class="sec-head"><h2 id="recTitle">Recognition</h2><span class="sec-sub">the receipts</span><span class="sec-count">25</span></header>
+  <section class="sec" id="recognition" aria-labelledby="recTitle" style="--c: var(--purple); --c-soft: var(--purple-soft); --tilt: -0.8deg">
+  <div class="sec-in">
+    <header class="sec-head"><h2 id="recTitle">Recognition<span class="sec-n">25</span></h2><p class="sec-sub">the receipts</p></header>
 
     <h3 class="sub">From government <span>11</span></h3>
     <div class="deck" aria-label="Official documents. Each opens in a viewer.">
-      <button class="doc" type="button" data-src="assets/docs/us-house-recognition.jpg" data-cap="Certificate of Congressional Recognition, U.S. House of Representatives, Rep. LaMonica McIver"><img src="assets/docs/us-house-recognition.jpg" alt="Certificate of Congressional Recognition from Rep. LaMonica McIver" loading="lazy" width="1800" height="1340" /><span>U.S. House &middot; Rep. McIver</span></button>
-      <button class="doc" type="button" data-src="assets/docs/us-house-conaway-letter.jpg" data-cap="Letter from Rep. Herb Conaway, U.S. House, October 5, 2026"><img src="assets/docs/us-house-conaway-letter.jpg" alt="Letter from Rep. Herb Conaway" loading="lazy" width="1391" height="1800" /><span>U.S. House &middot; Rep. Conaway</span></button>
-      <button class="doc" type="button" data-src="assets/docs/us-senate-kim-recognition.jpg" data-cap="Certificate of Special Congressional Recognition, U.S. Senator Andy Kim"><img src="assets/docs/us-senate-kim-recognition.jpg" alt="Certificate of Special Congressional Recognition from Senator Andy Kim" loading="lazy" width="2168" height="1688" /><span>U.S. Senate &middot; Sen. Kim</span></button>
-      <button class="doc" type="button" data-src="assets/docs/nj-sherrill-letter.jpg" data-cap="Letter from Governor Mikie Sherrill, August 21, 2026"><img src="assets/docs/nj-sherrill-letter.jpg" alt="Letter from Governor Mikie Sherrill" loading="lazy" width="1764" height="2308" /><span>Gov. Sherrill</span></button>
-      <button class="doc" type="button" data-src="assets/docs/nj-joint-resolution.jpg" data-cap="Joint legislative resolution, New Jersey Senate and General Assembly"><img src="assets/docs/nj-joint-resolution.jpg" alt="Joint legislative resolution of the New Jersey Legislature" loading="lazy" width="1432" height="1800" /><span>N.J. Legislature &middot; joint resolution</span></button>
-      <button class="doc" type="button" data-src="assets/docs/mercer-proclamation.jpg" data-cap="Joint proclamation, Mercer County Executive and Board of County Commissioners"><img src="assets/docs/mercer-proclamation.jpg" alt="Joint proclamation from Mercer County" loading="lazy" width="1074" height="1800" /><span>Mercer County</span></button>
-      <button class="doc" type="button" data-src="assets/docs/nj-24th-citation.jpg" data-cap="Senate and General Assembly citation, 24th Legislative District"><img src="assets/docs/nj-24th-citation.jpg" alt="Citation from the 24th Legislative District" loading="lazy" width="1800" height="1389" /><span>24th District</span></button>
-      <button class="doc" type="button" data-src="assets/docs/nj-mcknight-citation.jpg" data-cap="Senate citation, Senator Angela V. McKnight, 31st District, September 3, 2026"><img src="assets/docs/nj-mcknight-citation.jpg" alt="Senate citation from Senator Angela McKnight" loading="lazy" width="1800" height="1355" /><span>Sen. McKnight</span></button>
-      <button class="doc" type="button" data-src="assets/docs/nj-brennan-citation.jpg" data-cap="General Assembly citation, Assemblywoman Katie Brennan"><img src="assets/docs/nj-brennan-citation.jpg" alt="Citation from Assemblywoman Katie Brennan" loading="lazy" width="1800" height="1323" /><span>Asw. Brennan</span></button>
-      <button class="doc" type="button" data-src="assets/docs/nj-sarlo-letter.jpg" data-cap="Letter from Senator Paul A. Sarlo"><img src="assets/docs/nj-sarlo-letter.jpg" alt="Letter from Senator Paul Sarlo" loading="lazy" width="1391" height="1800" /><span>Sen. Sarlo</span></button>
-      <button class="doc" type="button" data-src="assets/docs/nb-cahill-letter.jpg" data-cap="Letter from Mayor Jim Cahill, City of New Brunswick"><img src="assets/docs/nb-cahill-letter.jpg" alt="Letter from Mayor Jim Cahill" loading="lazy" width="1391" height="1800" /><span>Mayor Cahill</span></button>
+      <button class="doc" type="button" data-src="assets/docs/us-house-recognition.jpg" data-cap="Certificate of Congressional Recognition, U.S. House of Representatives, Rep. LaMonica McIver"><img src="assets/docs/us-house-recognition.jpg" alt="Certificate of Congressional Recognition from Rep. LaMonica McIver" loading="lazy" width="1800" height="1340" /><span class="doc-l">U.S. House</span><span class="doc-s">Rep. McIver</span></button>
+      <button class="doc" type="button" data-src="assets/docs/us-house-conaway-letter.jpg" data-cap="Letter from Rep. Herb Conaway, U.S. House, October 5, 2026"><img src="assets/docs/us-house-conaway-letter.jpg" alt="Letter from Rep. Herb Conaway" loading="lazy" width="1391" height="1800" /><span class="doc-l">U.S. House</span><span class="doc-s">Rep. Conaway</span></button>
+      <button class="doc" type="button" data-src="assets/docs/us-senate-kim-recognition.jpg" data-cap="Certificate of Special Congressional Recognition, U.S. Senator Andy Kim"><img src="assets/docs/us-senate-kim-recognition.jpg" alt="Certificate of Special Congressional Recognition from Senator Andy Kim" loading="lazy" width="2168" height="1688" /><span class="doc-l">U.S. Senate</span><span class="doc-s">Sen. Kim</span></button>
+      <button class="doc" type="button" data-src="assets/docs/nj-sherrill-letter.jpg" data-cap="Letter from Governor Mikie Sherrill, August 21, 2026"><img src="assets/docs/nj-sherrill-letter.jpg" alt="Letter from Governor Mikie Sherrill" loading="lazy" width="1764" height="2308" /><span class="doc-l">Gov. Sherrill</span></button>
+      <button class="doc" type="button" data-src="assets/docs/nj-joint-resolution.jpg" data-cap="Joint legislative resolution, New Jersey Senate and General Assembly"><img src="assets/docs/nj-joint-resolution.jpg" alt="Joint legislative resolution of the New Jersey Legislature" loading="lazy" width="1432" height="1800" /><span class="doc-l">N.J. Legislature</span><span class="doc-s">joint resolution</span></button>
+      <button class="doc" type="button" data-src="assets/docs/mercer-proclamation.jpg" data-cap="Joint proclamation, Mercer County Executive and Board of County Commissioners"><img src="assets/docs/mercer-proclamation.jpg" alt="Joint proclamation from Mercer County" loading="lazy" width="1074" height="1800" /><span class="doc-l">Mercer County</span></button>
+      <button class="doc" type="button" data-src="assets/docs/nj-24th-citation.jpg" data-cap="Senate and General Assembly citation, 24th Legislative District"><img src="assets/docs/nj-24th-citation.jpg" alt="Citation from the 24th Legislative District" loading="lazy" width="1800" height="1389" /><span class="doc-l">24th District</span></button>
+      <button class="doc" type="button" data-src="assets/docs/nj-mcknight-citation.jpg" data-cap="Senate citation, Senator Angela V. McKnight, 31st District, September 3, 2026"><img src="assets/docs/nj-mcknight-citation.jpg" alt="Senate citation from Senator Angela McKnight" loading="lazy" width="1800" height="1355" /><span class="doc-l">Sen. McKnight</span></button>
+      <button class="doc" type="button" data-src="assets/docs/nj-brennan-citation.jpg" data-cap="General Assembly citation, Assemblywoman Katie Brennan"><img src="assets/docs/nj-brennan-citation.jpg" alt="Citation from Assemblywoman Katie Brennan" loading="lazy" width="1800" height="1323" /><span class="doc-l">Asw. Brennan</span></button>
+      <button class="doc" type="button" data-src="assets/docs/nj-sarlo-letter.jpg" data-cap="Letter from Senator Paul A. Sarlo"><img src="assets/docs/nj-sarlo-letter.jpg" alt="Letter from Senator Paul Sarlo" loading="lazy" width="1391" height="1800" /><span class="doc-l">Sen. Sarlo</span></button>
+      <button class="doc" type="button" data-src="assets/docs/nb-cahill-letter.jpg" data-cap="Letter from Mayor Jim Cahill, City of New Brunswick"><img src="assets/docs/nb-cahill-letter.jpg" alt="Letter from Mayor Jim Cahill" loading="lazy" width="1391" height="1800" /><span class="doc-l">Mayor Cahill</span></button>
     </div>
 
     <h3 class="sub">Competitions and scholars <span>14</span></h3>
     <ol class="honors" id="honors">
-      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="ieo-official.org" alt="" width="64" height="64" loading="lazy" /><i>I</i></span><div><p class="hn-t">Team USA, International Economics Olympiad <span>2026</span></p><p class="hn-s">One of five on the U.S. team in Shenzhen. 6th of 52 countries in the business case competition. <a href="https://www.usaebo.org/" target="_blank" rel="noopener noreferrer">USAEBO announcement</a> &middot; <a href="https://www.usaebo.org/2026-team-usa" target="_blank" rel="noopener noreferrer">roster</a> &middot; <a href="https://ieo-official.org/countries/united-states-of-america" target="_blank" rel="noopener noreferrer">IEO</a></p></div></li>
-      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="mit.edu" alt="" width="64" height="64" loading="lazy" /><i>M</i></span><div><p class="hn-t">First-author paper, IEEE MIT URTC <span>2026</span></p><p class="hn-s">Presented at MIT on October 10, Technology of Humanity track. Published in IEEE. <a href="https://drive.google.com/file/d/1GNl4HPKEGm1gNaXsIFqNMkSufr4mT0GV/view" target="_blank" rel="noopener noreferrer">conference schedule</a></p></div></li>
-      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="congressionalappchallenge.us" alt="" width="64" height="64" loading="lazy" /><i>C</i></span><div><p class="hn-t">Congressional App Challenge, winner for NJ-10 <span>2025</span></p><p class="hn-s">Kora, announced by Rep. LaMonica McIver's office, displayed at the U.S. Capitol. <a href="https://www.house.gov/educators-and-students/congressional-app-challenge/New%20Jersey" target="_blank" rel="noopener noreferrer">house.gov</a> &middot; <a href="https://www.congressionalappchallenge.us/25-nj10/" target="_blank" rel="noopener noreferrer">winner page</a></p></div></li>
-      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="coca-colascholarsfoundation.org" alt="" width="64" height="64" loading="lazy" /><i>C</i></span><div><p class="hn-t">Coca-Cola Scholars semifinalist <span>2027</span></p><p class="hn-s">One of 1,227 chosen from more than 113,000 applicants. <a href="https://www.coca-colascholarsfoundation.org/2027-semifinalists/" target="_blank" rel="noopener noreferrer">the list</a></p></div></li>
+      <li class="hn hn-flag"><span class="hn-logo"><img class="fav" data-domain="ieo-official.org" alt="" width="64" height="64" loading="lazy" /><i>I</i></span><div><p class="hn-t">Team USA, International Economics Olympiad <span>2026</span></p><p class="hn-s">One of five on the U.S. team in Shenzhen. 6th of 52 countries in the business case competition.</p></div><div class="flag" aria-hidden="true"><i class="flag-pole"></i><div class="flag-cloth"></div></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="mit.edu" alt="" width="64" height="64" loading="lazy" /><i>M</i></span><div><p class="hn-t">First-author paper, IEEE MIT URTC <span>2026</span></p><p class="hn-s">Presented at MIT on October 10, Technology of Humanity track. Published in IEEE.</p></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="congressionalappchallenge.us" alt="" width="64" height="64" loading="lazy" /><i>C</i></span><div><p class="hn-t">Congressional App Challenge, winner for NJ-10 <span>2025</span></p><p class="hn-s">Kora, announced by Rep. LaMonica McIver's office, displayed at the U.S. Capitol.</p></div></li>
+      <li class="hn"><span class="hn-logo"><img class="fav" data-domain="coca-colascholarsfoundation.org" alt="" width="64" height="64" loading="lazy" /><i>C</i></span><div><p class="hn-t">Coca-Cola Scholars semifinalist <span>2027</span></p><p class="hn-s">One of 1,227 chosen from more than 113,000 applicants.</p></div></li>
       <li class="hn"><span class="hn-logo"><img class="fav" data-domain="purplecomet.org" alt="" width="64" height="64" loading="lazy" /><i>P</i></span><div><p class="hn-t">Purple Comet! Math Meet, perfect score, 1st worldwide</p><p class="hn-s">First among 825 teams, and first in New Jersey twice.</p></div></li>
       <li class="hn"><span class="hn-logo"><img class="fav" data-domain="usaco.org" alt="" width="64" height="64" loading="lazy" /><i>U</i></span><div><p class="hn-t">USA Computing Olympiad, Gold Division</p><p class="hn-s">Promoted through Bronze and Silver.</p></div></li>
       <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="ycombinator.com" alt="" width="64" height="64" loading="lazy" /><i>Y</i></span><div><p class="hn-t">Y Combinator Startup School <span>2026</span></p><p class="hn-s">Selected from 30,000+ applicants.</p></div></li>
@@ -581,16 +584,18 @@
       <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="blueoceancompetition.org" alt="" width="64" height="64" loading="lazy" /><i>B</i></span><div><p class="hn-t">Blue Ocean Student Entrepreneur Competition <span>2025, 2026</span></p><p class="hn-s">Top 350 of 12,784, then Top 250 of 23,000+, for SafeStrides.</p></div></li>
       <li class="hn" hidden><span class="hn-logo"><i class="show">E</i></span><div><p class="hn-t">EconBowl, 4th of 263 teams <span>2025</span></p><p class="hn-s">7th nationally in 2026.</p></div></li>
       <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="presidentialserviceawards.gov" alt="" width="64" height="64" loading="lazy" /><i>P</i></span><div><p class="hn-t">Presidential Volunteer Service Award, Gold</p><p class="hn-s">500+ hours.</p></div></li>
-      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="nationalmerit.org" alt="" width="64" height="64" loading="lazy" /><i>N</i></span><div><p class="hn-t">National Merit Commended Scholar <span>2027</span></p><p class="hn-s"><a href="https://www.tapinto.net/towns/hamilton-and-robbinsville/articles/20-robbinsville-high-school-students-celebrated-for-academic-promise" target="_blank" rel="noopener noreferrer">TAPinto</a></p></div></li>
+      <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="nationalmerit.org" alt="" width="64" height="64" loading="lazy" /><i>N</i></span><div><p class="hn-t">National Merit Commended Scholar <span>2027</span></p></div></li>
       <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="councilforeconed.org" alt="" width="64" height="64" loading="lazy" /><i>N</i></span><div><p class="hn-t">National Economics Challenge, 2nd in New Jersey</p><p class="hn-s">Of 400+ competitors.</p></div></li>
       <li class="hn" hidden><span class="hn-logo"><img class="fav" data-domain="diamondchallenge.org" alt="" width="64" height="64" loading="lazy" /><i>D</i></span><div><p class="hn-t">Diamond Challenge, 2nd in New Jersey</p><p class="hn-s">Advanced to the international second round.</p></div></li>
     </ol>
     <button class="more" type="button" id="moreHonors" aria-expanded="false" aria-controls="honors">See 8 more</button>
+  </div>
   </section>
 
   <!-- ============ PRESS ============ -->
-  <section class="sec" id="press" aria-labelledby="pressTitle" style="--c: var(--rose); --c-soft: var(--rose-soft)">
-    <header class="sec-head"><h2 id="pressTitle">Press</h2><span class="sec-sub">in the news</span><span class="sec-count">29</span></header>
+  <section class="sec" id="press" aria-labelledby="pressTitle" style="--c: var(--rose); --c-soft: var(--rose-soft); --tilt: 1deg">
+  <div class="sec-in">
+    <header class="sec-head"><h2 id="pressTitle">Press<span class="sec-n">29</span></h2><p class="sec-sub">in the news</p></header>
 
     <ol class="press">
       <li><a class="pr" href="https://njmonthly.com/articles/jersey-living/nj-teens-app-to-support-autistic-children-brought-him-all-the-way-to-capitol-hill/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="njmonthly.com" alt="" width="64" height="64" loading="lazy" /><i>N</i></span><span class="pr-o">New Jersey Monthly</span><span class="pr-d">Feature on Kora, November 2026 issue, Health section</span><span class="pr-w">Nov 2026</span></a></li>
@@ -623,11 +628,13 @@
       <li><a class="pr" href="https://www.tapinto.net/towns/hamilton-slash-robbinsville/sections/giving-back/articles/inspired-by-family-robbinsville-teens-build-app-to-support-autistic-youth-caregivers" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="tapinto.net" alt="" width="64" height="64" loading="lazy" /><i>T</i></span><span class="pr-o">TAPinto Hamilton/Robbinsville</span><span class="pr-d">Robbinsville teens build an app for autistic youth</span><span class="pr-w">Nov 2024</span></a></li>
       <li><a class="pr" href="https://medicine.yale.edu/profile/ssm223/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="medicine.yale.edu" alt="" width="64" height="64" loading="lazy" /><i>Y</i></span><span class="pr-o">Yale School of Medicine</span><span class="pr-d">Profile</span><span class="pr-w">Profile</span></a></li>
     </ol>
+  </div>
   </section>
 
   <!-- ============ CONTACT ============ -->
-  <section class="sec sec-contact" id="contact" aria-labelledby="contactTitle" style="--c: var(--ink); --c-soft: var(--line)">
-    <header class="sec-head"><h2 id="contactTitle">Say hi</h2><span class="sec-sub">research, startups, or school</span></header>
+  <section class="sec sec-contact" id="contact" aria-labelledby="contactTitle" style="--c: var(--ink); --c-soft: var(--ink); --tilt: -0.7deg">
+  <div class="sec-in">
+    <header class="sec-head"><h2 id="contactTitle">Say hi</h2><p class="sec-sub">research, startups, or school</p></header>
     <p class="ct-mail"><a href="mailto:shashankmadala09@gmail.com">shashankmadala09@gmail.com</a><button class="ct-copy" id="ctCopy" type="button" aria-label="Copy the email address">Copy</button></p>
     <p class="ct-links">
       <a href="https://www.linkedin.com/in/shashank-madala/" target="_blank" rel="me noopener">LinkedIn</a>
@@ -636,6 +643,7 @@
       <a href="https://orcid.org/0009-0007-7435-9971" target="_blank" rel="me noopener">ORCID</a>
       <a href="https://medicine.yale.edu/profile/ssm223/" target="_blank" rel="noopener">Yale profile</a>
     </p>
+  </div>
   </section>
 
 </main>
@@ -643,7 +651,7 @@
 <footer class="foot">
   <span>&copy; 2026 Shashank Madala</span>
   <span>Robbinsville, NJ</span>
-  <span>Updated Nov 27, 2026 &middot; hand-coded</span>
+  <span>Updated Nov 27, 2026</span><span>hand-coded</span>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Viewer" hidden>
@@ -654,7 +662,7 @@
   </figure>
 </div>
 
-<noscript><style>.desk-reset,.hint,.bar-clock{display:none}.hn[hidden]{display:grid}.more{display:none}.obj{animation:none;opacity:1}</style></noscript>
+<noscript><style>.desk-reset,.hint,.bar-clock{display:none}.hn[hidden]{display:grid}.more{display:none}.obj{animation:none;opacity:1}.flag{display:none}</style></noscript>
 <script src="main.js" defer></script>
 </body>
 </html>
