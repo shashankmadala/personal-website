@@ -1,9 +1,9 @@
 /* ============================================================
    shashankmadala.com
-   A desk, then sheets of colored paper laid slightly askew.
-   Plain warm paper, system type in sentence case, one color per
-   sheet: blue for work, amber for school, purple for awards,
-   rose for press, ink for the goodbye. The hero is a pile of
+   A desk, then one long wash of color that drifts down the page.
+   Plain warm paper, system type in sentence case, and each section
+   melts into the next: blue for work, amber for school, purple for
+   awards, rose for press, ink for the goodbye. The hero is a pile of
    photos and papers you flick through. A few objects move on
    their own: a phone, a ticket, five logo tiles, and sparks off a logo.
    ============================================================ */
@@ -29,7 +29,6 @@
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --col: 1120px;
   --pad: 28px;
-  --tilt-k: 1;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -114,12 +113,35 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .pile-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-2); background: #fff; color: var(--ink); font-size: 16px; display: grid; place-items: center; transition: background 0.2s, color 0.2s, translate 0.2s var(--ease); }
 .pile-btn:hover { background: var(--ink); color: #fff; translate: 0 -1px; }
 
-/* ---------- sheets ----------
-   Each section is a sheet of colored paper, full width, laid a
-   degree off square so the edges cross like papers on a desk. */
-.sec { position: relative; isolation: isolate; padding: 88px 0 104px; }
-.sec + .sec { margin-top: -30px; }
-.sec::before { content: ""; position: absolute; z-index: -1; inset: 0 -8vw; background: var(--c-soft); rotate: calc(var(--tilt, -1deg) * var(--tilt-k)); border-radius: 14px; }
+/* ---------- the wash ----------
+   Each section is full width. Its top matches the bottom of the one
+   above, so blue runs into amber, amber into purple, purple into rose,
+   and rose falls into ink for the goodbye. */
+.sec { position: relative; isolation: isolate; padding: 88px 0 104px; --blend: 40%; }
+/* each section starts where the last one left off, so the page reads as one gradient */
+.sec::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, var(--top), var(--c-soft) var(--blend), var(--c-soft) calc(100% - var(--blend)), var(--bot)); }
+@supports (background: linear-gradient(in oklab, red, blue)) {
+  .sec::before { background: linear-gradient(in oklab 180deg, var(--top), var(--c-soft) var(--blend), var(--c-soft) calc(100% - var(--blend)), var(--bot)); }
+}
+/* slow glows of the section color, left and right, so the wash moves a little */
+.sec::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 34% at var(--gx, 12%) 28%, color-mix(in srgb, var(--c) 24%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 30% at calc(100% - var(--gx, 12%)) 74%, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%);
+  animation: drift 26s ease-in-out infinite alternate; }
+.sec:nth-of-type(even)::after { --gx: 88%; animation-duration: 31s; }
+@keyframes drift { from { translate: -3% -2%; } to { translate: 3% 2%; } }
+#work { --top: var(--paper); --bot: color-mix(in oklab, var(--blue-soft), var(--amber-soft)); }
+#education { --top: color-mix(in oklab, var(--blue-soft), var(--amber-soft)); --bot: color-mix(in oklab, var(--amber-soft), var(--purple-soft)); }
+#recognition { --top: color-mix(in oklab, var(--amber-soft), var(--purple-soft)); --bot: color-mix(in oklab, var(--purple-soft), var(--rose-soft)); }
+#press { --top: color-mix(in oklab, var(--purple-soft), var(--rose-soft)); --bot: color-mix(in oklab, var(--rose-soft) 72%, var(--rose)); }
+#contact { padding-top: 300px; }
+#contact::before { background: linear-gradient(180deg, color-mix(in oklab, var(--rose-soft) 72%, var(--rose)), color-mix(in oklab, var(--rose) 70%, var(--purple)) 110px, color-mix(in oklab, var(--purple) 55%, var(--ink)) 200px, var(--ink) 290px); }
+@supports (background: linear-gradient(in oklab, red, blue)) {
+  #contact::before { background: linear-gradient(in oklab 180deg, color-mix(in oklab, var(--rose-soft) 72%, var(--rose)), color-mix(in oklab, var(--rose) 70%, var(--purple)) 110px, color-mix(in oklab, var(--purple) 55%, var(--ink)) 200px, var(--ink) 290px); }
+}
+#contact::after { display: none; }
 .sec-in { position: relative; max-width: var(--col); margin: 0 auto; padding: 0 var(--pad); }
 .sec-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 32px; }
 .sec-head h2 { display: flex; align-items: flex-start; gap: 12px; font-size: clamp(46px, 6.4vw, 80px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.95; color: var(--c); }
@@ -245,7 +267,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .sec-contact :focus-visible { outline-color: #fff; }
 
 /* ---------- footer ---------- */
-.foot { max-width: var(--col); margin: 0 auto; padding: 36px var(--pad) 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; font-size: 13px; color: var(--faint); }
+.foot { max-width: var(--col); margin: 0 auto; padding: 4px var(--pad) 40px; background: var(--ink); box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax -100vmax); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; font-size: 13px; color: var(--faint); }
 
 /* ---------- viewer ---------- */
 .lb { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 60px 24px 40px; background: rgba(23, 28, 46, 0.9); }
@@ -274,11 +296,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .ticket3d { width: 220px; }
 }
 @media (max-width: 760px) {
-  :root { --pad: 16px; --tilt-k: 1.8; }
+  :root { --pad: 16px; }
   .bar { padding: 12px var(--pad); }
   .bar-tz { display: none; }
   .sec { padding: 64px 0 76px; }
-  .sec + .sec { margin-top: -22px; }
+  #contact { padding-top: 270px; }
   .sec-head { margin-bottom: 22px; gap: 4px 14px; }
   .sec-head h2 { font-size: 42px; }
   .sec-n { margin-top: 6px; font-size: 13px; padding: 5px 9px; }
@@ -302,5 +324,5 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .card { transition: none; }
   .reveal { opacity: 1; translate: 0 0; rotate: 0deg; transition: none; }
   .th, .doc { rotate: 0deg; }
-  .phone-body, .phone-shadow, .ticket3d img, .ticket-shadow, .tile-body, .tile-shadow { animation: none; }
+  .phone-body, .phone-shadow, .ticket3d img, .ticket-shadow, .tile-body, .tile-shadow, .sec::after { animation: none; }
 }
