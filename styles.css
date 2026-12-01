@@ -125,22 +125,32 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .sec::before { background: linear-gradient(in oklab 180deg, var(--top), var(--c-soft) var(--blend), var(--c-soft) calc(100% - var(--blend)), var(--bot)); }
 }
 /* slow glows of the section color, left and right, so the wash moves a little */
-.sec::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+/* wider than the page on both sides, so no edge of this layer ever shows while it drifts */
+.sec::after { content: ""; position: absolute; z-index: -1; inset: 0 -15%; pointer-events: none;
   background:
-    radial-gradient(ellipse 46% 34% at var(--gx, 12%) 28%, color-mix(in srgb, var(--c) 24%, transparent), transparent 70%),
-    radial-gradient(ellipse 40% 30% at calc(100% - var(--gx, 12%)) 74%, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%);
+    radial-gradient(ellipse 34% 30% at var(--gx, 28%) 30%, color-mix(in srgb, var(--c) 24%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 26% at calc(100% - var(--gx, 28%)) 72%, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%);
   animation: drift 26s ease-in-out infinite alternate; }
-.sec:nth-of-type(even)::after { --gx: 88%; animation-duration: 31s; }
-@keyframes drift { from { translate: -3% -2%; } to { translate: 3% 2%; } }
+.sec:nth-of-type(even)::after { --gx: 72%; animation-duration: 31s; }
+@keyframes drift { from { translate: -3% 0; } to { translate: 3% 0; } }
 #work { --top: var(--paper); --bot: color-mix(in oklab, var(--blue-soft), var(--amber-soft)); }
 #education { --top: color-mix(in oklab, var(--blue-soft), var(--amber-soft)); --bot: color-mix(in oklab, var(--amber-soft), var(--purple-soft)); }
 #recognition { --top: color-mix(in oklab, var(--amber-soft), var(--purple-soft)); --bot: color-mix(in oklab, var(--purple-soft), var(--rose-soft)); }
-#press { --top: color-mix(in oklab, var(--purple-soft), var(--rose-soft)); --bot: color-mix(in oklab, var(--rose-soft) 72%, var(--rose)); }
-#contact { padding-top: 300px; }
-#contact::before { background: linear-gradient(180deg, color-mix(in oklab, var(--rose-soft) 72%, var(--rose)), color-mix(in oklab, var(--rose) 70%, var(--purple)) 110px, color-mix(in oklab, var(--purple) 55%, var(--ink)) 200px, var(--ink) 290px); }
-@supports (background: linear-gradient(in oklab, red, blue)) {
-  #contact::before { background: linear-gradient(in oklab 180deg, color-mix(in oklab, var(--rose-soft) 72%, var(--rose)), color-mix(in oklab, var(--rose) 70%, var(--purple)) 110px, color-mix(in oklab, var(--purple) 55%, var(--ink)) 200px, var(--ink) 290px); }
-}
+#press { --top: color-mix(in oklab, var(--purple-soft), var(--rose-soft)); --bot: var(--rose-soft); }
+#contact { --fade: 380px; padding-top: 400px; }
+/* a long, eased fall from the press pink into ink, no bright bands */
+#contact::before { background: linear-gradient(180deg,
+    var(--rose-soft) calc(var(--fade) * 0),
+    color-mix(in oklab, var(--ink) 2%, var(--rose-soft)) calc(var(--fade) * 0.1),
+    color-mix(in oklab, var(--ink) 7%, var(--rose-soft)) calc(var(--fade) * 0.2),
+    color-mix(in oklab, var(--ink) 16%, var(--rose-soft)) calc(var(--fade) * 0.3),
+    color-mix(in oklab, var(--ink) 30%, var(--rose-soft)) calc(var(--fade) * 0.4),
+    color-mix(in oklab, var(--ink) 50%, var(--rose-soft)) calc(var(--fade) * 0.5),
+    color-mix(in oklab, var(--ink) 70%, var(--rose-soft)) calc(var(--fade) * 0.6),
+    color-mix(in oklab, var(--ink) 84%, var(--rose-soft)) calc(var(--fade) * 0.7),
+    color-mix(in oklab, var(--ink) 93%, var(--rose-soft)) calc(var(--fade) * 0.8),
+    color-mix(in oklab, var(--ink) 98%, var(--rose-soft)) calc(var(--fade) * 0.9),
+    var(--ink) calc(var(--fade) * 1)); }
 #contact::after { display: none; }
 .sec-in { position: relative; max-width: var(--col); margin: 0 auto; padding: 0 var(--pad); }
 .sec-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 32px; }
@@ -300,7 +310,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .bar { padding: 12px var(--pad); }
   .bar-tz { display: none; }
   .sec { padding: 64px 0 76px; }
-  #contact { padding-top: 270px; }
+  #contact { --fade: 280px; padding-top: 300px; }
   .sec-head { margin-bottom: 22px; gap: 4px 14px; }
   .sec-head h2 { font-size: 42px; }
   .sec-n { margin-top: 6px; font-size: 13px; padding: 5px 9px; }
