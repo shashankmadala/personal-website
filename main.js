@@ -196,7 +196,19 @@
     var busy = false, touched = false, hover = false;
     cards.forEach(function (c, i) { c.style.setProperty("--rr", rots[i % rots.length]); });
 
+    function fanSpots() {
+      var w = stage.clientWidth;
+      var step = Math.max(14, Math.min(34, w / 22));
+      order.forEach(function (c, k) {
+        var j = Math.ceil(k / 2), side = k % 2 ? -1 : 1;
+        c.style.setProperty("--j", j);
+        c.style.setProperty("--fx", (side * j * step * (side < 0 ? 0.6 : 1.15)).toFixed(1) + "px");
+        c.style.setProperty("--fy", (j * j * 2 - 34) + "px");
+        c.style.setProperty("--fr", (side * j * 7) + "deg");
+      });
+    }
     function layout() {
+      fanSpots();
       order.forEach(function (c, k) {
         c.style.setProperty("--k", k);
         c.style.zIndex = n - k;
@@ -277,7 +289,12 @@
       start = null; hover = false;
       order[0].style.setProperty("--tx", "0deg"); order[0].style.setProperty("--ty", "0deg");
     });
-    stage.addEventListener("pointerenter", function () { hover = true; });
+    stage.addEventListener("pointerenter", function (e) {
+      hover = true;
+      if (finePointer && !reduceMotion && e.pointerType !== "touch") { fanSpots(); stage.classList.add("fan"); }
+    });
+    stage.addEventListener("pointerleave", function () { stage.classList.remove("fan"); });
+    window.addEventListener("resize", fanSpots);
     stage.addEventListener("click", function (e) {
       if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; }
     }, true);
