@@ -181,9 +181,11 @@
   });
 
   /* ---------- the pile ----------
-     Nine cards in a stack. Next sends the top card off to the right and
-     under the rest; previous brings the bottom card back in from the
-     left. Arrows, the keyboard, a swipe, or just waiting all turn it. */
+     Nine cards in a stack that open into a hand when the pointer is over
+     them. Every card is a spring chasing a target, so any move can be
+     interrupted without a jump. The card in focus is picked from where the
+     pointer is along the fan, never from which moving card is under it,
+     so a card can't slide out from under the cursor and flicker. */
   (function pile() {
     var stage = $("#pileStage");
     if (!stage) return;
@@ -193,62 +195,136 @@
     var order = cards.slice();
     var cap = $("#pileCap"), num = $("#pileN");
     var rots = [-3, 2.5, -2, 3.5, -4, 1.5, -1, 4, -2.5];
-    var busy = false, touched = false, hover = false;
-    cards.forEach(function (c, i) { c.style.setProperty("--rr", rots[i % rots.length]); });
+    var KEYS = ["x", "y", "r", "s", "o"];
+    var touched = false, hover = false;
+    var fan = false, focus = 0, want = 0, stepAt = 0, seq = 0;
+    var raf = 0, last = 0, stageW = 0, step = 60, shift = 0, maxW = 0;
 
-    function fanSpots() {
-      var w = stage.clientWidth;
-      var step = Math.max(14, Math.min(34, w / 22));
+    var st = cards.map(function (c, i) {
+      return { el: c, rot: rots[i % rots.length], w: 0, phase: "", seq: 0, z: null,
+        p: { x: 0, y: 0, r: 0, s: 1, o: 1 }, v: { x: 0, y: 0, r: 0, s: 0, o: 0 }, t: {} };
+    });
+    function stateOf(c) { return st[cards.indexOf(c)]; }
+    /* place in the hand: 0 is the middle, then left, right, left, right */
+    function slotOf(k) { return Math.ceil(k / 2) * (k % 2 ? -1 : 1); }
+    function kOf(slot) { return slot < 0 ? -slot * 2 - 1 : slot * 2; }
+    var minSlot = -Math.floor(n / 2), maxSlot = Math.floor((n - 1) / 2);
+
+    function measure() {
+      stageW = stage.clientWidth;
+      step = Math.min(72, stageW * 0.1);
+      shift = stageW * 0.015;
+      maxW = 0;
+      st.forEach(function (s) { s.w = s.el.offsetWidth; maxW = Math.max(maxW, s.w); });
+    }
+
+    function aim() {
       order.forEach(function (c, k) {
-        var j = Math.ceil(k / 2), side = k % 2 ? -1 : 1;
-        c.style.setProperty("--j", j);
-        c.style.setProperty("--fx", (side * j * step * (side < 0 ? 0.6 : 1.15)).toFixed(1) + "px");
-        c.style.setProperty("--fy", (j * j * 2 - 34) + "px");
-        c.style.setProperty("--fr", (side * j * 7) + "deg");
+        var s = stateOf(c), t = s.t, slot = slotOf(k), d = slot - focus, z;
+        if (s.phase) {
+          /* dealt clear of the pile first, so changing depth is never seen */
+          var side = s.phase === "out" ? 1 : -1;
+          t.x = side * ((s.w + maxW) / 2 + 24); t.y = -14; t.r = side * 9; t.s = 1; t.o = 1;
+          z = s.phase === "out" ? 300 - s.seq % 100 : 0;
+        } else if (fan) {
+          var push = d ? (d < 0 ? -1 : 1) * 26 / Math.abs(d) : 0;
+          t.x = shift + slot * step + push;
+          t.y = slot * slot * 4.5 - 22 - (d ? 0 : 22);
+          t.r = slot * 6 * (d ? 1 : 0.35);
+          t.s = d ? 0.86 : 0.98;
+          t.o = 1;
+          z = 100 - Math.abs(d) * 2 + (d < 0 ? 1 : 0);
+        } else {
+          t.x = k * 7; t.y = k * -9; t.r = s.rot; t.s = 1 - k * 0.04;
+          t.o = k < 4 ? 1 : 0; /* photos are solid; the deep ones just drop out of sight */
+          z = 100 - Math.abs(d) * 2 + (d < 0 ? 1 : 0);
+        }
+        if (s.z !== z) { s.z = z; c.style.zIndex = z; }
       });
     }
-    function layout() {
-      fanSpots();
-      order.forEach(function (c, k) {
-        c.style.setProperty("--k", k);
-        c.style.zIndex = n - k;
-        c.classList.toggle("top", k === 0);
-        c.tabIndex = k === 0 ? 0 : -1;
-        c.setAttribute("aria-hidden", k === 0 ? "false" : "true");
+
+    function label() {
+      var on = order[fan ? kOf(focus) : 0];
+      order.forEach(function (c) {
+        var is = c === on;
+        c.classList.toggle("top", is);
+        c.tabIndex = is ? 0 : -1;
+        c.setAttribute("aria-hidden", is ? "false" : "true");
       });
-      var top = order[0];
-      if (cap) cap.textContent = top.getAttribute("data-cap") || top.textContent.trim().slice(0, 80);
-      if (num) num.textContent = (cards.indexOf(top) + 1) + " of " + n;
+      if (cap) cap.textContent = on.getAttribute("data-cap") || on.textContent.trim().slice(0, 80);
+      if (num) num.textContent = (cards.indexOf(on) + 1) + " of " + n;
     }
+
+    function paint(s) {
+      var p = s.p;
+      s.el.style.transform = "translate3d(" + p.x.toFixed(2) + "px," + p.y.toFixed(2) + "px,0) rotate(" + p.r.toFixed(3) + "deg) scale(" + p.s.toFixed(4) + ")";
+      s.el.style.opacity = p.o.toFixed(3);
+    }
+    function snap() {
+      st.forEach(function (s) { s.phase = ""; });
+      aim();
+      st.forEach(function (s) {
+        KEYS.forEach(function (q) { s.p[q] = s.t[q]; s.v[q] = 0; });
+        paint(s);
+      });
+    }
+
+    function frame(now) {
+      var dt = Math.min(0.034, Math.max(0.001, (now - last) / 1000));
+      last = now;
+      /* the focus walks one card at a time, so depth only ever trades between neighbors */
+      if (focus !== want && now >= stepAt) {
+        focus += want > focus ? 1 : -1;
+        stepAt = now + 50;
+        label();
+      }
+      aim();
+      var moving = focus !== want;
+      st.forEach(function (s) {
+        var speed = s.phase ? 15 : fan ? 11.5 : 12.5;
+        KEYS.forEach(function (q) {
+          var w = q === "o" ? 26 : speed, e = Math.exp(-w * dt);
+          var d = s.p[q] - s.t[q], c = s.v[q] + w * d;
+          s.p[q] = s.t[q] + (d + c * dt) * e;
+          s.v[q] = (s.v[q] - w * c * dt) * e;
+          var fine = q === "s" || q === "o" ? 0.0005 : 0.03;
+          if (Math.abs(s.p[q] - s.t[q]) > fine || Math.abs(s.v[q]) > fine * 10) moving = true;
+        });
+        if (s.phase) {
+          moving = true;
+          if (Math.abs(s.p.x) > Math.abs(s.t.x) * 0.9 && s.p.x * s.t.x > 0) s.phase = "";
+        }
+        paint(s);
+      });
+      if (moving) raf = requestAnimationFrame(frame);
+      else { raf = 0; snap(); }
+    }
+    function run() {
+      if (reduceMotion) { focus = want; snap(); label(); return; }
+      if (raf) return;
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+
     function next() {
-      if (busy) return;
-      busy = true;
-      var c = order.shift();
-      c.style.setProperty("--tx", "0deg"); c.style.setProperty("--ty", "0deg");
-      c.classList.add("leave");
-      setTimeout(function () {
-        order.push(c);
-        c.classList.remove("leave");
-        layout();
-        setTimeout(function () { busy = false; }, 420);
-      }, reduceMotion ? 0 : 300);
+      if (fan) { want = Math.min(maxSlot, want + 1); run(); return; }
+      var c = order.shift(), s = stateOf(c);
+      order.push(c);
+      s.phase = "out"; s.seq = seq++;
+      label(); run();
     }
     function prev() {
-      if (busy) return;
-      busy = true;
+      if (fan) { want = Math.max(minSlot, want - 1); run(); return; }
       var c = order.pop();
       order.unshift(c);
-      c.classList.add("enter");
-      layout();
-      void c.offsetWidth;
-      c.classList.remove("enter");
-      setTimeout(function () { busy = false; }, 520);
+      stateOf(c).phase = "in";
+      label(); run();
     }
-    layout();
+    measure(); snap(); label();
 
     var nextBtn = $("#pileNext"), prevBtn = $("#pilePrev");
-    if (nextBtn) nextBtn.addEventListener("click", function () { touched = true; next(); });
-    if (prevBtn) prevBtn.addEventListener("click", function () { touched = true; prev(); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { touched = true; closeFan(); next(); });
+    if (prevBtn) prevBtn.addEventListener("click", function () { touched = true; closeFan(); prev(); });
     document.addEventListener("keydown", function (e) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       var t = e.target && e.target.tagName;
@@ -259,7 +335,36 @@
       if (e.key === "ArrowLeft") { touched = true; prev(); e.preventDefault(); }
     });
 
-    /* swipe, and a tilt toward the pointer on the top card */
+    /* the hand opens on hover and closes a beat after the pointer goes */
+    var closing = 0, openedAt = 0, px = 0, settle = 0;
+    function pick() {
+      if (!fan) return;
+      var at = (px - shift) / step;
+      /* a little stickiness, so resting on a boundary never flips back and forth */
+      if (Math.abs(at - want) < 0.65) return;
+      want = Math.max(minSlot, Math.min(maxSlot, Math.round(at)));
+      if (want !== focus) run();
+    }
+    function track(e) {
+      var r = stage.getBoundingClientRect();
+      px = e.clientX - r.left - r.width / 2;
+    }
+    function openFan() {
+      clearTimeout(closing);
+      if (fan) return;
+      fan = true; openedAt = performance.now();
+      label(); run();
+      clearTimeout(settle);
+      settle = setTimeout(pick, 230);
+    }
+    function closeFan() {
+      clearTimeout(closing); clearTimeout(settle);
+      if (!fan) return;
+      fan = false; want = 0;
+      label(); run();
+    }
+
+    /* swipe */
     var start = null, swiped = false;
     stage.addEventListener("pointerdown", function (e) {
       if (e.button !== 0) return;
@@ -267,41 +372,38 @@
       swiped = false;
     });
     stage.addEventListener("pointermove", function (e) {
-      var top = order[0];
-      if (start) {
-        var dx = e.clientX - start.x, dy = e.clientY - start.y;
-        if (!swiped && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-          swiped = true; touched = true;
-          if (dx < 0) next(); else prev();
-        }
+      if (fan) {
+        track(e);
+        if (performance.now() - openedAt > 230) pick();
         return;
       }
-      if (!finePointer || reduceMotion || e.target.closest(".card") !== top) return;
-      var r = top.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-      top.style.setProperty("--tx", (px * 12).toFixed(2) + "deg");
-      top.style.setProperty("--ty", (-py * 12).toFixed(2) + "deg");
+      if (!start || swiped) return;
+      var dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        swiped = true; touched = true;
+        if (dx < 0) next(); else prev();
+      }
     });
     function endPointer() { start = null; }
     stage.addEventListener("pointerup", endPointer);
     stage.addEventListener("pointercancel", endPointer);
-    stage.addEventListener("pointerleave", function () {
-      start = null; hover = false;
-      order[0].style.setProperty("--tx", "0deg"); order[0].style.setProperty("--ty", "0deg");
-    });
     stage.addEventListener("pointerenter", function (e) {
       hover = true;
-      if (finePointer && !reduceMotion && e.pointerType !== "touch") { fanSpots(); stage.classList.add("fan"); }
+      if (finePointer && !reduceMotion && e.pointerType !== "touch") { track(e); openFan(); }
     });
-    stage.addEventListener("pointerleave", function () { stage.classList.remove("fan"); });
-    window.addEventListener("resize", fanSpots);
+    stage.addEventListener("pointerleave", function () {
+      start = null; hover = false;
+      clearTimeout(closing);
+      closing = setTimeout(closeFan, 160);
+    });
+    window.addEventListener("resize", function () { measure(); run(); });
     stage.addEventListener("click", function (e) {
       if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; }
     }, true);
 
     /* turns itself until someone touches it */
     if (!reduceMotion) setInterval(function () {
-      if (touched || hover || document.hidden) return;
+      if (touched || hover || fan || document.hidden) return;
       var r = stage.getBoundingClientRect();
       if (r.bottom < 0 || r.top > window.innerHeight) return;
       next();
