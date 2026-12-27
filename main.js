@@ -3,7 +3,8 @@
    The visit count, the bar that knows where you are, the pile of
    photos you flick through, a viewer that grows out of the thing
    you clicked, favicons for outlets and orgs, keyboard jumps, copy,
-   and the toys: sparks and the things that tilt toward the pointer.
+   the press search, documents you can drag along, and the toys:
+   sparks and the things that lean, spin and settle.
    No dependencies.
    ============================================================ */
 (function () {
@@ -51,6 +52,22 @@
     window.addEventListener("resize", onScroll);
     paint();
 
+    /* one pill that slides from link to link */
+    var nav = $(".bar-nav"), pill = document.createElement("i");
+    pill.className = "nav-pill";
+    if (nav) nav.insertBefore(pill, nav.firstChild);
+    function movePill() {
+      var on = $(".bar-nav a.on");
+      if (!on) { pill.classList.remove("show"); return; }
+      var fresh = !pill.classList.contains("show");
+      if (fresh) pill.style.transition = "opacity 0.25s"; /* appear in place, then slide */
+      pill.style.width = on.offsetWidth + "px";
+      pill.style.transform = "translateX(" + on.offsetLeft + "px)";
+      pill.classList.add("show");
+      if (fresh) { void pill.offsetWidth; pill.style.transition = ""; }
+    }
+    window.addEventListener("resize", movePill);
+
     var current = null;
     function setCurrent(sec) {
       if (sec === current) return;
@@ -64,6 +81,8 @@
       root.style.setProperty("--c-on", c || "var(--blue)");
       root.style.setProperty("--c-on-soft", soft || "var(--desk)");
       links.forEach(function (a) { a.classList.toggle("on", !!sec && a.getAttribute("href") === "#" + sec.id); });
+      bar.classList.toggle("past", !!sec);
+      movePill();
     }
     if (!("IntersectionObserver" in window) || !secs.length) return;
     var live = {};
@@ -85,95 +104,166 @@
     });
   })();
 
-  /* ---------- viewer: the image grows out of what you clicked ---------- */
+  /* ---------- viewer: the image grows out of what you clicked,
+     and the arrows or a swipe carry on to the ones beside it ---------- */
   var viewer = (function () {
     var lb = $("#lb"), img = $("#lbImg"), cap = $("#lbCap"), close = $("#lbClose");
+    var prevB = $("#lbPrev"), nextB = $("#lbNext");
     if (!lb || !img) return null;
-    var lastFocus = null, fromRect = null, closing = false;
+    var lastFocus = null, closing = false, guard = null, load = 0;
+    var set = [], at = 0, opened = null;
 
+    function thumb(el) { return el.querySelector("img") || el; }
+    /* where the picture lives on the page, if it can be seen right now */
+    function home() {
+      var el = set[at];
+      if (!el || (el.classList.contains("card") && el !== opened)) return null;
+      var r = thumb(el).getBoundingClientRect();
+      if (!r.width || r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) return null;
+      return r;
+    }
     function delta(rect) {
       var to = img.getBoundingClientRect();
-      if (!to.width || !to.height) return null;
-      return {
-        dx: (rect.left + rect.width / 2) - (to.left + to.width / 2),
-        dy: (rect.top + rect.height / 2) - (to.top + to.height / 2),
-        sx: rect.width / to.width,
-        sy: rect.height / to.height
-      };
+      if (!rect || !to.width || !to.height) return null;
+      return "translate(" + ((rect.left + rect.width / 2) - (to.left + to.width / 2)) + "px, " +
+        ((rect.top + rect.height / 2) - (to.top + to.height / 2)) + "px) scale(" +
+        rect.width / to.width + ", " + rect.height / to.height + ")";
     }
-    function grow() {
-      if (reduceMotion || !img.animate) return;
-      lb.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
-      var d = fromRect ? delta(fromRect) : null;
-      if (!d) {
-        img.animate([{ transform: "scale(0.9)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 340, easing: EASE });
-        return;
-      }
-      img.animate([
-        { transform: "translate(" + d.dx + "px, " + d.dy + "px) scale(" + d.sx + ", " + d.sy + ")", borderRadius: "2px" },
-        { transform: "none", borderRadius: "6px" }
-      ], { duration: 480, easing: EASE });
-      cap.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 400, delay: 220, easing: EASE, fill: "backwards" });
-    }
-    function open(src, text, fromEl) {
-      lastFocus = document.activeElement;
-      fromRect = fromEl && fromEl.getBoundingClientRect ? fromEl.getBoundingClientRect() : null;
-      closing = false;
-      img.alt = text || "";
-      cap.textContent = text || "";
-      img.style.visibility = "hidden";
-      lb.hidden = false;
-      document.body.style.overflow = "hidden";
-      var done = false;
+    /* put a picture up, then call back once it can be drawn */
+    function put(then) {
+      var el = set[at], text = el.getAttribute("data-cap") || "", mine = ++load, done = false;
       function ready() {
-        if (done) return;
+        if (done || mine !== load) return;
         done = true;
         img.style.visibility = "";
-        grow();
+        then();
       }
+      img.style.visibility = "hidden";
+      img.alt = text;
+      cap.textContent = text + (set.length > 1 ? " (" + (at + 1) + " of " + set.length + ")" : "");
       img.onload = ready;
       img.onerror = ready;
-      img.src = src;
+      img.src = el.getAttribute("data-src");
       if (img.complete && img.naturalWidth) ready();
       setTimeout(ready, 1500);
-      close.focus();
+      [at - 1, at + 1].forEach(function (i) {
+        var near = set[(i + set.length) % set.length];
+        if (near !== el) new Image().src = near.getAttribute("data-src");
+      });
     }
-    var guard = null;
+    function open(el, siblings) {
+      lastFocus = document.activeElement;
+      opened = el; set = siblings; at = Math.max(0, set.indexOf(el));
+      closing = false;
+      prevB.hidden = nextB.hidden = set.length < 2;
+      /* hold the page still, without the width of the scrollbar making it jump */
+      var gap = window.innerWidth - document.documentElement.clientWidth;
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (gap > 0) document.body.style.paddingRight = gap + "px";
+      if (!reduceMotion && lb.animate) lb.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+      put(function () {
+        if (reduceMotion || !img.animate) return;
+        var d = delta(home());
+        img.animate([d ? { transform: d } : { transform: "scale(0.92)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, easing: EASE });
+        cap.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 160, easing: "ease-out", fill: "backwards" });
+      });
+      close.focus({ preventScroll: true });
+    }
+    function go(dir, from) {
+      if (set.length < 2 || closing) return;
+      at = (at + dir + set.length) % set.length;
+      function enter() {
+        put(function () {
+          /* keep the strip on the page in step, so closing lands on the right one */
+          var el = set[at], deck = el.closest(".deck");
+          if (deck) deck.scrollLeft = el.offsetLeft - deck.offsetLeft - (deck.clientWidth - el.offsetWidth) / 2;
+          if (reduceMotion || !img.animate) return;
+          img.animate([{ transform: "translateX(" + dir * 70 + "px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: EASE });
+        });
+      }
+      if (reduceMotion || !img.animate) { enter(); return; }
+      var mine = ++load;
+      var a = img.animate([{ transform: "translateX(" + (from || 0) + "px)", opacity: 1 }, { transform: "translateX(" + ((from || 0) - dir * 70) + "px)", opacity: 0 }], { duration: 120, easing: "ease-in", fill: "forwards" });
+      setTimeout(function () { a.cancel(); if (mine === load && !lb.hidden) enter(); }, 125);
+    }
     function finish() {
       if (guard) { clearTimeout(guard); guard = null; }
       if (lb.hidden) return;
+      load++;
       lb.hidden = true;
-      img.src = "";
-      if (lb.getAnimations) lb.getAnimations().forEach(function (a) { a.cancel(); });
+      img.removeAttribute("src");
+      [lb, img].forEach(function (n) { if (n.getAnimations) n.getAnimations().forEach(function (a) { a.cancel(); }); });
       document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
       closing = false;
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     }
     function hide() {
       if (lb.hidden || closing) return;
       closing = true;
-      var d = (!reduceMotion && img.animate && fromRect) ? delta(fromRect) : null;
-      if (!d) { finish(); return; }
-      guard = setTimeout(finish, 500);
-      lb.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease-in", fill: "forwards" });
-      var a = img.animate([
-        { transform: "none", opacity: 1 },
-        { transform: "translate(" + d.dx + "px, " + d.dy + "px) scale(" + d.sx + ", " + d.sy + ")", opacity: 0.3 }
-      ], { duration: 300, easing: "cubic-bezier(0.4, 0, 0.6, 1)" });
-      a.onfinish = finish;
-      a.oncancel = finish;
+      if (reduceMotion || !img.animate) { finish(); return; }
+      var d = delta(home());
+      guard = setTimeout(finish, 280);
+      lb.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease-in", fill: "forwards" });
+      img.animate([{ transform: "none" }, { transform: d || "scale(0.94)" }], { duration: 260, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" });
     }
     close.addEventListener("click", hide);
-    lb.addEventListener("click", function (e) { if (e.target === lb) hide(); });
-    document.addEventListener("keydown", function (e) { if (!lb.hidden && e.key === "Escape") hide(); });
-    return { open: open };
+    prevB.addEventListener("click", function () { go(-1); });
+    nextB.addEventListener("click", function () { go(1); });
+
+    /* swipe sideways for the next one, pull down to put it back */
+    var s = null, moved = false;
+    lb.addEventListener("pointerdown", function (e) {
+      moved = false;
+      if (e.button !== 0 || closing || (e.target.closest && e.target.closest("button"))) return;
+      s = { x: e.clientX, y: e.clientY, dx: 0, dy: 0 };
+    });
+    lb.addEventListener("pointermove", function (e) {
+      if (!s) return;
+      s.dx = e.clientX - s.x; s.dy = e.clientY - s.y;
+      if (Math.abs(s.dx) + Math.abs(s.dy) > 6) moved = true;
+      if (!moved) return;
+      if (Math.abs(s.dx) > Math.abs(s.dy)) img.style.transform = "translateX(" + s.dx * (set.length > 1 ? 1 : 0.2) + "px)";
+      else img.style.transform = "translateY(" + Math.max(0, s.dy) + "px)";
+    });
+    function drop() {
+      if (!s) return;
+      var dx = s.dx, dy = s.dy, was = img.style.transform;
+      s = null;
+      img.style.transform = "";
+      if (!moved) return;
+      if (set.length > 1 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1, dx);
+      else if (dy > 90 && dy > Math.abs(dx)) hide();
+      else if (img.animate && was) img.animate([{ transform: was }, { transform: "none" }], { duration: 260, easing: EASE });
+    }
+    lb.addEventListener("pointerup", drop);
+    lb.addEventListener("pointercancel", drop);
+    lb.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    lb.addEventListener("click", function (e) { if (!moved && (e.target === lb || e.target.classList.contains("lb-fig"))) hide(); });
+
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") hide();
+      if (e.key === "ArrowRight") { go(1); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); }
+      if (e.key === "Tab") {
+        var stops = [close, prevB, nextB].filter(function (b) { return !b.hidden; });
+        var i = stops.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
+        stops[(i + stops.length) % stops.length].focus();
+        e.preventDefault();
+      }
+    });
+    return { open: open, isOpen: function () { return !lb.hidden; } };
   })();
+  function viewing() { return !!viewer && viewer.isOpen(); }
 
   function openThing(el) {
     var href = el.getAttribute("data-href");
     if (href) { window.open(href, "_blank", "noopener"); return; }
-    var src = el.getAttribute("data-src");
-    if (src && viewer) viewer.open(src, el.getAttribute("data-cap") || "", el.querySelector("img") || el);
+    if (!el.getAttribute("data-src") || !viewer) return;
+    var group = el.closest(".deck, .e-thumbs, .pile-stage");
+    viewer.open(el, group ? $$("[data-src]", group) : [el]);
   }
 
   $$(".th, .doc, .ticket3d, .card").forEach(function (b) {
@@ -186,17 +276,17 @@
      interrupted without a jump. The card in focus is picked from where the
      pointer is along the fan, never from which moving card is under it,
      so a card can't slide out from under the cursor and flicker. */
-  (function pile() {
+  var pile = (function () {
     var stage = $("#pileStage");
-    if (!stage) return;
+    if (!stage) return null;
     var cards = $$(".card", stage);
     var n = cards.length;
-    if (!n) return;
+    if (!n) return null;
     var order = cards.slice();
     var cap = $("#pileCap"), num = $("#pileN");
     var rots = [-3, 2.5, -2, 3.5, -4, 1.5, -1, 4, -2.5];
     var KEYS = ["x", "y", "r", "s", "o"];
-    var touched = false, hover = false;
+    var touched = false, hover = false, held = false;
     var fan = false, focus = 0, want = 0, stepAt = 0, seq = 0;
     var raf = 0, last = 0, stageW = 0, step = 60, shift = 0, maxW = 0;
 
@@ -326,7 +416,7 @@
     if (nextBtn) nextBtn.addEventListener("click", function () { touched = true; closeFan(); next(); });
     if (prevBtn) prevBtn.addEventListener("click", function () { touched = true; closeFan(); prev(); });
     document.addEventListener("keydown", function (e) {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || viewing()) return;
       var t = e.target && e.target.tagName;
       if (t === "INPUT" || t === "TEXTAREA") return;
       var r = stage.getBoundingClientRect();
@@ -403,28 +493,240 @@
 
     /* turns itself until someone touches it */
     if (!reduceMotion) setInterval(function () {
-      if (touched || hover || fan || document.hidden) return;
+      if (touched || hover || held || fan || document.hidden || viewing()) return;
       var r = stage.getBoundingClientRect();
       if (r.bottom < 0 || r.top > window.innerHeight) return;
       next();
     }, 4800);
+
+    /* pull one card out of the pile and lay it on top */
+    function show(c) {
+      closeFan();
+      if (order[0] === c) return;
+      order.splice(order.indexOf(c), 1);
+      order.unshift(c);
+      stateOf(c).phase = "in";
+      label(); run();
+    }
+    return { show: show, hold: function (on) { held = on; } };
+  })();
+
+  /* ---------- the hero list: each section pulls its own card up ---------- */
+  (function peek() {
+    if (!pile) return;
+    var list = $(".index"), t = 0;
+    if (!list) return;
+    $$("a", list).forEach(function (a) {
+      var card = $('.card[data-for="' + a.getAttribute("href").slice(1) + '"]');
+      if (!card) return;
+      function soon() { clearTimeout(t); t = setTimeout(function () { pile.show(card); }, 110); }
+      if (finePointer) a.addEventListener("pointerenter", soon);
+      a.addEventListener("focus", function () { if (a.matches(":focus-visible")) soon(); });
+    });
+    list.addEventListener("pointerenter", function () { pile.hold(true); });
+    list.addEventListener("pointerleave", function () { clearTimeout(t); pile.hold(false); });
+  })();
+
+  /* ---------- the documents: drag the strip, let go and it glides ---------- */
+  (function deck() {
+    $$(".deck").forEach(function (d) {
+      var s = null, dragged = false, v = 0, raf = 0;
+      function edges() {
+        var max = d.scrollWidth - d.clientWidth;
+        d.classList.toggle("more-l", d.scrollLeft > 4);
+        d.classList.toggle("more-r", d.scrollLeft < max - 4);
+      }
+      d.addEventListener("scroll", edges, { passive: true });
+      window.addEventListener("resize", edges);
+      edges();
+      d.addEventListener("dragstart", function (e) { e.preventDefault(); });
+      d.addEventListener("pointerdown", function (e) {
+        cancelAnimationFrame(raf);
+        dragged = false;
+        if (e.pointerType !== "mouse" || e.button !== 0) return; /* touch already scrolls well */
+        s = { x: e.clientX, left: d.scrollLeft, px: e.clientX, pt: e.timeStamp };
+        v = 0;
+      });
+      window.addEventListener("pointermove", function (e) {
+        if (!s) return;
+        var dx = e.clientX - s.x;
+        if (!dragged && Math.abs(dx) < 6) return;
+        dragged = true;
+        d.classList.add("dragging");
+        d.scrollLeft = s.left - dx;
+        var dt = Math.max(1, e.timeStamp - s.pt);
+        v = v * 0.6 + ((s.px - e.clientX) / dt) * 0.4;
+        s.px = e.clientX; s.pt = e.timeStamp;
+      });
+      function up(e) {
+        if (!s) return;
+        if (e.timeStamp - s.pt > 80) v = 0;
+        s = null;
+        d.classList.remove("dragging");
+        if (!dragged || reduceMotion) return;
+        var last = performance.now(), pos = d.scrollLeft;
+        (function glide(now) {
+          var dt = Math.min(34, Math.max(0, now - last)); last = now;
+          pos += v * dt; v *= Math.exp(-dt / 300);
+          d.scrollLeft = pos;
+          if (Math.abs(v) > 0.02) raf = requestAnimationFrame(glide);
+        })(last);
+      }
+      window.addEventListener("pointerup", up);
+      window.addEventListener("pointercancel", up);
+      d.addEventListener("click", function (e) {
+        if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+      }, true);
+    });
+  })();
+
+  /* ---------- press: narrow the long list down ----------
+     The kind comes from the link and the wording, so new rows need nothing extra. */
+  (function find() {
+    var box = $("#find"), list = $("#pressList"), q = $("#findQ"), none = $("#findNone"), n = $("#findN");
+    if (!box || !list || !q) return;
+    var SOCIAL = /^(facebook|instagram|x|linkedin|tiktok|threads)\.com$/;
+    var WATCH = /^(youtube\.com|podcasts\.apple\.com)$/;
+    function plain(t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    var rows = $$("li", list).map(function (li) {
+      var f = $(".fav", li), dom = f ? f.getAttribute("data-domain") : "", d = $(".pr-d", li).textContent;
+      return { li: li, a: $(".pr", li), text: plain($$(".pr-o, .pr-d, .pr-w", li).map(function (s) { return s.textContent; }).join(" ")),
+        kind: WATCH.test(dom) || /\(video\)|news bulletin/i.test(d) ? "watch" : SOCIAL.test(dom) ? "social" : "article" };
+    });
+    var chips = $$(".chip", box), kind = "all";
+    chips.forEach(function (c) {
+      var k = c.getAttribute("data-kind"), b = document.createElement("b");
+      b.textContent = rows.filter(function (r) { return k === "all" || r.kind === k; }).length;
+      c.appendChild(b);
+      c.addEventListener("click", function () { kind = k; apply(); });
+    });
+    function onScreen(r) { return r.height && r.bottom > -100 && r.top < window.innerHeight + 100; }
+    function apply() {
+      var words = plain(q.value).split(/\s+/).filter(Boolean), shown = 0;
+      var move = !reduceMotion && !!list.animate;
+      rows.forEach(function (r) {
+        r.a.classList.add("in"); r.a.style.transitionDelay = "";
+        r.was = move && !r.li.hidden ? r.li.getBoundingClientRect() : null;
+      });
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-kind") === kind)); });
+      rows.forEach(function (r) {
+        var ok = (kind === "all" || r.kind === kind) && words.every(function (w) { return r.text.indexOf(w) > -1; });
+        r.li.hidden = !ok;
+        r.li.classList.toggle("first", ok && shown === 0);
+        r.li.classList.toggle("second", ok && shown === 1);
+        if (ok) shown++;
+      });
+      list.hidden = !shown;
+      none.hidden = !!shown;
+      n.textContent = shown + " of " + rows.length + " shown";
+      if (!move) return;
+      /* rows that stay glide to their new place, new ones fade in */
+      rows.forEach(function (r) { if (r.li.getAnimations) r.li.getAnimations().forEach(function (a) { a.cancel(); }); });
+      var now = rows.map(function (r) { return r.li.hidden ? null : r.li.getBoundingClientRect(); });
+      rows.forEach(function (r, i) {
+        var to = now[i], was = r.was;
+        if (!to || !onScreen(to)) return;
+        if (was && onScreen(was)) {
+          var dx = was.left - to.left, dy = was.top - to.top;
+          if (dx || dy) r.li.animate([{ transform: "translate(" + dx + "px, " + dy + "px)" }, { transform: "none" }], { duration: 380, easing: EASE });
+        } else r.li.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: EASE });
+      });
+    }
+    var first = rows.slice(0, 2);
+    if (first[0]) first[0].li.classList.add("first");
+    if (first[1]) first[1].li.classList.add("second");
+    q.addEventListener("input", apply);
+    q.addEventListener("keydown", function (e) { if (e.key === "Escape" && q.value) { q.value = ""; apply(); e.preventDefault(); } });
+    $("#findClear").addEventListener("click", function () { q.value = ""; kind = "all"; apply(); q.focus({ preventScroll: true }); });
+    box.hidden = false;
   })();
 
   /* ---------- the toys ---------- */
-  /* the phone and the ticket lean toward the pointer */
-  (function lean() {
-    if (!finePointer || reduceMotion) return;
-    $$(".phone, .ticket3d").forEach(function (el) {
-      var t = el.querySelector(".phone-tilt, .ticket-tilt");
+  /* the phone, the ticket and the logo tiles lean toward the pointer.
+     Drag one and it turns with you; flick or tap it and it spins, then settles. */
+  (function spin() {
+    if (reduceMotion) return;
+    $$(".phone, .ticket3d, .tile").forEach(function (el) {
+      var t = el.querySelector(".phone-tilt, .ticket-tilt, .tile-tilt");
       if (!t) return;
-      el.addEventListener("pointermove", function (e) {
-        var r = el.getBoundingClientRect();
-        var dx = (e.clientX - r.left) / r.width - 0.5;
-        var dy = (e.clientY - r.top) / r.height - 0.5;
-        t.style.transform = "rotateX(" + (-dy * 22).toFixed(2) + "deg) rotateY(" + (dx * 22).toFixed(2) + "deg)";
+      var y = 0, x = 0, vy = 0, vx = 0, base = 0, leanY = 0, leanX = 0;
+      var hold = null, dragged = false, raf = 0, last = 0;
+      function paint() {
+        t.style.transform = "rotateX(" + x.toFixed(2) + "deg) rotateY(" + y.toFixed(2) + "deg)";
+        var face = ((y % 360) + 360) % 360;
+        el.classList.toggle("back", face > 90 && face < 270);
+      }
+      function frame(now) {
+        var left = Math.min(0.05, Math.max(0.001, (now - last) / 1000)), ty = base + leanY;
+        last = now;
+        /* small fixed steps, so a slow frame never makes the spring overshoot */
+        while (left > 0) {
+          var dt = Math.min(0.008, left); left -= dt;
+          if (!hold) { vy += (-70 * (y - ty) - 11 * vy) * dt; y += vy * dt; }
+          vx += (-90 * (x - leanX) - 15 * vx) * dt; x += vx * dt;
+        }
+        var busy = hold || Math.abs(y - ty) + Math.abs(x - leanX) > 0.05 || Math.abs(vy) + Math.abs(vx) > 0.5;
+        if (!busy) { y = leanY; x = leanX; base = 0; vy = vx = 0; }
+        paint();
+        raf = busy ? requestAnimationFrame(frame) : 0;
+      }
+      function run() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+      el.addEventListener("pointerdown", function (e) {
+        if (e.button !== 0) return;
+        dragged = false;
+        hold = { x0: e.clientX, x: e.clientX, t: e.timeStamp };
+        vy = 0;
+        run();
       });
-      el.addEventListener("pointerleave", function () { t.style.transform = ""; });
+      el.addEventListener("pointermove", function (e) {
+        if (hold) {
+          if (!dragged && Math.abs(e.clientX - hold.x0) > 5) {
+            dragged = true;
+            el.classList.add("held");
+            if (el.setPointerCapture) el.setPointerCapture(e.pointerId);
+          }
+          if (dragged) {
+            var turn = (e.clientX - hold.x) * 0.9, dt = Math.max(1, e.timeStamp - hold.t) / 1000;
+            y += turn; vy = vy * 0.5 + (turn / dt) * 0.5;
+          }
+          hold.x = e.clientX; hold.t = e.timeStamp;
+          return;
+        }
+        if (!finePointer || e.pointerType === "touch") return;
+        var r = el.getBoundingClientRect();
+        leanY = ((e.clientX - r.left) / r.width - 0.5) * 24;
+        leanX = -((e.clientY - r.top) / r.height - 0.5) * 24;
+        run();
+      });
+      function release(e) {
+        if (!hold) return;
+        if (e.timeStamp - hold.t > 80) vy = 0;
+        hold = null;
+        el.classList.remove("held");
+        if (dragged) {
+          vy = Math.max(-1600, Math.min(1600, vy));
+          leanX = leanY = 0;
+          base = Math.round((y + vy * 0.3) / 360) * 360; /* always lands face up */
+        } else if (e.type === "pointerup" && !el.classList.contains("ticket3d")) base += 360;
+        run();
+      }
+      el.addEventListener("pointerup", release);
+      el.addEventListener("pointercancel", release);
+      el.addEventListener("pointerleave", function () { if (!hold) { leanX = leanY = 0; run(); } else if (!dragged) hold = null; });
+      el.addEventListener("dragstart", function (e) { e.preventDefault(); });
+      el.addEventListener("click", function (e) {
+        if (dragged) { e.preventDefault(); e.stopImmediatePropagation(); dragged = false; }
+      }, true);
     });
+  })();
+
+  /* nothing keeps moving once its section is off screen */
+  (function rest() {
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle("away", !en.isIntersecting); });
+    }, { rootMargin: "150px 0px" });
+    $$(".sec, .e-toy").forEach(function (s) { io.observe(s); });
   })();
 
   /* sparks off the Lumin logo */
@@ -464,7 +766,7 @@
   (function keys() {
     var ids = ["work", "education", "recognition", "press", "contact"];
     document.addEventListener("keydown", function (e) {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || viewing()) return;
       var t = e.target && e.target.tagName;
       if (t === "INPUT" || t === "TEXTAREA") return;
       var i = parseInt(e.key, 10);
@@ -493,7 +795,7 @@
 
   /* ---------- reveals, dealt in a few at a time ---------- */
   (function reveals() {
-    var items = $$(".sec-head, .entry, .sub, .doc, .hn, .pr, .ct-mail, .ct-links");
+    var items = $$(".sec-head, .entry, .sub, .doc, .hn, .find, .pr, .ct-mail, .ct-links");
     if (reduceMotion || !("IntersectionObserver" in window)) return;
     items.forEach(function (el) { el.classList.add("reveal"); });
     var io = new IntersectionObserver(function (entries) {
@@ -501,13 +803,13 @@
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         var el = en.target;
-        el.style.transitionDelay = (Math.min(k, 9) * 65) + "ms";
+        el.style.transitionDelay = (Math.min(k, 6) * 40) + "ms";
         k++;
         el.classList.add("in");
         el.addEventListener("transitionend", function clear() { el.style.transitionDelay = ""; el.removeEventListener("transitionend", clear); });
         io.unobserve(el);
       });
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
+    }, { rootMargin: "0px 0px -3% 0px", threshold: 0 });
     items.forEach(function (el) { io.observe(el); });
   })();
 

@@ -409,12 +409,12 @@
         <li><a href="#press" style="--c: var(--rose)"><span>Press</span><em>in the news</em><b>89</b></a></li>
         <li><a href="#contact" style="--c: var(--ink)"><span>Contact</span><em>say hi</em><b>&rarr;</b></a></li>
       </ul>
-      <p class="hint">Press 1 to 5 to jump between sections. Flick through the pile with the arrows, the keys, or a swipe. Click a photo to open it.</p>
+      <p class="hint">Press 1 to 5 to jump between sections. Click a photo to open it. Further down, the phone, the ticket and the logos spin if you drag them.</p>
     </div>
 
     <div class="pile" id="pile" aria-label="Photos and documents, in a pile. Flick through them; click one to open it.">
       <div class="pile-stage" id="pileStage">
-      <button class="card card-polaroid" type="button" style="--w:260px;--ar:4/4.6" data-src="assets/photos/portrait.jpg" data-cap="Me, 2026">
+      <button class="card card-polaroid" type="button" style="--w:260px;--ar:4/4.6" data-for="contact" data-src="assets/photos/portrait.jpg" data-cap="Me, 2026">
         <img src="assets/photos/portrait-560w.jpg" alt="Shashank Madala, portrait" width="560" height="700" loading="eager" decoding="sync" />
         <span class="card-cap">me, 2026</span>
       </button>
@@ -422,26 +422,26 @@
         <img src="assets/photos/mit-urtc-700w.jpg" alt="Shashank presenting his paper at MIT" width="700" height="990" loading="eager" decoding="sync" />
         <span class="card-cap">MIT, Oct 10 2026</span>
       </button>
-      <button class="card card-paper card-ticket" type="button" style="--w:330px" data-src="assets/photos/yc-ticket.jpg" data-cap="Y Combinator Startup School 2026, Chase Center, San Francisco">
+      <button class="card card-paper card-ticket" type="button" style="--w:330px" data-for="education" data-src="assets/photos/yc-ticket.jpg" data-cap="Y Combinator Startup School 2026, Chase Center, San Francisco">
         <img src="assets/photos/yc-ticket.jpg" alt="Y Combinator Startup School 2026 ticket" width="1200" height="907" loading="eager" decoding="sync" />
       </button>
       <button class="card card-polaroid" type="button" style="--w:350px;--ar:3/1" data-src="assets/photos/team-usa.jpg" data-cap="Team USA at the 2026 International Economics Olympiad, Shenzhen">
         <img src="assets/photos/team-usa-540w.jpg" alt="Shashank with Team USA in Shenzhen" width="540" height="135" loading="eager" decoding="sync" />
         <span class="card-cap">Shenzhen, Aug 2026</span>
       </button>
-      <button class="card card-paper card-letter" type="button" style="--w:230px" data-src="assets/docs/us-house-conaway-letter.jpg" data-cap="Letter from Rep. Herb Conaway, U.S. House, October 5, 2026">
+      <button class="card card-paper card-letter" type="button" style="--w:230px" data-for="recognition" data-src="assets/docs/us-house-conaway-letter.jpg" data-cap="Letter from Rep. Herb Conaway, U.S. House, October 5, 2026">
         <img src="assets/docs/us-house-conaway-letter.jpg" alt="Letter from Rep. Herb Conaway" width="1391" height="1800" loading="eager" decoding="sync" />
       </button>
       <button class="card card-polaroid" type="button" style="--w:240px;--ar:4/5" data-src="assets/photos/cac-certificate.jpg" data-cap="Certificate of Congressional Recognition for Kora, December 19, 2025">
         <img src="assets/photos/cac-certificate-900h.jpg" alt="Shashank holding the Congressional App Challenge certificate" width="559" height="900" loading="eager" decoding="sync" />
         <span class="card-cap">NJ-10, Dec 2025</span>
       </button>
-      <button class="card card-paper card-clip" type="button" style="--w:330px" data-cap="New Jersey Monthly, November 2026" data-href="https://njmonthly.com/articles/jersey-living/nj-teens-app-to-support-autistic-children-brought-him-all-the-way-to-capitol-hill/">
+      <button class="card card-paper card-clip" type="button" data-for="press" style="--w:330px" data-cap="New Jersey Monthly, November 2026" data-href="https://njmonthly.com/articles/jersey-living/nj-teens-app-to-support-autistic-children-brought-him-all-the-way-to-capitol-hill/">
         <span class="clip-k"><span>New Jersey Monthly</span><span>Nov 2026</span></span>
         <span class="clip-h">NJ Teen's App to Support Autistic Children Brought Him All the Way to Capitol Hill</span>
         <span class="clip-f">Read the story &rarr;</span>
       </button>
-      <button class="card card-paper card-screens" type="button" style="--w:350px" data-src="assets/photos/kora-screens.jpg" data-cap="Kora, six screens">
+      <button class="card card-paper card-screens" type="button" style="--w:350px" data-for="work" data-src="assets/photos/kora-screens.jpg" data-cap="Kora, six screens">
         <img src="assets/photos/kora-screens-800w.jpg" alt="Six Kora app screens" width="800" height="336" loading="eager" decoding="sync" />
       </button>
       <button class="card card-polaroid" type="button" style="--w:310px;--ar:4/3" data-src="assets/photos/lumin/IMG_8320-2.jpg" data-cap="A Lumin AI classroom: how many of you have heard of AI?">
@@ -629,7 +629,18 @@
   <div class="sec-in">
     <header class="sec-head"><h2 id="pressTitle">Press<span class="sec-n">89</span></h2><p class="sec-sub">in the news</p></header>
 
-    <ol class="press">
+    <div class="find" id="find" hidden>
+      <div class="find-kinds" role="group" aria-label="Show">
+        <button class="chip" type="button" data-kind="all" aria-pressed="true">Everything</button>
+        <button class="chip" type="button" data-kind="article" aria-pressed="false">Articles</button>
+        <button class="chip" type="button" data-kind="watch" aria-pressed="false">Video and audio</button>
+        <button class="chip" type="button" data-kind="social" aria-pressed="false">Social posts</button>
+      </div>
+      <input class="find-q" id="findQ" type="search" placeholder="Search, like Spanish or IEO" aria-label="Search the press list" autocomplete="off" spellcheck="false" />
+      <p class="sr" id="findN" role="status"></p>
+    </div>
+
+    <ol class="press" id="pressList">
       <li><a class="pr" href="https://www.facebook.com/100063446064597/posts/1633496298775223/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="facebook.com" alt="" width="64" height="64" loading="lazy" /><i>M</i></span><span class="pr-o">Mi diario de Autismo</span><span class="pr-d">Facebook post on Kora, in Spanish</span><span class="pr-w">Dec 2026</span></a></li>
       <li><a class="pr" href="https://www.facebook.com/techmovementofficial/posts/1196497739568385/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="facebook.com" alt="" width="64" height="64" loading="lazy" /><i>T</i></span><span class="pr-o">Tech Movement</span><span class="pr-d">Facebook post on Kora, in Thai</span><span class="pr-w">Dec 2026</span></a></li>
       <li><a class="pr" href="https://www.facebook.com/ideasen5minutos/photos/al-ver-c%C3%B3mo-los-adultos-de-su-familia-ten%C3%ADan-dificultades-para-comprender-lo-qu/1496552319346526/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="facebook.com" alt="" width="64" height="64" loading="lazy" /><i>I</i></span><span class="pr-o">Ideas en 5 minutos</span><span class="pr-d">Facebook post on Kora, in Spanish</span><span class="pr-w">Dec 2026</span></a></li>
@@ -720,6 +731,7 @@
       <li><a class="pr" href="https://www.tapinto.net/towns/hamilton-slash-robbinsville/sections/giving-back/articles/inspired-by-family-robbinsville-teens-build-app-to-support-autistic-youth-caregivers" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="tapinto.net" alt="" width="64" height="64" loading="lazy" /><i>T</i></span><span class="pr-o">TAPinto Hamilton/Robbinsville</span><span class="pr-d">Robbinsville teens build an app for autistic youth</span><span class="pr-w">Nov 2024</span></a></li>
       <li><a class="pr" href="https://medicine.yale.edu/profile/ssm223/" target="_blank" rel="noopener"><span class="pr-logo"><img class="fav" data-domain="medicine.yale.edu" alt="" width="64" height="64" loading="lazy" /><i>Y</i></span><span class="pr-o">Yale School of Medicine</span><span class="pr-d">Profile</span><span class="pr-w">Profile</span></a></li>
     </ol>
+    <p class="find-none" id="findNone" hidden>Nothing matches that. <button type="button" id="findClear">Show everything</button></p>
   </div>
   </section>
 
@@ -747,6 +759,8 @@
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Viewer" hidden>
   <button class="lb-close" id="lbClose" type="button">Close</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous">&larr;</button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next">&rarr;</button>
   <figure class="lb-fig">
     <img class="lb-img" id="lbImg" src="" alt="" />
     <figcaption class="lb-cap" id="lbCap"></figcaption>
