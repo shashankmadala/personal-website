@@ -288,6 +288,7 @@
     var KEYS = ["x", "y", "r", "s", "o"];
     var touched = false, hover = false, held = false;
     var fan = false, focus = 0, want = 0, stepAt = 0, seq = 0;
+    var drag = null, dealing = 0;
     var raf = 0, last = 0, stageW = 0, step = 60, shift = 0, maxW = 0;
 
     var st = cards.map(function (c, i) {
@@ -313,7 +314,7 @@
         var s = stateOf(c), t = s.t, slot = slotOf(k), d = slot - focus, z;
         if (s.phase) {
           /* dealt clear of the pile first, so changing depth is never seen */
-          var side = s.phase === "out" ? 1 : -1;
+          var side = s.phase === "out" ? s.side || 1 : -1;
           t.x = side * ((s.w + maxW) / 2 + 24); t.y = -14; t.r = side * 9; t.s = 1; t.o = 1;
           z = s.phase === "out" ? 300 - s.seq % 100 : 0;
         } else if (fan) {
@@ -371,7 +372,9 @@
       aim();
       var moving = focus !== want;
       st.forEach(function (s) {
-        var speed = s.phase ? 15 : fan ? 11.5 : 12.5;
+        if (s === drag) { moving = true; return; } /* the finger has it */
+        if (s.wake > now) { moving = true; return; }
+        var speed = s.wake ? 10 : s.phase ? 15 : fan ? 11.5 : 12.5;
         KEYS.forEach(function (q) {
           var w = q === "o" ? 26 : speed, e = Math.exp(-w * dt);
           var d = s.p[q] - s.t[q], c = s.v[q] + w * d;
@@ -391,16 +394,17 @@
     }
     function run() {
       if (reduceMotion) { focus = want; snap(); label(); return; }
+      if (dealing && performance.now() > dealing) { dealing = 0; st.forEach(function (s) { s.wake = 0; }); }
       if (raf) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     }
 
-    function next() {
+    function next(side) {
       if (fan) { want = Math.min(maxSlot, want + 1); run(); return; }
       var c = order.shift(), s = stateOf(c);
       order.push(c);
-      s.phase = "out"; s.seq = seq++;
+      s.phase = "out"; s.seq = seq++; s.side = side < 0 ? -1 : 1;
       label(); run();
     }
     function prev() {
@@ -411,6 +415,22 @@
       label(); run();
     }
     measure(); snap(); label();
+
+    /* first look: the visible cards drop onto the desk, bottom one first */
+    if (!reduceMotion && window.scrollY < 200) {
+      var t0 = performance.now() + 60;
+      order.slice(0, 4).forEach(function (c, k) {
+        var s = stateOf(c);
+        s.p.r = s.rot * 7;
+        /* on a phone the list sits above the pile, so there they come in from the sides */
+        if (wide.matches) { s.p.y = -window.innerHeight; s.p.x = (k % 2 ? -1 : 1) * 120; }
+        else s.p.x = (k % 2 ? -1 : 1) * window.innerWidth * 1.1;
+        s.wake = t0 + (3 - k) * 130;
+        paint(s);
+      });
+      dealing = t0 + 1300;
+      run();
+    }
 
     var nextBtn = $("#pileNext"), prevBtn = $("#pilePrev");
     if (nextBtn) nextBtn.addEventListener("click", function () { touched = true; closeFan(); next(); });
@@ -467,22 +487,41 @@
         if (performance.now() - openedAt > 230) pick();
         return;
       }
-      if (!start || swiped) return;
+      if (!start || swiped && !drag) return;
       var dx = e.clientX - start.x, dy = e.clientY - start.y;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      if (!drag) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
         swiped = true; touched = true;
-        if (dx < 0) next(); else prev();
+        drag = stateOf(order[0]);
+        drag.phase = ""; drag.wake = 0;
+        start.px = e.clientX; start.pt = e.timeStamp; start.v = 0;
       }
+      /* the top card goes where the finger goes */
+      var gap = Math.max(1, e.timeStamp - start.pt);
+      start.v = start.v * 0.5 + (e.clientX - start.px) / gap * 500;
+      start.px = e.clientX; start.pt = e.timeStamp;
+      if (reduceMotion) return;
+      drag.p.x = dx; drag.p.y = -Math.abs(dx) * 0.06; drag.p.r = drag.rot + dx * 0.05;
+      paint(drag);
     });
-    function endPointer() { start = null; }
+    function endPointer(e) {
+      var s = drag, from = start;
+      drag = null; start = null;
+      if (!s || !from) return;
+      var dx = e.clientX - from.x, v = e.timeStamp - from.pt > 80 ? 0 : from.v;
+      if (e.type === "pointercancel") { dx = 0; v = 0; }
+      s.v.x = v;
+      /* far enough or fast enough and it leaves that way, otherwise it falls back */
+      if (Math.abs(dx + v * 0.15) > 80) next(dx + v * 0.15); else run();
+    }
     stage.addEventListener("pointerup", endPointer);
     stage.addEventListener("pointercancel", endPointer);
     stage.addEventListener("pointerenter", function (e) {
       hover = true;
       if (finePointer && !reduceMotion && e.pointerType !== "touch") { track(e); openFan(); }
     });
-    stage.addEventListener("pointerleave", function () {
-      start = null; hover = false;
+    stage.addEventListener("pointerleave", function (e) {
+      endPointer(e); hover = false;
       clearTimeout(closing);
       closing = setTimeout(closeFan, 160);
     });
@@ -530,11 +569,19 @@
   /* ---------- the documents: drag the strip, let go and it glides ---------- */
   (function deck() {
     $$(".deck").forEach(function (d) {
-      var s = null, dragged = false, v = 0, raf = 0;
+      var s = null, dragged = false, v = 0, raf = 0, docs = $$(".doc", d);
       function edges() {
         var max = d.scrollWidth - d.clientWidth;
         d.classList.toggle("more-l", d.scrollLeft > 4);
         d.classList.toggle("more-r", d.scrollLeft < max - 4);
+        if (reduceMotion || !d.clientWidth) return;
+        /* each paper turns to face the middle of the strip as it goes by */
+        var mid = d.scrollLeft + d.clientWidth / 2;
+        docs.forEach(function (c) {
+          var f = (c.offsetLeft - d.offsetLeft + c.offsetWidth / 2 - mid) / (d.clientWidth / 2);
+          f = Math.max(-1.2, Math.min(1.2, f));
+          c.style.transform = "perspective(800px) rotateY(" + (f * -24).toFixed(2) + "deg) scale(" + (1.03 - Math.abs(f) * 0.09).toFixed(3) + ")";
+        });
       }
       d.addEventListener("scroll", edges, { passive: true });
       window.addEventListener("resize", edges);
@@ -642,8 +689,41 @@
   })();
 
   /* ---------- the toys ---------- */
+  /* give them a real thickness: a stack of thin slices, two side walls and a back */
+  (function solids() {
+    if (reduceMotion) return;
+    function add(to, cls, z) {
+      var i = document.createElement("i");
+      i.className = cls;
+      if (z !== undefined) i.style.transform = "translateZ(" + z + "px)";
+      to.appendChild(i);
+      return i;
+    }
+    $$(".phone-body, .tile-body").forEach(function (b) {
+      var phone = b.classList.contains("phone-body"), half = phone ? 6 : 8;
+      b.parentNode.parentNode.classList.add("solid");
+      for (var z = -half; z <= half; z += 2) if (z) add(b, "slab", z);
+      add(b, "side side-l"); add(b, "side side-r");
+      add(b, "glare");
+      var back = add(b, "rear");
+      if (phone) add(back, "lens");
+      else { var im = $("img", b).cloneNode(); im.loading = "eager"; back.appendChild(im); }
+    });
+    $$(".ticket-body").forEach(function (b) {
+      var face = $("img", b);
+      b.parentNode.parentNode.classList.add("solid");
+      [-2, -1, 0, 1, 2].forEach(function (z) {
+        var im = face.cloneNode();
+        im.alt = ""; im.className = z === -2 ? "t-back" : "t-edge";
+        im.style.transform = "translateZ(" + z + "px)" + (z === -2 ? " rotateY(180deg)" : "");
+        b.appendChild(im);
+      });
+    });
+  })();
+
   /* the phone, the ticket and the logo tiles lean toward the pointer.
-     Drag one and it turns with you; flick or tap it and it spins, then settles. */
+     Drag one and it turns with you; flick or tap it and it spins, then settles.
+     Each does one full turn when you first reach it, and scrolling past swings it. */
   (function spin() {
     if (reduceMotion) return;
     $$(".phone, .ticket3d, .tile").forEach(function (el) {
@@ -653,8 +733,9 @@
       var hold = null, dragged = false, raf = 0, last = 0;
       function paint() {
         t.style.transform = "rotateX(" + x.toFixed(2) + "deg) rotateY(" + y.toFixed(2) + "deg)";
-        var face = ((y % 360) + 360) % 360;
-        el.classList.toggle("back", face > 90 && face < 270);
+        var a = y * Math.PI / 180;
+        el.style.setProperty("--gx", (50 - Math.sin(a) * 130).toFixed(1) + "%");
+        el.style.setProperty("--go", Math.min(1, Math.abs(Math.sin(a)) * 2.4).toFixed(2));
       }
       function frame(now) {
         var left = Math.min(0.05, Math.max(0.001, (now - last) / 1000)), ty = base + leanY;
@@ -671,6 +752,20 @@
         raf = busy ? requestAnimationFrame(frame) : 0;
       }
       function run() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+      if ("IntersectionObserver" in window) {
+        var seen = false, near = false;
+        new IntersectionObserver(function (en) {
+          near = en[en.length - 1].isIntersecting;
+          if (near && !seen) { seen = true; y -= 360; run(); }
+        }, { threshold: 0.35 }).observe(el);
+        var was = window.scrollY;
+        window.addEventListener("scroll", function () {
+          var d = window.scrollY - was; was = window.scrollY;
+          if (!near || hold) return;
+          vy += Math.max(-40, Math.min(40, d)) * 0.9;
+          run();
+        }, { passive: true });
+      }
       el.addEventListener("pointerdown", function (e) {
         if (e.button !== 0) return;
         dragged = false;
@@ -793,9 +888,106 @@
     });
   })();
 
+  /* ---------- the big words, set letter by letter ---------- */
+  (function letters() {
+    if (reduceMotion || !document.body.animate) return;
+    /* the whole word stays readable to a screen reader; the pieces are only for show */
+    function split(h, text) {
+      var show = document.createElement("span"), out = [];
+      show.className = "ltrs"; show.setAttribute("aria-hidden", "true");
+      text.split(" ").forEach(function (w, i) {
+        if (i) show.appendChild(document.createTextNode(" "));
+        var word = document.createElement("span");
+        word.className = "word";
+        w.split("").forEach(function (ch) {
+          var l = document.createElement("span");
+          l.className = "ltr"; l.textContent = ch;
+          word.appendChild(l); out.push(l);
+        });
+        show.appendChild(word);
+      });
+      h.replaceChild(show, h.firstChild);
+      return out;
+    }
+    var SPRING = "cubic-bezier(0.2, 1.35, 0.4, 1)";
+    function rise(ls, gap, wait) {
+      ls.forEach(function (l, i) {
+        l.animate([{ transform: "translateY(0.7em) rotate(" + (i % 2 ? 9 : -9) + "deg)", opacity: 0 }, { opacity: 1, offset: 0.4 }, { transform: "none", opacity: 1 }],
+          { duration: 620, delay: wait + i * gap, easing: SPRING, fill: "backwards" });
+      });
+    }
+
+    /* the name: letters rise in, then lift when the pointer passes over them */
+    var name = $(".name");
+    if (name) {
+      name.setAttribute("aria-label", name.textContent);
+      var ls = split(name, name.textContent);
+      rise(ls, 26, 80);
+      if (finePointer) {
+        var st = ls.map(function (l) { return { el: l, y: 0, v: 0, t: 0 }; }), raf = 0, last = 0;
+        var frame = function (now) {
+          var left = Math.min(0.05, (now - last) / 1000), busy = false; last = now;
+          while (left > 0) {
+            var dt = Math.min(0.008, left); left -= dt;
+            st.forEach(function (s) { s.v += (-260 * (s.y - s.t) - 15 * s.v) * dt; s.y += s.v * dt; });
+          }
+          st.forEach(function (s) {
+            if (Math.abs(s.y - s.t) > 0.05 || Math.abs(s.v) > 0.5) busy = true; else { s.y = s.t; s.v = 0; }
+            s.el.style.translate = "0 " + s.y.toFixed(2) + "px";
+          });
+          raf = busy ? requestAnimationFrame(frame) : 0;
+        };
+        var go = function () { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+        name.addEventListener("pointermove", function (e) {
+          var box = name.getBoundingClientRect();
+          st.forEach(function (s) {
+            var x = box.left + s.el.offsetLeft - name.offsetLeft + s.el.offsetWidth / 2, y = box.top + s.el.offsetTop - name.offsetTop + s.el.offsetHeight / 2;
+            var d = Math.hypot(e.clientX - x, (e.clientY - y) * 0.8) / s.el.offsetHeight;
+            s.t = -0.2 * s.el.offsetHeight * Math.exp(-d * d * 2.2);
+          });
+          go();
+        });
+        name.addEventListener("pointerleave", function () { st.forEach(function (s) { s.t = 0; }); go(); });
+      }
+    }
+
+    /* section words do the same when you reach them, and the count runs up */
+    if (!("IntersectionObserver" in window)) return;
+    var heads = [];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var h = heads.filter(function (x) { return x.el === en.target; })[0];
+        h.el.classList.add("in");
+        rise(h.ls, 34, 0);
+        if (h.n) count(h.n, h.ls.length * 34);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    function count(n, wait) {
+      var end = parseInt(n.textContent, 10), t0 = performance.now() + wait;
+      n.style.minWidth = n.offsetWidth + "px";
+      n.animate([{ transform: "scale(0)" }, { transform: "scale(1)" }], { duration: 480, delay: wait, easing: SPRING, fill: "backwards" });
+      setTimeout(function () { n.textContent = end; }, wait + 1000); /* always ends on the real number */
+      (function tick(now) {
+        var k = Math.max(0, Math.min(1, (now - t0) / 800));
+        n.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(tick);
+      })(performance.now());
+    }
+    $$(".sec-head").forEach(function (el) {
+      var h = $("h2", el), n = $(".sec-n", h), word = h.firstChild.textContent;
+      h.setAttribute("aria-label", word + (n ? ", " + n.textContent : ""));
+      heads.push({ el: el, ls: split(h, word), n: n });
+      el.classList.add("head");
+      io.observe(el);
+    });
+  })();
+  document.documentElement.classList.add("ready");
+
   /* ---------- reveals, dealt in a few at a time ---------- */
   (function reveals() {
-    var items = $$(".sec-head, .entry, .sub, .doc, .hn, .find, .pr, .ct-mail, .ct-links");
+    var items = $$(".entry, .sub, .doc, .hn, .find, .pr, .ct-mail, .ct-links");
     if (reduceMotion || !("IntersectionObserver" in window)) return;
     items.forEach(function (el) { el.classList.add("reveal"); });
     var io = new IntersectionObserver(function (entries) {
